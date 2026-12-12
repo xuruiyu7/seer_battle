@@ -111,6 +111,17 @@ python tools/bench_engine.py
 - 实战记录与校验指南：[docs/recording_guide.md](docs/recording_guide.md)
 - 历史开发笔记归档：[docs/legacy/](docs/legacy/)
 
+---
+
+## 致谢
+
+本项目的机制对齐、精灵数据库与主流对手池建设离不开以下社区资料与开源项目的支持：
+
+- **BWIKI 赛尔号维基**（<https://wiki.biligame.com/seer/>）：提供全量精灵种族值、技能参数（威力、先制、必中、效果文本）及可学技能数据；
+- **B 站视频《【赛尔号XIn计划】PVP精灵性格学习力整理》**（[BV1Cy4c6LETV](https://www.bilibili.com/video/BV1Cy4c6LETV/)）：整理自视频的 100 套常见 PVP 精灵性格、学习力与配招方案，构成了 `data/meta/pets/` 环境池与信念先验基础；
+- **4399 赛尔号攻略站与社区维基**：提供双属性克制「拆分求和再除」规则（[攻略原文](https://news.4399.com/gonglue/seer/jingyanxinde/825548.html)）、特性效果表（[4399 特性表](https://news.4399.com/seer/txxg/) / [精灵图鉴·特性](https://wiki.len-chat.ca/index.php?title=%E7%89%B9%E6%80%A7)）及怀旧服 S8 自定义 Buff 对战细节；
+- **开源项目与算法参考**：[deepdiver-997/simulation-battle-system](https://github.com/deepdiver-997/simulation-battle-system)（Apache-2.0，机制对照参考）、中文社区先例 [AlphaSeer](https://www.bilibili.com/opus/837388725996486657)，以及 AlphaZero、Open-Loop DUCT-MCTS 与 PSRO 等博弈搜索研究工作。
+
 ## License
 
 本项目采用 [MIT License](LICENSE) 开源。
