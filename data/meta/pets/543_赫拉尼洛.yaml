@@ -1,0 +1,19 @@
+id: 543
+name: 赫拉尼洛
+build: PVP常见-冷静
+types: [机械]
+level: 100
+iv: 31
+nature: 冷静
+ability: 未开启
+flags: [精灵Buff]
+evs: {hp: 248, atk: 0, def: 0, spa: 222, spd: 40, spe: 0}
+actual_stats: {hp: 419, atk: 204, def: 206, spa: 358, spd: 204, spe: 225}
+base_stats_derived: {hp: 108, atk: 84, def: 85, spa: 117, spd: 79, spe: 107}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 鱼雷引爆, type: 机械, category: special, power: 50, accuracy: 95, pp: 5, pp_max: 5, effect: 1回合做3~4次攻击}
+  - {name: 弱点侦测, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 10, pp_max: 10, effect: 下2回合自身攻击技能必定打出致命一击}
+  - {name: 速射钻头, type: 机械, category: physical, power: 70, accuracy: 100, pp: 25, pp_max: 25, priority: 1}
+  - {name: 净化光芒, type: 机械, category: special, power: 90, accuracy: 100, pp: 15, pp_max: 15, effect: 消除对手能力提升状态}

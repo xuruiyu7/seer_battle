@@ -1,0 +1,19 @@
+id: 1107
+name: 亨诺尔
+build: PVP常见-固执
+types: [战斗]
+level: 100
+iv: 31
+nature: 固执
+ability: 会心
+flags: [精灵Buff]
+evs: {hp: 92, atk: 230, def: 0, spa: 0, spd: 188, spe: 0}
+actual_stats: {hp: 412, atk: 358, def: 214, spa: 183, spd: 263, spe: 220}
+base_stats_derived: {hp: 124, atk: 116, def: 89, spa: 84, spd: 90, spe: 92}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 裂石破天, type: 战斗, category: physical, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 技能使用成功时，10%改变自身攻击等级+1}
+  - {name: 体能回复, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 5, pp_max: 5, effect: 恢复自身最大体力的1/1；100%令本方疲惫，1回合无法攻击}
+  - {name: 急速重拳, type: 战斗, category: physical, power: 65, accuracy: 100, pp: 30, pp_max: 30, priority: 1}
+  - {name: 体格强化, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 10, pp_max: 10, effect: 3回合自身受到物理攻击伤害减半}

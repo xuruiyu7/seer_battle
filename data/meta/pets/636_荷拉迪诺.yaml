@@ -1,0 +1,19 @@
+id: 636
+name: 荷拉迪诺
+build: PVP常见-胆小
+types: [火]
+level: 100
+iv: 31
+nature: 胆小
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 48, atk: 0, def: 0, spa: 208, spd: 0, spe: 254}
+actual_stats: {hp: 379, atk: 178, def: 200, spa: 328, spd: 212, spe: 342}
+base_stats_derived: {hp: 113, atk: 81, def: 82, spa: 120, spd: 88, spe: 106}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 魔火天照, type: 火, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 命中后10%令对方烧伤}
+  - {name: 火焰加身, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身特攻等级+2；技能使用成功时，100%改变自身特防等级+2}
+  - {name: 爆燃之触, type: 火, category: physical, power: 130, accuracy: 95, pp: 5, pp_max: 5, effect: 消除对手能力提升状态}
+  - {name: 无影鬼火冲, type: 火, category: physical, power: 70, accuracy: 95, pp: 25, pp_max: 25, priority: 1}

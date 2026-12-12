@@ -1,0 +1,29 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.claude/
+.vscode/
+.idea/
+_inspect/
+_refs_api/
+points/
+tools/cache/
+webapp/arena.db
+webapp/arena.db-journal
+*.log
+*.pid
+.DS_Store
+Thumbs.db
+
+# Training corpora & personal battle logs (auto-created at runtime)
+data/learn/
+data/records/human/
+
+# Ignore intermediate model checkpoints, keep only deployed champion weights (~234 KB total)
+data/models/*.npz
+!data/models/value.npz
+!data/models/policy_v2.npz
+
+# Temporary / superseded build files
+data/build/*.old.json

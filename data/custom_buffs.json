@@ -1,0 +1,1303 @@
+{
+  "version": "xin-s8-custom-2026-11",
+  "source": "用户提供的私有服改动列表（2026-11-09）",
+  "notes": "text 为原始描述；stat_mods/move_overrides/passive 是可执行部分；needs_design=true 表示需要规则设计，不能直接照 text 执行。字段命名对应 seer/engine 的 hook，后续实现时可增删。",
+  "rules": [
+    {
+      "id": 18,
+      "name": "巨型仙人掌",
+      "text": "全部技能对中毒的目标使用时先制+1；技能【疾风刃】新增效果：100%令对方中毒，暴击率提升为100%；能力值：体力+30",
+      "tags": [
+        "stat",
+        "move",
+        "passive"
+      ],
+      "stat_mods": {
+        "hp": 30
+      },
+      "passive": [
+        {
+          "text": "全部技能对中毒的目标使用时先制+1",
+          "kind": "priority_vs_status",
+          "condition": {
+            "target_status": "poison"
+          },
+          "value": 1
+        }
+      ],
+      "move_overrides": [
+        {
+          "move": "疾风刃",
+          "crit_rate": 1.0,
+          "add_effects": [
+            {
+              "kind": "status",
+              "status": "poison",
+              "chance": 1.0
+            }
+          ]
+        }
+      ],
+      "needs_design": false
+    },
+    {
+      "id": 26,
+      "name": "哈尔浮",
+      "text": "【旋转冲击】先手释放技能时威力翻倍；【高速移动】效果改为：使用后100%令自身获得攻击、速度等级+1；能力值：体力+30，速度+5",
+      "tags": [
+        "stat",
+        "move"
+      ],
+      "stat_mods": {
+        "hp": 30,
+        "spe": 5
+      },
+      "move_overrides": [
+        {
+          "move": "旋转冲击",
+          "power_multiplier_condition": {
+            "kind": "moved_first",
+            "value": 2.0
+          }
+        },
+        {
+          "move": "高速移动",
+          "replace_effects": [
+            {
+              "kind": "stat_stage",
+              "target": "self",
+              "stat": "atk",
+              "delta": 1
+            },
+            {
+              "kind": "stat_stage",
+              "target": "self",
+              "stat": "spe",
+              "delta": 1
+            }
+          ],
+          "chance": 1.0
+        }
+      ],
+      "needs_design": false
+    },
+    {
+      "id": 34,
+      "name": "钢牙鲨",
+      "text": "全部攻击伤害提高30%；能力值：攻击+127",
+      "tags": [
+        "stat",
+        "passive"
+      ],
+      "stat_mods": {
+        "atk": 127
+      },
+      "passive": [
+        {
+          "text": "全部攻击伤害提高30%",
+          "kind": "damage_multiplier",
+          "value": 1.3,
+          "scope": "all_attacks"
+        }
+      ],
+      "needs_design": false
+    },
+    {
+      "id": 111145,
+      "name": "#111145",
+      "text": "【阴谋】效果改为令自身特攻、命中+1；能力值：速度+9，特攻+30",
+      "tags": [
+        "stat",
+        "move"
+      ],
+      "stat_mods": {
+        "spe": 9,
+        "spa": 30
+      },
+      "move_overrides": [
+        {
+          "move": "阴谋",
+          "replace_effects": [
+            {
+              "kind": "stat_stage",
+              "target": "self",
+              "stat": "spa",
+              "delta": 1
+            },
+            {
+              "kind": "stat_stage",
+              "target": "self",
+              "stat": "accuracy",
+              "delta": 1
+            }
+          ]
+        }
+      ],
+      "needs_design": false
+    },
+    {
+      "id": 50,
+      "name": "阿克希亚",
+      "text": "【冰之刃】连续使用时，偶数次（次数>0）释放必定命中秒杀对方，并回复自身50%最大体力值",
+      "tags": [
+        "move",
+        "complex"
+      ],
+      "move_overrides": [
+        {
+          "move": "冰之刃",
+          "text": "连续使用时，偶数次（次数>0）必定命中秒杀，并回复自身50%最大体力",
+          "needs_design": true
+        }
+      ],
+      "needs_design": true,
+      "design_notes": "需要“技能连续使用计数 + 秒杀判定 + 命中后回血”三个原语：move_use_counter（按技能名计数）、execute（直接令目标 HP=0，仍受命中/免疫影响）、heal(fraction)。P2 实现；秒杀是高方差机制，进 6v6 搜索前要单独评估是否关闭。"
+    },
+    {
+      "id": 110,
+      "name": "布鲁克克",
+      "text": "【海洋之心】PP改为5，命中率改为必中，效果为扣除对方当前血量的1/4，并令自身防御、特防、速度+1；【蓝光水泵】命中率提升至100%；能力值：特攻+10、特防+25、体力+30",
+      "tags": [
+        "stat",
+        "move"
+      ],
+      "stat_mods": {
+        "spa": 10,
+        "spd": 25,
+        "hp": 30
+      },
+      "move_overrides": [
+        {
+          "move": "海洋之心",
+          "pp": 5,
+          "accuracy": 100,
+          "always_hit": true,
+          "replace_effects": [
+            {
+              "kind": "damage_fraction_current_hp",
+              "fraction": "1/4"
+            },
+            {
+              "kind": "stat_stage",
+              "target": "self",
+              "stat": "def",
+              "delta": 1
+            },
+            {
+              "kind": "stat_stage",
+              "target": "self",
+              "stat": "spd",
+              "delta": 1
+            },
+            {
+              "kind": "stat_stage",
+              "target": "self",
+              "stat": "spe",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "move": "蓝光水泵",
+          "accuracy": 100
+        }
+      ],
+      "needs_design": false
+    },
+    {
+      "id": 245,
+      "name": "宾尼纳拉",
+      "text": "【香味炸弹】和【必杀头槌】命中目标后，降低对方50点当前战斗的最高体力值；能力值：速度+30、特攻+50",
+      "tags": [
+        "stat",
+        "move"
+      ],
+      "stat_mods": {
+        "spe": 30,
+        "spa": 50
+      },
+      "move_overrides": [
+        {
+          "move": "香味炸弹",
+          "add_effects": [
+            {
+              "kind": "reduce_max_hp",
+              "value": 50
+            }
+          ]
+        },
+        {
+          "move": "必杀头槌",
+          "add_effects": [
+            {
+              "kind": "reduce_max_hp",
+              "value": 50
+            }
+          ]
+        }
+      ],
+      "needs_design": false
+    },
+    {
+      "id": 270,
+      "name": "刹洛眼",
+      "text": "【心智利刃】效果改为：先制+1；失去自身全部体力；消除对方能力强化",
+      "tags": [
+        "move"
+      ],
+      "move_overrides": [
+        {
+          "move": "心智利刃",
+          "priority": 1,
+          "replace_effects": [
+            {
+              "kind": "self_faint"
+            },
+            {
+              "kind": "clear_positive_stages",
+              "target": "opponent"
+            }
+          ]
+        }
+      ],
+      "needs_design": false
+    },
+    {
+      "id": 160,
+      "name": "斯托利亚",
+      "text": "1.【极寒之地】改为必中，对方基础速度能力值每高于自身基础速度能力值1点，该技能威力+1（最高55点）。2.【冰雪天】效果改为：令自身特攻+1；对方速度-2，攻击、特攻、特防-1。3.【深冻】PP改为5；效果改为：先制+1；命中后令对方冻伤；回复自身对方速度能力值的体力并令对方失去该值1/6的体力。",
+      "tags": [
+        "move",
+        "complex"
+      ],
+      "move_overrides": [
+        {
+          "move": "极寒之地",
+          "accuracy": 100,
+          "always_hit": true,
+          "power_formula": "base + min(55, opp_base_spe - self_base_spe)",
+          "power_formula_note": "opp_base_spe/self_base_spe 指面板速度（不含能力等级）"
+        },
+        {
+          "move": "冰雪天",
+          "replace_effects": [
+            {
+              "kind": "stat_stage",
+              "target": "self",
+              "stat": "spa",
+              "delta": 1
+            },
+            {
+              "kind": "stat_stage",
+              "target": "opponent",
+              "stat": "spe",
+              "delta": -2
+            },
+            {
+              "kind": "stat_stage",
+              "target": "opponent",
+              "stat": "atk",
+              "delta": -1
+            },
+            {
+              "kind": "stat_stage",
+              "target": "opponent",
+              "stat": "spa",
+              "delta": -1
+            },
+            {
+              "kind": "stat_stage",
+              "target": "opponent",
+              "stat": "spd",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "move": "深冻",
+          "pp": 5,
+          "priority": 1,
+          "replace_effects": [
+            {
+              "kind": "status",
+              "status": "frostbite",
+              "chance": 1.0
+            },
+            {
+              "kind": "heal",
+              "formula": "opp_spe_stat"
+            },
+            {
+              "kind": "damage_fraction_stat",
+              "stat": "opp_spe",
+              "fraction": "1/6"
+            }
+          ]
+        }
+      ],
+      "needs_design": false,
+      "design_notes": "已实现（2026-11-29）：极寒之地 必中+威力按速度差加（“基础速度能力值”= 面板速度，不含能力等级，用户确认）；冰雪天；深冻 PP5/先制+1/冻伤/按对方速度回血并令对方失去1/6。"
+    },
+    {
+      "id": 37,
+      "name": "洛吉拉斯",
+      "text": "1.能力值：体力+60。2.【烈焰冲撞】效果改为：对方所受伤害的1/4反弹给自身；命中后令对方烧伤1-2回合。3.【龙之怒】新增效果：先制+1，命中后对方下回合受到伤害增加50%。",
+      "tags": [
+        "stat",
+        "move"
+      ],
+      "stat_mods": {
+        "hp": 60
+      },
+      "move_overrides": [
+        {
+          "move": "烈焰冲撞",
+          "replace_effects": [
+            {
+              "kind": "recoil_fraction_damage",
+              "fraction": "1/4"
+            },
+            {
+              "kind": "status",
+              "status": "burn",
+              "duration": "1-2"
+            }
+          ]
+        },
+        {
+          "move": "龙之怒",
+          "priority": 1,
+          "add_effects": [
+            {
+              "kind": "damage_taken_multiplier",
+              "target": "opponent",
+              "value": 1.5,
+              "duration": 1
+            }
+          ]
+        }
+      ],
+      "needs_design": false
+    },
+    {
+      "id": 295,
+      "name": "迷你果",
+      "text": "被动：你免疫第一次受到的对方精灵使用非本系技能造成的伤害。2.【甜甜粉】新增效果：先制+2。",
+      "tags": [
+        "passive",
+        "move"
+      ],
+      "passive": [
+        {
+          "text": "免疫第一次受到的对方精灵使用非本系技能造成的伤害",
+          "kind": "first_non_stab_immunity",
+          "uses": 1
+        }
+      ],
+      "move_overrides": [
+        {
+          "move": "甜甜粉",
+          "priority": 2
+        }
+      ],
+      "needs_design": false
+    },
+    {
+      "id": 64,
+      "name": "格鲁奇高",
+      "text": "1.能力值：防御+1，特防+40，体力+79，特攻+20。2.【卷土】效果改为：2回合，每回合使用技能令自身防御、特防+1，命中-2。3.【天摇地动】效果改为：技能未命中令对方失去你防御能力值3/5的体力。4.【地之守护】效果改为：回复自身特防能力值2/5的体力。",
+      "tags": [
+        "stat",
+        "move",
+        "complex"
+      ],
+      "stat_mods": {
+        "def": 1,
+        "spd": 40,
+        "hp": 79,
+        "spa": 20
+      },
+      "move_overrides": [
+        {
+          "move": "卷土",
+          "replace_effects": [
+            {
+              "kind": "field_effect",
+              "name": "卷土",
+              "duration": 2,
+              "per_turn": [
+                {
+                  "kind": "stat_stage",
+                  "target": "self",
+                  "stat": "def",
+                  "delta": 1
+                },
+                {
+                  "kind": "stat_stage",
+                  "target": "self",
+                  "stat": "spd",
+                  "delta": 1
+                },
+                {
+                  "kind": "stat_stage",
+                  "target": "self",
+                  "stat": "accuracy",
+                  "delta": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "move": "天摇地动",
+          "replace_effects": [
+            {
+              "kind": "damage_on_miss",
+              "formula": "self_def * 3/5"
+            }
+          ]
+        },
+        {
+          "move": "地之守护",
+          "replace_effects": [
+            {
+              "kind": "heal",
+              "formula": "self_spd * 2/5"
+            }
+          ]
+        }
+      ],
+      "needs_design": true,
+      "design_notes": "场地型每回合改能力等级（含命中 -2）需要 field_effect 的 per_turn 钩子与 accuracy 等级支持；天摇地动的“未命中扣防御 3/5”需要 on_miss 事件；地之守护需要 heal_by_stat。P2 实现。"
+    },
+    {
+      "id": 315,
+      "name": "卡鲁耶克",
+      "text": "1.技能【异界幻象】效果改为：威力为自身个体值的5倍；附加50点固定伤害。2.技能【超核灵光术】效果改为：20%使自身特攻+1；击败对方时回复自身最大体力的1/6。3.技能【晶核术】效果改为：先制+1；20%使自身特攻+1。",
+      "tags": [
+        "move"
+      ],
+      "move_overrides": [
+        {
+          "move": "异界幻象",
+          "power_formula": "iv * 5",
+          "replace_effects": [
+            {
+              "kind": "fixed_damage",
+              "value": 50
+            }
+          ]
+        },
+        {
+          "move": "超核灵光术",
+          "replace_effects": [
+            {
+              "kind": "stat_stage",
+              "target": "self",
+              "stat": "spa",
+              "delta": 1,
+              "chance": 0.2
+            },
+            {
+              "kind": "heal_on_ko",
+              "fraction": "1/6"
+            }
+          ]
+        },
+        {
+          "move": "晶核术",
+          "priority": 1,
+          "replace_effects": [
+            {
+              "kind": "stat_stage",
+              "target": "self",
+              "stat": "spa",
+              "delta": 1,
+              "chance": 0.2
+            }
+          ]
+        }
+      ],
+      "needs_design": false
+    },
+    {
+      "id": 222,
+      "name": "卡库",
+      "text": "被动效果 - 登场必定让对方攻击-1、特攻-1。",
+      "tags": [
+        "passive"
+      ],
+      "passive": [
+        {
+          "text": "登场必定让对方攻击-1、特攻-1",
+          "kind": "on_switch_in",
+          "effects": [
+            {
+              "kind": "stat_stage",
+              "target": "opponent",
+              "stat": "atk",
+              "delta": -1
+            },
+            {
+              "kind": "stat_stage",
+              "target": "opponent",
+              "stat": "spa",
+              "delta": -1
+            }
+          ]
+        }
+      ],
+      "needs_design": false
+    },
+    {
+      "id": 297,
+      "name": "艾尔伊洛",
+      "text": "1.【念力波】新增效果：先制+1。2.【幻化利刃】调整为最大体力值/2+个体值。",
+      "tags": [
+        "move"
+      ],
+      "move_overrides": [
+        {
+          "move": "念力波",
+          "priority": 1
+        },
+        {
+          "move": "幻化利刃",
+          "power_formula": "max_hp / 2 + iv"
+        }
+      ],
+      "needs_design": false
+    },
+    {
+      "id": 468,
+      "name": "罗德利斯",
+      "text": "1.【念力波】新增效果：先制+1。2.【幻化之火】100%令对手睡眠（2-3回合，对局内标识显示1-2回合），若未命中则100%令对手烧伤（1-2回合）。3.【天火凤凰】效果改为：15%令自身特攻+1；击败对方时令自身速度+1。",
+      "tags": [
+        "move"
+      ],
+      "move_overrides": [
+        {
+          "move": "念力波",
+          "priority": 1
+        },
+        {
+          "move": "幻化之火",
+          "replace_effects": [
+            {
+              "kind": "status",
+              "status": "sleep",
+              "chance": 1.0,
+              "duration": "2-3"
+            },
+            {
+              "kind": "status_on_miss",
+              "status": "burn",
+              "chance": 1.0,
+              "duration": "1-2"
+            }
+          ]
+        },
+        {
+          "move": "天火凤凰",
+          "replace_effects": [
+            {
+              "kind": "stat_stage",
+              "target": "self",
+              "stat": "spa",
+              "delta": 1,
+              "chance": 0.15
+            },
+            {
+              "kind": "stat_stage_on_ko",
+              "target": "self",
+              "stat": "spe",
+              "delta": 1
+            }
+          ]
+        }
+      ],
+      "needs_design": false
+    },
+    {
+      "id": 503,
+      "name": "泰格尔",
+      "text": "1.【绝境制裁】新增效果：先制+1。",
+      "tags": [
+        "move"
+      ],
+      "move_overrides": [
+        {
+          "move": "绝境制裁",
+          "priority": 1
+        }
+      ],
+      "needs_design": false
+    },
+    {
+      "id": 426,
+      "name": "迪尔科特",
+      "text": "1.【血色拳刃】威力改为150。2.【血之契约】效果改为：先制-1，失去当前体力1/2使自身特攻+2、速度和命中+1。3.【爆炎波动阵】效果改为：先制+1，自身体力小于1/4时威力为1.5倍。",
+      "tags": [
+        "move"
+      ],
+      "move_overrides": [
+        {
+          "move": "血色拳刃",
+          "power": 150
+        },
+        {
+          "move": "血之契约",
+          "priority": -1,
+          "replace_effects": [
+            {
+              "kind": "self_damage_fraction_current_hp",
+              "fraction": "1/2"
+            },
+            {
+              "kind": "stat_stage",
+              "target": "self",
+              "stat": "spa",
+              "delta": 2
+            },
+            {
+              "kind": "stat_stage",
+              "target": "self",
+              "stat": "spe",
+              "delta": 1
+            },
+            {
+              "kind": "stat_stage",
+              "target": "self",
+              "stat": "accuracy",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "move": "爆炎波动阵",
+          "priority": 1,
+          "power_multiplier_condition": {
+            "self_hp_below": 0.25,
+            "value": 1.5
+          }
+        }
+      ],
+      "needs_design": false
+    },
+    {
+      "id": 447,
+      "name": "格兰诺",
+      "text": "buff被动：格兰诺面对雄性精灵时获得40%减伤。2.【光舞冰裂】改为必中，效果改为：消除对方能力强化。3.【心灵能量】效果改为：下两回合必定暴击，若对方雄性，下两回合自身先制+1。",
+      "tags": [
+        "passive",
+        "move"
+      ],
+      "passive": [
+        {
+          "text": "面对雄性精灵时获得40%减伤",
+          "kind": "damage_reduction",
+          "value": 0.4,
+          "condition": {
+            "opponent_gender": "male"
+          }
+        }
+      ],
+      "move_overrides": [
+        {
+          "move": "光舞冰裂",
+          "accuracy": 100,
+          "always_hit": true,
+          "replace_effects": [
+            {
+              "kind": "clear_positive_stages",
+              "target": "opponent"
+            }
+          ]
+        },
+        {
+          "move": "心灵能量",
+          "replace_effects": [
+            {
+              "kind": "guaranteed_crit",
+              "duration": 2
+            },
+            {
+              "kind": "priority_bonus",
+              "value": 1,
+              "duration": 2,
+              "condition": {
+                "opponent_gender": "male"
+              }
+            }
+          ]
+        }
+      ],
+      "needs_design": false
+    },
+    {
+      "id": 88,
+      "name": "纳多雷",
+      "text": "1.【属性反转】施加场地效果[岩石封锁]——下10个回合，双方所有精灵攻击技能计算伤害以双攻中较低的一项计算。2.【地裂】命中后对方与自己均失去100点体力。",
+      "tags": [
+        "move",
+        "field",
+        "complex"
+      ],
+      "move_overrides": [
+        {
+          "move": "属性反转",
+          "replace_effects": [
+            {
+              "kind": "field_effect",
+              "name": "岩石封锁",
+              "duration": 10,
+              "effect": "use_lower_attack_stat"
+            }
+          ]
+        },
+        {
+          "move": "地裂",
+          "add_effects": [
+            {
+              "kind": "damage_both",
+              "value": 100
+            }
+          ]
+        }
+      ],
+      "needs_design": true,
+      "design_notes": "【岩石封锁】是全局伤害规则修改（取双攻较低者），属于 field 规则层，不能放在单技能效果里；需要引擎的 damage_context 钩子。地裂的“双方各扣 100”需要 damage_both（可击杀施法者）。P2 实现。"
+    },
+    {
+      "id": 113,
+      "name": "雷纳多",
+      "text": "技能【属性复制】PP改为1；效果改为：施加场地效果——5回合，己方出招前，双方在场精灵属性永久变为机械系。技能【魔动能量】威力改为150。",
+      "tags": [
+        "move",
+        "field"
+      ],
+      "move_overrides": [
+        {
+          "move": "属性复制",
+          "pp": 1,
+          "replace_effects": [
+            {
+              "kind": "field_effect",
+              "name": "属性复制",
+              "duration": 5,
+              "effect": "change_types_to_mechanical"
+            }
+          ]
+        },
+        {
+          "move": "魔动能量",
+          "power": 150
+        }
+      ],
+      "needs_design": true,
+      "design_notes": "场地效果把双方属性永久改为机械系，涉及 type mutation 与克制表重算；需要 field 修改 combatant.types 且本场不回滚。P2 实现；注意与双属性判定冲突。"
+    },
+    {
+      "id": 363,
+      "name": "鲁比克",
+      "text": "buff被动（100级生效）：鲁比克受到伤害时反弹本次伤害50%；若致死则反弹25%；累计可反弹的受伤害量最多为自身最大体力。",
+      "tags": [
+        "passive"
+      ],
+      "passive": [
+        {
+          "text": "受到伤害时反弹本次伤害50%；若致死则反弹25%；累计上限为自身最大体力",
+          "kind": "damage_reflect",
+          "value": 0.5,
+          "lethal_value": 0.25,
+          "cap": "self_max_hp"
+        }
+      ],
+      "needs_design": false
+    },
+    {
+      "id": 318,
+      "name": "卡鲁克斯",
+      "text": "【爆裂极突刺】100%降低对方攻击、防御、特攻等级-1。【碎心刺】威力+20。",
+      "tags": [
+        "move"
+      ],
+      "move_overrides": [
+        {
+          "move": "爆裂极突刺",
+          "add_effects": [
+            {
+              "kind": "stat_stage",
+              "target": "opponent",
+              "stat": "atk",
+              "delta": -1,
+              "chance": 1.0
+            },
+            {
+              "kind": "stat_stage",
+              "target": "opponent",
+              "stat": "def",
+              "delta": -1,
+              "chance": 1.0
+            },
+            {
+              "kind": "stat_stage",
+              "target": "opponent",
+              "stat": "spa",
+              "delta": -1,
+              "chance": 1.0
+            }
+          ]
+        },
+        {
+          "move": "碎心刺",
+          "power_delta": 20
+        }
+      ],
+      "needs_design": false
+    },
+    {
+      "id": 286,
+      "name": "闪光电击兔",
+      "text": "全部攻击技能暴击率提升为100%。攻击技能结束时若未造成伤害且自身存活，则回复至满体力。",
+      "tags": [
+        "passive"
+      ],
+      "passive": [
+        {
+          "text": "全部攻击技能暴击率100%",
+          "kind": "crit_rate_override",
+          "value": 1.0,
+          "scope": "all_attacks"
+        },
+        {
+          "text": "攻击技能结束时若未造成伤害且自身存活，回复至满体力",
+          "kind": "heal_to_full_on_zero_damage"
+        }
+      ],
+      "needs_design": false
+    },
+    {
+      "id": 264,
+      "name": "奈尼芬多",
+      "text": "1.【药剂反噬】PP改为3；改为被动：当对方回复体力时，消耗该技能1PP，令回复变为减少相应体力，并回复自身等量体力。2.【塞壬极乐】效果改为：回复双方精灵最大体力的1/8。3.【残念】效果改为：先制+1；回复对方20点体力；回合结束回复自身全部技能1PP。",
+      "tags": [
+        "move",
+        "passive",
+        "complex"
+      ],
+      "move_overrides": [
+        {
+          "move": "药剂反噬",
+          "pp": 3,
+          "replace_effects": [
+            {
+              "kind": "passive_heal_inversion",
+              "cost_pp": 1
+            }
+          ]
+        },
+        {
+          "move": "塞壬极乐",
+          "replace_effects": [
+            {
+              "kind": "heal_both",
+              "fraction": "1/8"
+            }
+          ]
+        },
+        {
+          "move": "残念",
+          "priority": 1,
+          "replace_effects": [
+            {
+              "kind": "heal_opponent",
+              "value": 20
+            },
+            {
+              "kind": "restore_pp_all",
+              "value": 1,
+              "timing": "end_of_turn"
+            }
+          ]
+        }
+      ],
+      "needs_design": false,
+      "design_notes": "已实现（2026-11-29）：药剂反噬 被动——对方回复时消耗1PP，回复变扣血并回复自身等量（对方回满时不触发）；塞壬极乐 双方回1/8；残念 先制+1/回复对方20/回合结束全部技能+1PP。"
+    },
+    {
+      "id": 570,
+      "name": "克拉肯",
+      "text": "1.【逆水冰袭】威力改为150；命中后若对方存在能力等级弱化，则令自身获得对应的能力等级强化。2.【怒目而视】效果改为：令对方特攻-2，防御、特防-1。3.【海啸】效果改为：先制+1；附加20点固定伤害；击败对方时令对方新登场精灵特攻-1。",
+      "tags": [
+        "move"
+      ],
+      "move_overrides": [
+        {
+          "move": "逆水冰袭",
+          "power": 150,
+          "replace_effects": [
+            {
+              "kind": "copy_negative_stages",
+              "target": "self"
+            }
+          ]
+        },
+        {
+          "move": "怒目而视",
+          "replace_effects": [
+            {
+              "kind": "stat_stage",
+              "target": "opponent",
+              "stat": "spa",
+              "delta": -2
+            },
+            {
+              "kind": "stat_stage",
+              "target": "opponent",
+              "stat": "def",
+              "delta": -1
+            },
+            {
+              "kind": "stat_stage",
+              "target": "opponent",
+              "stat": "spd",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "move": "海啸",
+          "priority": 1,
+          "replace_effects": [
+            {
+              "kind": "fixed_damage",
+              "value": 20
+            },
+            {
+              "kind": "on_ko_stat_stage",
+              "target": "opponent_next",
+              "stat": "spa",
+              "delta": -1
+            }
+          ]
+        }
+      ],
+      "needs_design": false
+    },
+    {
+      "id": 617,
+      "name": "肯佩德",
+      "text": "1.【黑色漩涡】效果改为：清除双方攻击、防御能力等级变化，清除成功恢复自身最大体力的1/2。2.【黑暗操控】PP改为2；被动：受到攻击后消耗该技能1PP，令自身基础攻击能力值变为对方双攻中较高的一项。3.【暗流深渊】效果改为：令自身防御+2、攻击-1。",
+      "tags": [
+        "move",
+        "passive",
+        "complex"
+      ],
+      "move_overrides": [
+        {
+          "move": "黑色漩涡",
+          "replace_effects": [
+            {
+              "kind": "clear_stages",
+              "target": "both",
+              "stats": [
+                "atk",
+                "def"
+              ]
+            },
+            {
+              "kind": "heal_if_cleared",
+              "fraction": "1/2"
+            }
+          ]
+        },
+        {
+          "move": "黑暗操控",
+          "pp": 2,
+          "replace_effects": [
+            {
+              "kind": "passive_on_hit",
+              "cost_pp": 1,
+              "effect": "set_base_atk_to_opponent_higher_atk"
+            }
+          ]
+        },
+        {
+          "move": "暗流深渊",
+          "replace_effects": [
+            {
+              "kind": "stat_stage",
+              "target": "self",
+              "stat": "def",
+              "delta": 2
+            },
+            {
+              "kind": "stat_stage",
+              "target": "self",
+              "stat": "atk",
+              "delta": -1
+            }
+          ]
+        }
+      ],
+      "needs_design": false,
+      "design_notes": "已实现（2026-11-29）：黑色漩涡 清双方攻防等级，确有清除才回1/2；黑暗操控 PP2，被攻击后消耗1PP令自身攻击能力值变为对方双攻较高者；暗流深渊 防御+2攻击-1。"
+    },
+    {
+      "id": 1277,
+      "name": "雷纳尔多",
+      "text": "技能【属性复制】PP改为1；效果改为：施加场地效果——5回合，己方出招前，双方在场精灵属性永久变为机械系。技能【魔动能量】威力改为150。",
+      "tags": [
+        "move",
+        "field"
+      ],
+      "move_overrides": [
+        {
+          "move": "属性复制",
+          "pp": 1,
+          "replace_effects": [
+            {
+              "kind": "field_effect",
+              "name": "属性复制",
+              "duration": 5,
+              "effect": "change_types_to_mechanical"
+            }
+          ]
+        },
+        {
+          "move": "魔动能量",
+          "power": 150
+        }
+      ],
+      "needs_design": true,
+      "design_notes": "与 113 雷纳多同文本，复用同一套 field/type mutation 设计；注意两只精灵的 Buff 不能重复计。P2 实现。"
+    },
+    {
+      "id": 142,
+      "name": "肯扎特",
+      "text": "S8赛季主场Buff：能力值攻击+20、体力上限+66、速度+18。【瞬踢】威力固定为70、先制+1；1回合内免疫能力等级下降，击败对方时效果延续1回合。【脚部强化】命中后令自身攻击、防御、特防、速度各+1。【膝撞】PP固定为10；命中后消除对方能力等级强化；一回合攻击1次，自身每损失100点体力额外攻击1次。",
+      "tags": [
+        "stat",
+        "move",
+        "complex"
+      ],
+      "stat_mods": {
+        "atk": 20,
+        "hp": 66,
+        "spe": 18
+      },
+      "move_overrides": [
+        {
+          "move": "瞬踢",
+          "power": 70,
+          "priority": 1,
+          "add_effects": [
+            {
+              "kind": "immune_stat_drop",
+              "duration": 1
+            }
+          ]
+        },
+        {
+          "move": "脚部强化",
+          "replace_effects": [
+            {
+              "kind": "stat_stage",
+              "target": "self",
+              "stat": "atk",
+              "delta": 1
+            },
+            {
+              "kind": "stat_stage",
+              "target": "self",
+              "stat": "def",
+              "delta": 1
+            },
+            {
+              "kind": "stat_stage",
+              "target": "self",
+              "stat": "spd",
+              "delta": 1
+            },
+            {
+              "kind": "stat_stage",
+              "target": "self",
+              "stat": "spe",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "move": "膝撞",
+          "pp": 10,
+          "replace_effects": [
+            {
+              "kind": "clear_positive_stages",
+              "target": "opponent"
+            },
+            {
+              "kind": "multi_hit_by_hp_loss",
+              "per_100_hp": 1
+            }
+          ]
+        }
+      ],
+      "needs_design": false,
+      "design_notes": "已实现（2026-11-29）：瞬踢 威力70/先制+1/本回合免疫对方造成的能力下降、击败对方延续1回合；脚部强化 四项+1；膝撞 PP10/消除对方强化/每损失100体力多打1次。"
+    },
+    {
+      "id": 429,
+      "name": "艾克里桑",
+      "text": "S8赛季主场Buff：体力+14。【幻化千鸟】下2回合，自身受到攻击时必定被致命一击且每回合回复30体力。【邪念附身】PP改为2；先制+1，令自身命中+1；2回合内自身受到致命一击时免疫伤害且令自身特攻+2，防御+1。【风之羽翼】先制+1，飞行系和超能系每有一系克制对方则额外先制+1。",
+      "tags": [
+        "stat",
+        "move",
+        "complex"
+      ],
+      "stat_mods": {
+        "hp": 14
+      },
+      "move_overrides": [
+        {
+          "move": "幻化千鸟",
+          "replace_effects": [
+            {
+              "kind": "self_guaranteed_crit_received",
+              "duration": 2
+            },
+            {
+              "kind": "heal_per_turn",
+              "value": 30,
+              "duration": 2
+            }
+          ]
+        },
+        {
+          "move": "邪念附身",
+          "pp": 2,
+          "priority": 1,
+          "replace_effects": [
+            {
+              "kind": "stat_stage",
+              "target": "self",
+              "stat": "accuracy",
+              "delta": 1
+            },
+            {
+              "kind": "immune_crit_damage",
+              "duration": 2
+            },
+            {
+              "kind": "on_crit_received",
+              "effects": [
+                {
+                  "kind": "stat_stage",
+                  "target": "self",
+                  "stat": "spa",
+                  "delta": 2
+                },
+                {
+                  "kind": "stat_stage",
+                  "target": "self",
+                  "stat": "def",
+                  "delta": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "move": "风之羽翼",
+          "priority": 1,
+          "replace_effects": [
+            {
+              "kind": "priority_bonus",
+              "value": 1,
+              "condition": {
+                "opponent_weak_to": [
+                  "flying",
+                  "psychic"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "needs_design": true,
+      "design_notes": "幻化千鸟是“自身被会心”与每回合回血；邪念附身需要 on_crit_received 事件与免疫会心伤害；风之羽翼需要按对手属性弱点动态加先制。P2 实现，依赖会心事件钩子。"
+    },
+    {
+      "id": 403,
+      "name": "泰瑞",
+      "text": "S8赛季主场Buff。【雷光爆裂拳】命中后将自身能力等级弱化转移给对方。【光之壁】PP固定为5、先制+1；命中后令对方失去100点体力；5回合内自身受到特殊攻击伤害减少50%，后出手时效果延续1回合。【闪电冲撞】PP固定为15、威力固定为90、先制+1；命中后回复自身150点体力。",
+      "tags": [
+        "move",
+        "complex"
+      ],
+      "move_overrides": [
+        {
+          "move": "雷光爆裂拳",
+          "add_effects": [
+            {
+              "kind": "transfer_negative_stages",
+              "target": "opponent"
+            }
+          ]
+        },
+        {
+          "move": "光之壁",
+          "pp": 5,
+          "priority": 1,
+          "replace_effects": [
+            {
+              "kind": "damage",
+              "value": 100
+            },
+            {
+              "kind": "damage_reduction",
+              "value": 0.5,
+              "duration": 5,
+              "scope": "special"
+            }
+          ]
+        },
+        {
+          "move": "闪电冲撞",
+          "pp": 15,
+          "power": 90,
+          "priority": 1,
+          "add_effects": [
+            {
+              "kind": "heal",
+              "value": 150
+            }
+          ]
+        }
+      ],
+      "needs_design": true,
+      "design_notes": "雷光爆裂拳要转移自身负面等级；光之壁要 5 回合特殊伤害减半 + 先制 + 固定扣血；闪电冲撞是固定威力/先制/回血。P2 实现，减伤属于 field/状态层。"
+    },
+    {
+      "id": 501,
+      "name": "巴斯特",
+      "text": "S8赛季主场Buff。【土遁击】先制+1，命中后清除对方全部能力强化，保留能力弱化。",
+      "tags": [
+        "move"
+      ],
+      "move_overrides": [
+        {
+          "move": "土遁击",
+          "priority": 1,
+          "add_effects": [
+            {
+              "kind": "clear_positive_stages",
+              "target": "opponent"
+            }
+          ]
+        }
+      ],
+      "needs_design": false
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+id: 421
+name: 厄尔塞拉
+build: PVP常见-保守
+types: [光]
+level: 100
+iv: 31
+nature: 保守
+ability: 未开启
+flags: [精灵Buff]
+evs: {hp: 176, atk: 0, def: 0, spa: 182, spd: 0, spe: 152}
+actual_stats: {hp: 389, atk: 174, def: 218, spa: 336, spd: 224, spe: 280}
+base_stats_derived: {hp: 102, atk: 79, def: 91, spa: 112, spd: 94, spe: 103}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 奇幻光芒, type: 光, category: special, power: 140, accuracy: 95, pp: 5, pp_max: 5, effect: 命中时有30%概率令对手中毒、烧伤或冻伤}
+  - {name: 光芒附体, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身攻击等级+1；技能使用成功时，100%改变自身防御等级+1；技能使用成功时，100%改变自身特攻等级+1；技能使用成功时，100%改变自身特防等级+1；技能使用成功时，100%改变自身速度等级+1}
+  - {name: 金光闪烁, type: 光, category: special, power: 90, accuracy: 100, pp: 20, pp_max: 20, effect: 消除对手能力提升状态}
+  - {name: 鬼火, type: 普通, category: status, power: 0, accuracy: 95, pp: 15, pp_max: 15, effect: 命中后100%令对方烧伤}

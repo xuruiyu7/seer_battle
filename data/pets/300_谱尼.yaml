@@ -1,0 +1,21 @@
+id: 300
+name: 谱尼
+build: 个体31-胆小-会心
+gender: 无
+types: [圣灵]
+level: 100
+iv: 31
+nature: 胆小
+ability: 会心
+evs: {hp: 4, atk: 0, def: 0, spa: 252, spd: 0, spe: 254}
+actual_stats: {hp: 382, atk: 230, def: 236, spa: 339, spd: 236, spe: 351}
+base_stats_derived: {hp: 120, atk: 110, def: 100, spa: 120, spd: 100, spe: 110}
+base_stats_note: BWIKI 核对：120/110/100/120/100/110，合计 660
+obtained: 2025-10-09
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_235109_896.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 圣灵魔闪光, type: 圣灵, category: special, power: 160, accuracy: 100, pp: 5, pp_max: 5, effect: 降低对方1/8的hp}
+  - {name: 虚无, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 1, pp_max: 1, effect: 2回合若本方先手攻击，使得对方的技能失效}
+  - {name: 生命, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 5, pp_max: 5, effect: 5回合内若使用技能则恢复100点体力值}
+  - {name: 圣堂之门, type: 圣灵, category: special, power: 100, accuracy: 100, pp: 15, pp_max: 15, effect: 消除对手能力提升状态}

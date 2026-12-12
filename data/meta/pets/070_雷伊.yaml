@@ -1,0 +1,19 @@
+id: 070
+name: 雷伊
+build: PVP常见-开朗
+types: [电]
+level: 100
+iv: 31
+nature: 开朗
+ability: 蓄电
+flags: [精灵Buff]
+evs: {hp: 4, atk: 252, def: 0, spa: 0, spd: 0, spe: 254}
+actual_stats: {hp: 284, atk: 315, def: 176, spa: 214, spd: 190, spe: 340}
+base_stats_derived: {hp: 71, atk: 108, def: 70, spa: 101, spd: 77, spe: 105}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 闪光击, type: 电, category: physical, power: 60, accuracy: 100, pp: 35, pp_max: 35, priority: 1}
+  - {name: 极光刃, type: 普通, category: physical, power: 130, accuracy: 100, pp: 20, pp_max: 20, effect: 消除对手能力提升状态}
+  - {name: 雷神天明闪, type: 电, category: physical, power: 160, accuracy: 100, always_hit: true, pp: 3, pp_max: 3, effect: 10%概率伤害为4倍}
+  - {name: 雷神觉醒, type: 普通, category: status, power: 0, accuracy: 100, pp: 20, pp_max: 20, effect: 技能使用成功时，100%改变自身攻击等级+2；技能使用成功时，100%改变自身速度等级+2}

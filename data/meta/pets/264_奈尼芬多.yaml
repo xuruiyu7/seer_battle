@@ -1,0 +1,19 @@
+id: 264
+name: 奈尼芬多
+build: PVP常见-保守
+types: [超能]
+level: 100
+iv: 31
+nature: 保守
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 252, atk: 0, def: 0, spa: 202, spd: 56, spe: 0}
+actual_stats: {hp: 424, atk: 221, def: 196, spa: 359, spd: 220, spe: 216}
+base_stats_derived: {hp: 110, atk: 105, def: 80, spa: 120, spd: 85, spe: 90}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 塞壬极乐, type: 超能, category: special, power: 145, accuracy: 100, pp: 5, pp_max: 5, effect: 命中后10%令对手睡眠}
+  - {name: 残念, type: 超能, category: special, power: 60, accuracy: 100, pp: 35, pp_max: 35}
+  - {name: 自勉, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身特攻等级+2}
+  - {name: 药剂反噬, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 下5回合对手使用体力药剂时效果变成减少相应的体力}

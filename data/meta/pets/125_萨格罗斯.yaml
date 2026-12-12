@@ -1,0 +1,20 @@
+id: 125
+name: 萨格罗斯
+build: PVP常见-开朗
+types: [战斗]
+level: 100
+iv: 31
+nature: 开朗
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 4, atk: 252, def: 0, spa: 0, spd: 0, spe: 254}
+actual_stats: {hp: 426, atk: 343, def: 236, spa: 167, spd: 232, spe: 358}
+stat_bonus: {hp: 20}
+base_stats_derived: {hp: 132, atk: 122, def: 100, spa: 75, spd: 98, spe: 113}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 幻魔空牙冲, type: 战斗, category: physical, power: 80, accuracy: 100, pp: 15, pp_max: 15, priority: 2, effect: 消除对手回合类效果；若对手中毒，技能威力翻倍}
+  - {name: 魔王炎击波, type: 战斗, category: special, power: 125, accuracy: 100, always_hit: true, pp: 10, pp_max: 10, effect: 给对手造成伤害时，伤害数值的50%恢复自身体力；消除对手能力提升状态}
+  - {name: 魔神功, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变自身攻击等级+2；技能使用成功时，100%改变自身防御等级+1；技能使用成功时，100%改变自身特防等级+1；2回合内每回合被攻击所受到的伤害不超过250}
+  - {name: 牙连绝袭击, type: 战斗, category: physical, power: 25, accuracy: 100, pp: 5, pp_max: 5, effect: 附加所造成伤害值10%的固定伤害；1回合做5~8次攻击}

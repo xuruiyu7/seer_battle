@@ -1,0 +1,19 @@
+id: 502
+name: 朵拉格
+build: PVP常见-保守
+types: [水, 龙]
+level: 100
+iv: 31
+nature: 保守
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 224, atk: 0, def: 0, spa: 202, spd: 0, spe: 84}
+actual_stats: {hp: 497, atk: 208, def: 226, spa: 359, spd: 226, spe: 241}
+base_stats_derived: {hp: 150, atk: 98, def: 95, spa: 120, spd: 95, spe: 92}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 水之龙息, type: 水龙, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 技能使用成功时，10%改变自身特攻等级+1}
+  - {name: 青龙的震怒, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身特攻等级+2；技能使用成功时，100%改变自身速度等级+1}
+  - {name: 暗涌突袭, type: 水, category: special, power: 60, accuracy: 100, pp: 25, pp_max: 25, priority: 1}
+  - {name: 真龙闪, type: 普通, category: physical, power: 120, accuracy: 95, pp: 10, pp_max: 10, effect: 消除对手能力提升状态}

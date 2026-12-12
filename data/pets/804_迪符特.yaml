@@ -1,0 +1,21 @@
+id: 804
+name: 迪符特
+build: 个体31-保守-未开启
+gender: 雄
+types: [普通]
+level: 100
+iv: 31
+nature: 保守
+ability: 未开启
+evs: {hp: 192, atk: 0, def: 0, spa: 254, spd: 0, spe: 64}
+actual_stats: {hp: 449, atk: 194, def: 206, spa: 373, spd: 206, spe: 242}
+base_stats_derived: {hp: 130, atk: 90, def: 85, spa: 120, spd: 85, spe: 95}
+base_stats_note: BWIKI 核对：130/90/85/120/85/95，合计 605
+obtained: 2026-10-02
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_234832_460.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 炫彩神力, type: 普通, category: special, power: 150, accuracy: 100, always_hit: true, pp: 5, pp_max: 5, effect: 命中后10%令对方害怕}
+  - {name: 山神护体, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变自身攻击等级+1；技能使用成功时，100%改变自身防御等级+1；技能使用成功时，100%改变自身特攻等级+1；技能使用成功时，100%改变自身特防等级+1；技能使用成功时，100%改变自身速度等级+1}
+  - {name: 瞬念袭, type: 普通, category: special, power: 65, accuracy: 100, pp: 25, pp_max: 25, priority: 1}
+  - {name: 元气吸收, type: 普通, category: special, power: 80, accuracy: 100, pp: 20, pp_max: 20, effect: 给予对方损伤的一半会回复自己的体力}

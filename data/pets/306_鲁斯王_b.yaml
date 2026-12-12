@@ -1,0 +1,21 @@
+id: 306
+name: 鲁斯王
+build: 个体28-顽皮-坚硬
+gender: 雄
+types: [水]
+level: 100
+iv: 28
+nature: 顽皮
+ability: 坚硬
+evs: {hp: 255, atk: 0, def: 255, spa: 0, spd: 0, spe: 0}
+actual_stats: {hp: 449, atk: 273, def: 311, spa: 200, spd: 217, spe: 205}
+base_stats_derived: {hp: 124, atk: 120, def: 93, spa: 95, spd: 92, spe: 86}
+base_stats_note: BWIKI 核对：124/120/93/95/92/86，合计 610
+obtained: 2025-06-03
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_234226_991.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 湍流龙击打, type: 水, category: physical, power: 150, accuracy: 100, pp: 5, pp_max: 5, effect: 连续使用每次威力增加20，最高威力190}
+  - {name: 水流喷射, type: 水, category: special, power: 40, accuracy: 100, pp: 20, pp_max: 20, priority: 1}
+  - {name: 克制, type: 普通, category: physical, power: 0, accuracy: 100, pp: 5, pp_max: 5, priority: -6, effect: 将所受的伤害2倍反馈给对手}
+  - {name: 剑舞, type: 普通, category: status, power: 0, accuracy: 100, pp: 15, pp_max: 15, effect: 技能使用成功时，100%改变自身攻击等级+2}

@@ -1,0 +1,19 @@
+id: 222
+name: 卡库
+build: PVP常见-保守
+types: [战斗]
+level: 100
+iv: 31
+nature: 保守
+ability: 回避
+flags: [精灵Buff]
+evs: {hp: 130, atk: 0, def: 128, spa: 252, spd: 0, spe: 0}
+actual_stats: {hp: 379, atk: 192, def: 232, spa: 342, spd: 204, spe: 218}
+base_stats_derived: {hp: 103, atk: 89, def: 82, spa: 106, spd: 84, spe: 91}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 斗魂, type: 普通, category: status, power: 0, accuracy: 100, pp: 20, pp_max: 20, effect: 技能使用成功时，100%改变自身特攻等级+2}
+  - {name: 狂暴斗气, type: 战斗, category: special, power: 140, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，15%改变对手特防等级-1}
+  - {name: 坚韧, type: 普通, category: status, power: 0, accuracy: 100, pp: 20, pp_max: 20, effect: 技能使用成功时，100%改变自身防御等级+1；技能使用成功时，100%改变自身特防等级+1}
+  - {name: 隔空掌, type: 战斗, category: special, power: 60, accuracy: 100, pp: 35, pp_max: 35, priority: 1}

@@ -1,0 +1,19 @@
+id: 674
+name: 洛迦
+build: PVP常见-开朗
+types: [战斗, 暗影]
+level: 100
+iv: 31
+nature: 开朗
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 0, atk: 192, def: 64, spa: 0, spd: 0, spe: 254}
+actual_stats: {hp: 373, atk: 314, def: 220, spa: 185, spd: 200, spe: 336}
+base_stats_derived: {hp: 116, atk: 115, def: 84, spa: 85, spd: 82, spe: 103}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 黑暗重击, type: 战斗暗影, category: physical, power: 115, accuracy: 95, pp: 10, pp_max: 10, effect: 额外附加50点固定伤害}
+  - {name: 究极迷踪步, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 1, pp_max: 1, effect: 2回合若本方先手攻击，使得对方的技能失效}
+  - {name: 迅影偷袭, type: 战斗暗影, category: physical, power: 60, accuracy: 100, pp: 30, pp_max: 30, priority: 1}
+  - {name: 近身格斗, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身攻击等级+2；技能使用成功时，100%改变自身防御等级+2}

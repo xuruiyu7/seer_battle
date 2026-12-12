@@ -1,0 +1,21 @@
+id: 462
+name: 阿尔达拉
+build: 个体31-开朗-精准
+gender: 雄
+types: [光, 飞行]
+level: 100
+iv: 31
+nature: 开朗
+ability: 精准
+evs: {hp: 4, atk: 252, def: 0, spa: 0, spd: 0, spe: 254}
+actual_stats: {hp: 360, atk: 319, def: 200, spa: 232, spd: 202, spe: 318}
+base_stats_derived: {hp: 109, atk: 110, def: 82, spa: 111, spd: 83, spe: 95}
+base_stats_note: BWIKI 核对：109/110/82/111/83/95，合计 590
+obtained: 2025-12-01
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_235300_369.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 光羽天翔, type: 光飞行, category: physical, power: 100, accuracy: 95, pp: 10, pp_max: 10, effect: 先出手的话威力为2倍}
+  - {name: 光闪击, type: 光, category: physical, power: 70, accuracy: 100, pp: 30, pp_max: 30, priority: 3}
+  - {name: 无畏, type: 普通, category: status, power: 0, accuracy: 100, pp: 15, pp_max: 15, effect: 技能使用成功时，100%改变自身攻击等级+2}
+  - {name: 飞旋冲击, type: 飞行, category: physical, power: 120, accuracy: 100, pp: 10, pp_max: 10, effect: 额外附加40点固定伤害}

@@ -1,0 +1,20 @@
+id: 798
+name: 卡修斯
+build: PVP常见-固执
+types: [地面, 暗影]
+level: 100
+iv: 31
+nature: 固执
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 252, atk: 174, def: 76, spa: 0, spd: 0, spe: 8}
+actual_stats: {hp: 446, atk: 347, def: 241, spa: 192, spd: 216, spe: 240}
+stat_bonus: {def: 20, spd: 20}
+base_stats_derived: {hp: 121, atk: 118, def: 83, spa: 89, spd: 80, spe: 101}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 量子绝灭波, type: 地面暗影, category: physical, power: 150, accuracy: 100, always_hit: true, pp: 5, pp_max: 5, effect: 30%概率令对手在3回合内每回合受到50点固定伤害}
+  - {name: 乾坤反转, type: 地面暗影, category: physical, power: 110, accuracy: 95, pp: 10, pp_max: 10, effect: 使对手的能力提升效果转化到自己身上}
+  - {name: 快攻, type: 普通, category: physical, power: 45, accuracy: 100, pp: 40, pp_max: 40, priority: 1}
+  - {name: 万山绝影, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身攻击等级+1；技能使用成功时，100%改变自身防御等级+1；技能使用成功时，100%改变自身特攻等级+1；技能使用成功时，100%改变自身特防等级+1；技能使用成功时，100%改变自身速度等级+1；技能使用成功时，100%改变自身命中等级+1}

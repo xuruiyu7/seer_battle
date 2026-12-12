@@ -1,0 +1,19 @@
+id: 535
+name: 古拉草
+build: PVP常见-狂妄
+types: [草]
+level: 100
+iv: 31
+nature: 狂妄
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 252, atk: 92, def: 0, spa: 0, spd: 166, spe: 0}
+actual_stats: {hp: 446, atk: 255, def: 232, spa: 238, spd: 303, spe: 172}
+base_stats_derived: {hp: 121, atk: 98, def: 98, spa: 101, spd: 99, spe: 78}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 绿色流星, type: 草, category: physical, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 命中后15%令对方中毒}
+  - {name: 复苏, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 5, pp_max: 5, effect: 恢复自身最大体力的1/1；100%令本方疲惫，1回合无法攻击}
+  - {name: 急速穿刺, type: 草, category: special, power: 65, accuracy: 95, pp: 30, pp_max: 30, priority: 1}
+  - {name: 叶绿光束, type: 草, category: special, power: 100, accuracy: 100, pp: 15, pp_max: 15, effect: 消除对手能力提升状态}

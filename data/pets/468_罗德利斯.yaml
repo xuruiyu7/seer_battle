@@ -1,0 +1,22 @@
+id: 468
+name: 罗德利斯
+build: 个体31-胆小-未开启
+gender: 雌
+types: [火, 超能]
+level: 100
+iv: 31
+nature: 胆小
+ability: 未开启
+flags: [精灵Buff]
+evs: {hp: 0, atk: 0, def: 0, spa: 255, spd: 0, spe: 255}
+actual_stats: {hp: 345, atk: 196, def: 194, spa: 327, spd: 200, spe: 347}
+base_stats_derived: {hp: 102, atk: 91, def: 79, spa: 114, spd: 82, spe: 108}
+base_stats_note: BWIKI 核对：102/91/79/114/82/108，合计 576
+obtained: 2026-01-05
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_235228_151.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 幻化之火, type: 普通, category: status, power: 0, accuracy: 90, pp: 20, pp_max: 20, effect: 命中后100%令对手睡眠}
+  - {name: 天火凤凰, type: 火超能, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 技能使用成功时，15%改变自身特攻等级+1}
+  - {name: 灼烧, type: 普通, category: status, power: 0, accuracy: 95, pp: 25, pp_max: 25, effect: 命中后100%令对方烧伤}
+  - {name: 念力波, type: 超能, category: special, power: 45, accuracy: 100, pp: 40, pp_max: 40}

@@ -1,0 +1,20 @@
+id: 359
+name: 布林克克
+build: 个体31-固执-?
+gender: 雌
+types: [水]
+level: 100
+iv: 31
+nature: 固执
+ability: 未开启
+evs: {hp: 252, atk: 254, def: 0, spa: 0, spd: 0, spe: 4}
+actual_stats: {hp: 424, atk: 369, def: 224, spa: 208, spd: 200, spe: 217}
+base_stats_derived: {hp: 110, atk: 118, def: 94, spa: 98, spd: 82, spe: 90}
+base_stats_note: BWIKI 核对：110/118/94/98/82/90，合计 592
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_234124_277.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 混沌潮汐, type: 水, category: physical, power: 150, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，20%改变自身特攻等级+1}
+  - {name: 海妖之力, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身攻击等级+2}
+  - {name: 闪光一击, type: 普通, category: physical, power: 70, accuracy: 100, pp: 30, pp_max: 30, priority: 2}
+  - {name: 剧蚀之触, type: 普通, category: physical, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 命中后10%令对方中毒}

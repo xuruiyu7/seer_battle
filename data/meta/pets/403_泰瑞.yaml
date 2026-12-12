@@ -1,0 +1,19 @@
+id: 403
+name: 泰瑞
+build: PVP常见-慎重
+types: [电]
+level: 100
+iv: 31
+nature: 慎重
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 252, atk: 0, def: 98, spa: 0, spd: 160, spe: 0}
+actual_stats: {hp: 454, atk: 276, def: 250, spa: 171, spd: 253, spe: 216}
+base_stats_derived: {hp: 125, atk: 120, def: 95, spa: 77, spd: 77, spe: 90}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 雷光爆裂拳, type: 电, category: physical, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 命中后10%令对方麻痹}
+  - {name: 光之壁, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 20, pp_max: 20, effect: 5回合自己受到特殊攻击伤害减半}
+  - {name: 闪电冲撞, type: 普通, category: physical, power: 40, accuracy: 100, pp: 35, pp_max: 35, priority: 1}
+  - {name: 力量之泉, type: 普通, category: status, power: 0, accuracy: 100, pp: 20, pp_max: 20, effect: 技能使用成功时，100%改变自身攻击等级+2}

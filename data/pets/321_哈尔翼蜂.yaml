@@ -1,0 +1,21 @@
+id: 321
+name: 哈尔翼蜂
+build: 个体31-胆小-飞空
+gender: 雌
+types: [飞行]
+level: 100
+iv: 31
+nature: 胆小
+ability: 飞空
+evs: {hp: 4, atk: 0, def: 0, spa: 252, spd: 0, spe: 254}
+actual_stats: {hp: 342, atk: 212, def: 202, spa: 309, spd: 180, spe: 347}
+base_stats_derived: {hp: 100, atk: 100, def: 83, spa: 105, spd: 72, spe: 108}
+base_stats_note: BWIKI 核对：100/100/83/105/72/108，合计 568
+obtained: 2025-12-15
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_234530_442.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 龙卷冲击波, type: 飞行, category: special, power: 140, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，20%改变自身特攻等级+1}
+  - {name: 追击式, type: 普通, category: status, power: 0, accuracy: 100, pp: 20, pp_max: 20, effect: 技能使用成功时，100%改变自身特攻等级+2}
+  - {name: 急速燕返, type: 飞行, category: physical, power: 65, accuracy: 100, always_hit: true, pp: 20, pp_max: 20, priority: 1}
+  - {name: 快击, type: 飞行, category: physical, power: 50, accuracy: 100, pp: 20, pp_max: 20, priority: 2}

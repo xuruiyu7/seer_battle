@@ -1,0 +1,19 @@
+id: 804
+name: 迪符特
+build: PVP常见-保守
+types: [普通]
+level: 100
+iv: 31
+nature: 保守
+ability: 未开启
+flags: [精灵Buff]
+evs: {hp: 184, atk: 0, def: 0, spa: 242, spd: 0, spe: 84}
+actual_stats: {hp: 447, atk: 194, def: 206, spa: 370, spd: 206, spe: 247}
+base_stats_derived: {hp: 130, atk: 90, def: 85, spa: 120, spd: 85, spe: 95}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 炫彩神力, type: 普通, category: special, power: 150, accuracy: 100, always_hit: true, pp: 5, pp_max: 5, effect: 命中后10%令对方害怕}
+  - {name: 山神护体, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变自身攻击等级+1；技能使用成功时，100%改变自身防御等级+1；技能使用成功时，100%改变自身特攻等级+1；技能使用成功时，100%改变自身特防等级+1；技能使用成功时，100%改变自身速度等级+1}
+  - {name: 瞬念袭, type: 普通, category: special, power: 65, accuracy: 100, pp: 25, pp_max: 25, priority: 1}
+  - {name: 元气吸收, type: 普通, category: special, power: 80, accuracy: 100, pp: 20, pp_max: 20, effect: 给予对方损伤的一半会回复自己的体力}

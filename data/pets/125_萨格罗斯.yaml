@@ -1,0 +1,23 @@
+id: 125
+name: 萨格罗斯
+build: 个体31-固执-反击
+gender: 雄
+types: [战斗]
+level: 100
+iv: 31
+nature: 固执
+ability: 反击
+evs: {hp: 156, atk: 102, def: 0, spa: 0, spd: 0, spe: 252}
+actual_stats: {hp: 464, atk: 336, def: 236, spa: 167, spd: 232, spe: 325}
+base_stats_derived: {hp: 132, atk: 122, def: 100, spa: 75, spd: 98, spe: 113}
+stat_bonus: {hp: 20}
+stat_bonus_note: BWIKI 种族值重算后的差额（红色数值/刻印/异能修正），用于对齐面板
+base_stats_note: BWIKI 核对：132/122/100/75/98/113，合计 640
+obtained: 2025-11-02
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_234936_651.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 牙连绝袭击, type: 战斗, category: physical, power: 25, accuracy: 100, pp: 5, pp_max: 5, effect: 附加所造成伤害值10%的固定伤害；1回合做5~8次攻击}
+  - {name: 魔神功, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变自身攻击等级+2；技能使用成功时，100%改变自身防御等级+1；技能使用成功时，100%改变自身特防等级+1；2回合内每回合被攻击所受到的伤害不超过250}
+  - {name: 幻魔空牙冲, type: 战斗, category: physical, power: 80, accuracy: 100, pp: 15, pp_max: 15, priority: 2, effect: 消除对手回合类效果；若对手中毒，技能威力翻倍}
+  - {name: 魔王炎击波, type: 战斗, category: special, power: 125, accuracy: 100, always_hit: true, pp: 10, pp_max: 10, effect: 给对手造成伤害时，伤害数值的50%恢复自身体力；消除对手能力提升状态}

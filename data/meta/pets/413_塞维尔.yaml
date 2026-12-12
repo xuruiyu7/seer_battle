@@ -1,0 +1,19 @@
+id: 413
+name: 塞维尔
+build: PVP常见-开朗
+types: [龙]
+level: 100
+iv: 31
+nature: 开朗
+ability: 未开启
+flags: [精灵Buff]
+evs: {hp: 0, atk: 255, def: 0, spa: 0, spd: 0, spe: 255}
+actual_stats: {hp: 381, atk: 331, def: 228, spa: 203, spd: 216, spe: 334}
+base_stats_derived: {hp: 120, atk: 116, def: 96, spa: 95, spd: 90, spe: 102}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 龙腾裂天震, type: 龙, category: physical, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 命中后10%令对方害怕}
+  - {name: 神龙护盾, type: 普通, category: status, power: 0, accuracy: 100, pp: 15, pp_max: 15, effect: 技能使用成功时，100%改变自身攻击等级+2；技能使用成功时，100%改变自身命中等级+1}
+  - {name: 龙翔天驱, type: 飞行, category: physical, power: 95, accuracy: 95, pp: 25, pp_max: 25, effect: 10%令对手疲惫2回合}
+  - {name: 重踏, type: 普通, category: physical, power: 60, accuracy: 100, pp: 35, pp_max: 35, priority: 1}

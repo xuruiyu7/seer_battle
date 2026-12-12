@@ -1,0 +1,19 @@
+id: 1027
+name: 极寒冰蛛
+build: PVP常见-固执
+types: [冰]
+level: 100
+iv: 31
+nature: 固执
+ability: 冰霜
+flags: [精灵Buff]
+evs: {hp: 108, atk: 166, def: 128, spa: 0, spd: 0, spe: 108}
+actual_stats: {hp: 420, atk: 336, def: 242, spa: 185, spd: 204, spe: 247}
+base_stats_derived: {hp: 126, atk: 114, def: 87, spa: 85, spd: 84, spe: 92}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 零度猎袭, type: 冰, category: physical, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 技能使用成功时，10%改变自身攻击等级+1}
+  - {name: 蛛网领域, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变自身速度等级+1；3回合内每回合使用技能恢复自身最大体力的1/5}
+  - {name: 冰刺突击, type: 冰, category: physical, power: 65, accuracy: 100, pp: 25, pp_max: 25, priority: 1}
+  - {name: 极寒之境, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变自身攻击等级+1；技能使用成功时，100%改变自身防御等级+1；技能使用成功时，100%改变自身特防等级+1}

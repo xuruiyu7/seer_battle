@@ -1,0 +1,19 @@
+id: 1055
+name: 佩罗姆
+build: PVP常见-保守
+types: [机械]
+level: 100
+iv: 31
+nature: 保守
+ability: 未开启
+flags: [精灵Buff]
+evs: {hp: 116, atk: 0, def: 54, spa: 252, spd: 88, spe: 0}
+actual_stats: {hp: 426, atk: 176, def: 239, spa: 364, spd: 240, spe: 216}
+base_stats_derived: {hp: 128, atk: 80, def: 95, spa: 116, spd: 91, spe: 90}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 离子加农炮, type: 机械, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 命中后10%令对方麻痹}
+  - {name: 干扰弹, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变对手攻击等级-1；技能使用成功时，100%改变对手防御等级-1；技能使用成功时，100%改变对手特攻等级-1；技能使用成功时，100%改变对手特防等级-1；技能使用成功时，100%改变对手速度等级-1；技能使用成功时，100%改变对手命中等级-1}
+  - {name: 远程导弹, type: 机械, category: special, power: 80, accuracy: 100, pp: 20, pp_max: 20, priority: 2}
+  - {name: 机甲升级, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变自身特攻等级+2；技能使用成功时，100%改变自身防御等级+1；技能使用成功时，100%改变自身特防等级+1}

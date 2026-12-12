@@ -1,0 +1,21 @@
+id: 288
+name: 厄斯沃姆
+build: 个体31-固执-未开启
+gender: 无
+types: [机械]
+level: 100
+iv: 31
+nature: 固执
+ability: 未开启
+evs: {hp: 128, atk: 254, def: 0, spa: 0, spd: 128, spe: 0}
+actual_stats: {hp: 363, atk: 362, def: 196, spa: 185, spd: 228, spe: 232}
+base_stats_derived: {hp: 95, atk: 115, def: 80, spa: 85, spd: 80, spe: 98}
+base_stats_note: BWIKI 核对：95/115/80/85/80/98，合计 553
+obtained: 2025-11-21
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_234703_074.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 千斤扳手, type: 机械, category: physical, power: 115, accuracy: 100, pp: 15, pp_max: 15, priority: 1}
+  - {name: 索命绞刑台, type: 机械, category: physical, power: 130, accuracy: 90, pp: 5, pp_max: 5, effect: 10%令对手疲惫2回合}
+  - {name: 推进冲击, type: 普通, category: physical, power: 90, accuracy: 100, pp: 20, pp_max: 20, priority: 1}
+  - {name: 无尽纠缠, type: 普通, category: status, power: 0, accuracy: 95, pp: 5, pp_max: 5, effect: 2回合攻击伤害是正常状态下的2倍}

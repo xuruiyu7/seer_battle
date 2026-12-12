@@ -1,0 +1,19 @@
+id: 286
+name: 闪光电击兔
+build: PVP常见-保守
+types: [电]
+level: 100
+iv: 31
+nature: 保守
+ability: 未开启
+flags: [精灵Buff]
+evs: {hp: 252, atk: 0, def: 0, spa: 38, spd: 208, spe: 12}
+actual_stats: {hp: 414, atk: 176, def: 196, spa: 314, spd: 278, spe: 159}
+base_stats_derived: {hp: 105, atk: 80, def: 80, spa: 120, spd: 95, spe: 60}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 电能狂暴, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身特攻等级+2；技能使用成功时，100%改变自身特防等级-1}
+  - {name: 百万吨冲顶, type: 普通, category: physical, power: 135, accuracy: 100, pp: 5, pp_max: 5, effect: 5%令本方疲惫，1回合无法攻击}
+  - {name: 鬼脸, type: 普通, category: status, power: 0, accuracy: 100, pp: 15, pp_max: 15, effect: 技能使用成功时，100%改变对手速度等级-2}
+  - {name: 遍地开花, type: 电, category: special, power: 135, accuracy: 100, pp: 15, pp_max: 15, effect: 命中后10%令对方麻痹}

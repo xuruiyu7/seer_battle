@@ -1,0 +1,19 @@
+id: 691
+name: 泰勒斯
+build: PVP常见-固执
+types: [普通]
+level: 100
+iv: 31
+nature: 固执
+ability: 平衡
+flags: [精灵Buff]
+evs: {hp: 144, atk: 254, def: 112, spa: 0, spd: 0, spe: 0}
+actual_stats: {hp: 409, atk: 347, def: 240, spa: 187, spd: 198, spe: 226}
+base_stats_derived: {hp: 116, atk: 108, def: 88, spa: 86, spd: 81, spe: 95}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 破空裂击, type: 普通, category: physical, power: 145, accuracy: 95, pp: 5, pp_max: 5, effect: 技能使用成功时，10%改变自身攻击等级+1}
+  - {name: 清除术, type: 普通, category: status, power: 0, accuracy: 100, pp: 20, pp_max: 20, effect: 消除对手能力提升状态}
+  - {name: 战斗数据, type: 普通, category: status, power: 0, accuracy: 100, pp: 20, pp_max: 20, effect: 技能使用成功时，100%改变自身攻击等级+2}
+  - {name: 闪光一击, type: 普通, category: physical, power: 70, accuracy: 100, pp: 30, pp_max: 30, priority: 2}

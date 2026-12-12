@@ -1,0 +1,21 @@
+id: 755
+name: 斯普林特
+build: 个体31-胆小-未开启
+gender: 雄
+types: [冰, 暗影]
+level: 100
+iv: 31
+nature: 胆小
+ability: 未开启
+evs: {hp: 0, atk: 0, def: 0, spa: 255, spd: 0, spe: 255}
+actual_stats: {hp: 391, atk: 183, def: 198, spa: 335, spd: 208, spe: 320}
+base_stats_derived: {hp: 125, atk: 84, def: 81, spa: 118, spd: 86, spe: 96}
+base_stats_note: BWIKI 核对：125/84/81/118/86/96，合计 590
+obtained: 2026-09-19
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_235545_805.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 灵魂寄托, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 1, pp_max: 1, effect: 消耗自身全部体力，己方下2次攻击技能必定打出致命一击}
+  - {name: 紫雾霜冻, type: 冰暗影, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 若本次攻击造成的伤害小于100，则自身特攻提升1个等级}
+  - {name: 黑暗突击, type: 暗影, category: special, power: 65, accuracy: 100, pp: 30, pp_max: 30, priority: 1}
+  - {name: 黑暗遮蔽, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 5, pp_max: 5, effect: 2回合内特殊攻击对自身必定miss}

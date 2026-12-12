@@ -1,0 +1,19 @@
+id: 1250
+name: 闪光水晶鸭
+build: PVP常见-固执
+types: [水]
+level: 100
+iv: 31
+nature: 固执
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 204, atk: 230, def: 0, spa: 0, spd: 0, spe: 76}
+actual_stats: {hp: 430, atk: 358, def: 232, spa: 187, spd: 204, spe: 241}
+base_stats_derived: {hp: 119, atk: 116, def: 98, spa: 86, spd: 84, spe: 93}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 破晶碎裂击, type: 水, category: physical, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 对方处于冻伤状态时，附加50点伤害}
+  - {name: 踏浪, type: 普通, category: status, power: 0, accuracy: 100, pp: 25, pp_max: 25, effect: 技能使用成功时，100%改变自身攻击等级+1；技能使用成功时，100%改变自身速度等级+1}
+  - {name: 水晶屏障, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 5, pp_max: 5, effect: 2回合内特殊攻击对自身必定miss}
+  - {name: 碧水寒天, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变对手防御等级-1；技能使用成功时，100%改变对手特防等级-1；技能使用成功时，100%改变对手速度等级-1；命中后30%令对方冻伤}

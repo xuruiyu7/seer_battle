@@ -1,0 +1,21 @@
+id: 584
+name: 阿哆啦
+build: 个体31-开朗-回避
+gender: 雌
+types: [飞行]
+level: 100
+iv: 31
+nature: 开朗
+ability: 回避
+evs: {hp: 0, atk: 255, def: 0, spa: 0, spd: 0, spe: 255}
+actual_stats: {hp: 357, atk: 339, def: 198, spa: 174, spd: 208, spe: 342}
+base_stats_derived: {hp: 108, atk: 120, def: 81, spa: 79, spd: 86, spe: 106}
+base_stats_note: BWIKI 核对：108/120/81/79/86/106，合计 580
+obtained: 2025-12-27
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_234520_991.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 绝影猎杀, type: 飞行, category: physical, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 技能使用成功时，10%改变自身攻击等级+1}
+  - {name: 恐惧之风, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变对手攻击等级-2；技能使用成功时，100%改变对手命中等级-2}
+  - {name: 快击, type: 飞行, category: physical, power: 50, accuracy: 100, pp: 20, pp_max: 20, priority: 2}
+  - {name: 迷惑之风, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变对手特攻等级-2；技能使用成功时，100%改变对手速度等级-2}

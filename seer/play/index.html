@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>赛尔号 6v6 人机对弈</title>
+<style>
+  :root {
+    --bg: #0f1724; --panel: #172235; --panel2: #1e2b42; --line: #2b3b57;
+    --text: #e6edf7; --muted: #8fa1bd; --accent: #4fb3ff; --good: #3ccf7a; --warn: #f2b33d; --bad: #f05d5d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 16px; margin: 0 12px 0 0; }
+  select, button { font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
+  button { cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .4; cursor: default; }
+  button.primary { background: var(--accent); color: #06121f; border-color: var(--accent); font-weight: 600; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; padding: 14px 16px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .side-title { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+  .pet-name { font-size: 20px; font-weight: 700; }
+  .types span, .chip { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--line); margin-right: 4px; }
+  .hpbar { height: 12px; background: #0b111c; border-radius: 6px; overflow: hidden; margin: 6px 0 2px; border: 1px solid var(--line); }
+  .hpbar > div { height: 100%; transition: width .4s; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .muted { color: var(--muted); }
+  .stage-up { color: var(--good); } .stage-down { color: var(--bad); }
+  .status { color: var(--warn); font-weight: 600; }
+  .bench { margin-top: 8px; }
+  .chip.fainted { opacity: .4; text-decoration: line-through; }
+  .chip.active { border-color: var(--accent); }
+  .moves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .move { text-align: left; padding: 8px 10px; }
+  .move .mname { font-weight: 700; font-size: 15px; }
+  .move .meta { font-size: 12px; color: var(--muted); }
+  .switches { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .switch { text-align: left; min-width: 120px; }
+  .switch small { display: block; color: var(--muted); }
+  .section-label { margin-top: 14px; color: var(--muted); font-size: 12px; }
+  #log { max-height: 420px; overflow: auto; font-size: 13px; }
+  #log .turn { border-top: 1px solid var(--line); padding: 6px 0; }
+  #log .turn b { color: var(--accent); }
+  .banner { text-align: center; font-size: 22px; font-weight: 700; padding: 16px; }
+  .thinking { color: var(--warn); }
+  .prob { display: grid; grid-template-columns: 1fr 52px; gap: 6px; align-items: center; font-size: 13px; margin: 3px 0; }
+  .prob .bar { height: 6px; background: var(--accent); border-radius: 3px; }
+  .hint-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .hint-controls { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+  .hint-controls label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+  .hint-controls button { padding: 3px 8px; font-size: 12px; }
+  .hint-summary { font-size: 12px; padding: 6px 8px; border-radius: 6px; background: var(--panel2); border: 1px solid var(--line); margin-bottom: 8px; line-height: 1.5; }
+  .hint-win { font-weight: 700; }
+  .hint-win.good { color: var(--good); }
+  .hint-win.even { color: var(--accent); }
+  .hint-win.bad { color: var(--bad); }
+  .hint-opp { color: var(--muted); font-size: 12px; margin-top: 3px; }
+  .hint-item { padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; background: rgba(30,43,66,.55); margin-bottom: 7px; }
+  .hint-item.top { border-color: rgba(79,179,255,.55); background: rgba(79,179,255,.07); }
+  .hint-item-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; }
+  .hint-item-top b { color: var(--text); }
+  .hint-nums { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .hint-bar-wrap { height: 5px; background: #0b111c; border-radius: 3px; overflow: hidden; margin: 4px 0 5px; }
+  .hint-bar { height: 100%; background: var(--accent); border-radius: 3px; }
+  .hint-reason { font-size: 12px; color: #c7d6ec; line-height: 1.5; }
+  .hint-item.notrec { opacity: .62; border-style: dashed; }
+  .hint-counter { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .hint-legend { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+  .err { color: var(--bad); white-space: pre-wrap; }
+  .vs { text-align: center; color: var(--muted); margin: 8px 0; }
+  .matchup-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 14px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; margin: 8px 0; font-size: 13px; }
+  .matchup-bar .turn-pill { color: var(--muted); font-size: 12px; }
+  .matchup-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .eff { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 8px; border: 1px solid var(--line); }
+  .eff.super2 { color: #19e07a; border-color: #19e07a; background: rgba(25,224,122,.12); }
+  .eff.super1 { color: #7ee3a8; border-color: #3ccf7a; background: rgba(60,207,122,.08); }
+  .eff.neutral { color: var(--muted); }
+  .eff.weak { color: var(--warn); border-color: var(--warn); background: rgba(242,179,61,.1); }
+  .eff.zero { color: var(--bad); border-color: var(--bad); background: rgba(240,93,93,.12); }
+  .eff.danger { color: #ff6b6b; border-color: var(--bad); background: rgba(240,93,93,.15); }
+  .eff.safe { color: #5bd694; border-color: var(--good); background: rgba(60,207,122,.1); }
+  .mhead { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .switch .sw-eff { font-size: 11px; margin-top: 2px; }
+  #chartModal { display: none; position: fixed; inset: 0; background: rgba(6,11,20,.78); z-index: 50; padding: 20px; overflow: auto; }
+  #chartModal.open { display: flex; justify-content: center; align-items: flex-start; }
+  .chart-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; max-width: 96vw; overflow: auto; }
+  .chart-table { border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  .chart-table th, .chart-table td { border: 1px solid var(--line); padding: 3px 6px; text-align: center; min-width: 34px; }
+  .chart-table th { background: var(--panel2); font-weight: 600; }
+  .chart-table td.c2 { color: #19e07a; font-weight: 700; background: rgba(25,224,122,.12); }
+  .chart-table td.c05 { color: var(--warn); background: rgba(242,179,61,.1); }
+  .chart-table td.c0 { color: var(--bad); font-weight: 700; background: rgba(240,93,93,.16); }
+  .chart-table tr.hl-row th, .chart-table td.hl-col, .chart-table th.hl-col { outline: 1px solid var(--accent); }
+  .card:empty { display: none; }
+  #builder { display: none; padding: 14px 16px; }
+  body.building #builder { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; }
+  body.building main { display: none; }
+  @media (max-width: 900px) {
+    body.building #builder { grid-template-columns: 1fr; }
+    #builder > div:last-child { order: -1; }
+    .pool { max-height: 60vh; }
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .filters input { font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; min-width: 160px; }
+  .pool { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; max-height: calc(100vh - 190px); overflow: auto; }
+  .pcard { text-align: left; padding: 8px 10px; }
+  .pcard.taken { opacity: .35; }
+  .pcard .top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .pcard .nm { font-weight: 700; font-size: 15px; }
+  .pcard .meta, .slot .meta { font-size: 12px; color: var(--muted); }
+  .tag { font-size: 11px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--line); color: var(--muted); }
+  .tag.mine { color: var(--accent); border-color: var(--accent); }
+  .slot { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: center; padding: 8px; border: 1px dashed var(--line); border-radius: 8px; margin-bottom: 6px; min-height: 52px; }
+  .slot.filled { border-style: solid; background: var(--panel2); }
+  .slot .idx { color: var(--muted); text-align: center; font-weight: 700; }
+  .slot .ops button { padding: 2px 7px; margin-left: 2px; }
+  .lead { color: var(--warn); font-size: 11px; margin-left: 4px; }
+  .tag.pts.hot { color: var(--warn); border-color: var(--warn); }
+  .tag.ban { color: var(--bad); border-color: var(--bad); }
+  .points-line { margin-bottom: 8px; }
+  .points-line .over { color: var(--bad); }
+  .saved-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 4px 0; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <h1>赛尔号 6v6 人机对弈</h1>
+  <label>我的队伍 <select id="myTeam"></select></label>
+  <label>AI 队伍 <select id="aiTeam"></select></label>
+  <label>AI 强度 <select id="level"></select></label>
+  <button class="primary" id="newGame">开新一局</button>
+  <button id="openBuilder">组阵容</button>
+  <button id="openChart">属性克制表</button>
+  <span id="status" class="muted"></span>
+</header>
+<section id="builder">
+  <div class="card">
+    <div class="filters">
+      <input id="search" placeholder="搜名字 / 技能">
+      <select id="srcFilter"><option value="">全部</option><option value="pets">我的精灵</option><option value="meta">常见配置（视频）</option></select>
+      <select id="typeFilter"><option value="">所有属性</option></select>
+      <span class="muted" id="poolCount"></span>
+    </div>
+    <div class="pool" id="pool"></div>
+  </div>
+  <div>
+    <div class="card">
+      <div class="side-title">我的阵容（第 1 只是首发；同一物种只能带一只）</div>
+      <div class="muted" id="rulesNote" style="font-size:12px;margin-bottom:6px"></div>
+      <div id="slots"></div>
+      <div class="row" style="margin-top:8px">
+        <input id="teamName" placeholder="队伍名" style="flex:1;font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 10px">
+        <button id="saveTeam">保存</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="primary" id="useMine">用这队开局</button>
+        <button id="useAI">设为 AI 的队伍</button>
+        <button id="closeBuilder">返回对局</button>
+      </div>
+      <div id="builderMsg" class="muted" style="margin-top:6px"></div>
+    </div>
+    <div class="card" style="margin-top:14px"><div class="side-title">已保存的队伍</div><div id="savedList"></div></div>
+  </div>
+</section>
+<main>
+  <section>
+    <div class="card" id="aiCard"><div class="muted">点“开新一局”开始。</div></div>
+    <div id="matchupBar"></div>
+    <div class="card" id="meCard"></div>
+    <div class="card" id="actions" style="margin-top:14px"></div>
+  </section>
+  <aside>
+    <div class="card" id="aiThought"><div class="side-title">AI 上一回合的想法</div><div class="muted">—</div></div>
+    <div class="card" id="hintBox" style="margin-top:14px">
+      <div class="hint-head">
+        <div class="side-title" style="margin:0">AI 给你的建议（只用你能看到的信息）</div>
+        <div class="hint-controls">
+          <label><input type="checkbox" id="autoHint" checked> 每回合自动</label>
+          <button id="hintBtn" disabled>重算</button>
+        </div>
+      </div>
+      <div id="hint"><div class="muted" style="font-size:12px">开局后每回合自动给出建议与解释</div></div>
+    </div>
+    <div class="card" style="margin-top:14px"><div class="side-title">对战记录</div><div id="log"></div></div>
+  </aside>
+</main>
+<div id="chartModal">
+  <div class="chart-panel">
+    <div class="row" style="justify-content:space-between">
+      <div><b>赛尔号 16 属性克制表</b> <span class="muted" style="font-size:12px">行 = 攻击属性，列 = 防守属性；双属性按「拆分求和再除」（双 2→4，含 0→和/4，其余→和/2）</span></div>
+      <button id="closeChart">关闭</button>
+    </div>
+    <div id="chartBody"></div>
+  </div>
+</div>
+<script>
+const TYPE_COLOR = {"火":"#ff7a45","水":"#3fa7ff","草":"#47c06b","电":"#f5d33b","冰":"#7fe0f0","飞行":"#9bb7ff","超能":"#e173d6",
+  "战斗":"#d9534f","地面":"#c8a15a","机械":"#9aa7b8","光":"#ffe9a6","暗影":"#8a6bd1","普通":"#c7c7c7","龙":"#7a6cff","神秘":"#4ad8b6","圣灵":"#ffd36b"};
+const ALL_TYPES = ["普通","火","水","草","电","冰","飞行","地面","机械","超能","战斗","光","暗影","神秘","龙","圣灵"];
+const TYPE_SINGLE = {
+  "普通": {},
+  "草": {"水":2,"地面":2,"光":2,"草":0.5,"火":0.5,"飞行":0.5,"机械":0.5,"圣灵":0.5},
+  "水": {"火":2,"地面":2,"草":0.5,"水":0.5,"圣灵":0.5},
+  "火": {"草":2,"机械":2,"冰":2,"水":0.5,"火":0.5,"圣灵":0.5},
+  "飞行": {"草":2,"战斗":2,"电":0.5,"机械":0.5},
+  "电": {"水":2,"飞行":2,"暗影":2,"草":0.5,"电":0.5,"神秘":0.5,"圣灵":0.5,"地面":0},
+  "机械": {"冰":2,"战斗":2,"水":0.5,"火":0.5,"电":0.5,"机械":0.5},
+  "地面": {"火":2,"电":2,"机械":2,"草":0.5,"超能":0.5,"暗影":0.5,"龙":0.5,"圣灵":0.5,"飞行":0},
+  "冰": {"草":2,"飞行":2,"地面":2,"水":0.5,"火":0.5,"机械":0.5,"冰":0.5,"圣灵":0.5},
+  "超能": {"战斗":2,"神秘":2,"机械":0.5,"超能":0.5,"光":0},
+  "战斗": {"机械":2,"冰":2,"龙":2,"圣灵":2,"超能":0.5,"战斗":0.5,"暗影":0.5},
+  "光": {"超能":2,"暗影":2,"机械":0.5,"冰":0.5,"光":0.5,"圣灵":0.5,"草":0},
+  "暗影": {"超能":2,"暗影":2,"机械":0.5,"冰":0.5,"光":0.5,"圣灵":0.5},
+  "神秘": {"电":2,"神秘":2,"圣灵":2,"地面":0.5,"战斗":0.5},
+  "龙": {"冰":2,"龙":2,"圣灵":2,"草":0.5,"水":0.5,"火":0.5,"电":0.5},
+  "圣灵": {"草":2,"水":2,"火":2,"电":2,"冰":2,"战斗":0.5,"神秘":0.5,"龙":0.5}
+};
+const SORTED_TYPES = [...ALL_TYPES].sort((a, b) => b.length - a.length);
+function splitTypeName(name) {
+  let raw = String(name || "").trim();
+  if (!raw || raw === "?") return [];
+  const parts = [];
+  while (raw) {
+    const hit = SORTED_TYPES.find(t => raw.startsWith(t));
+    if (!hit) return [];
+    parts.push(hit);
+    raw = raw.slice(hit.length);
+  }
+  return parts;
+}
+function singleMult(atk, def) {
+  const row = TYPE_SINGLE[atk];
+  return row && Object.prototype.hasOwnProperty.call(row, def) ? row[def] : 1;
+}
+function combineCoeffs(cs) {
+  if (cs.length === 1) return cs[0];
+  const total = cs.reduce((a, b) => a + b, 0);
+  if (cs.every(v => v === 2)) return 4;
+  if (cs.some(v => v === 0)) return total / 4;
+  return total / 2;
+}
+function typeEff(moveType, defTypes) {
+  const parts = splitTypeName(moveType);
+  if (!parts.length || !defTypes || !defTypes.length) return null;
+  if (parts.length === 1) return combineCoeffs(defTypes.map(d => singleMult(parts[0], d)));
+  if (defTypes.length === 1) return combineCoeffs(parts.map(p => singleMult(p, defTypes[0])));
+  const per = parts.map(p => combineCoeffs(defTypes.map(d => singleMult(p, d))));
+  return per.reduce((a, b) => a + b, 0) / per.length;
+}
+function fmtMult(v) {
+  if (v == null) return "—";
+  const s = Number.isInteger(v) ? String(v) : String(Math.round(v * 1000) / 1000);
+  return `${s}×`;
+}
+function effBadge(v, asDefense = false, prefix = "") {
+  if (v == null) return "";
+  let cls = "neutral", label = fmtMult(v);
+  if (asDefense) {
+    if (v === 0) { cls = "safe"; label = "0× 免疫"; }
+    else if (v < 1) { cls = "safe"; label = `${fmtMult(v)} 抗性`; }
+    else if (v > 1) { cls = "danger"; label = `${fmtMult(v)} 被克`; }
+  } else {
+    if (v === 0) { cls = "zero"; label = "0× 无效"; }
+    else if (v >= 2) { cls = "super2"; label = `${fmtMult(v)} ${v >= 4 ? "极克" : "克制"}`; }
+    else if (v > 1) { cls = "super1"; label = `${fmtMult(v)} 克制`; }
+    else if (v < 1) { cls = "weak"; label = `${fmtMult(v)} 微弱`; }
+  }
+  return `<span class="eff ${cls}">${esc(prefix)}${label}</span>`;
+}
+function stabTypes(types) {
+  const list = [...(types || [])];
+  if (list.length === 2) list.push(list[0] + list[1]);
+  return list;
+}
+function bestAttackEff(pet, defTypes) {
+  if (!defTypes || !defTypes.length) return null;
+  let best = null;
+  const usable = (pet.moves || []).filter(m => m.power > 0 && (m.pp == null || m.pp > 0));
+  for (const m of usable) {
+    const e = typeEff(m.type, defTypes);
+    if (e != null && (best == null || e > best)) best = e;
+  }
+  if (best == null) {
+    for (const t of stabTypes(pet.types)) {
+      const e = typeEff(t, defTypes);
+      if (e != null && (best == null || e > best)) best = e;
+    }
+  }
+  return best;
+}
+function worstDefenseEff(myTypes, foeTypes) {
+  if (!myTypes || !myTypes.length || !foeTypes || !foeTypes.length) return null;
+  let worst = null;
+  for (const t of stabTypes(foeTypes)) {
+    const e = typeEff(t, myTypes);
+    if (e != null && (worst == null || e > worst)) worst = e;
+  }
+  return worst;
+}
+function activeAiPet() { return S && S.ai ? (S.ai.team || []).find(p => p.active) || null : null; }
+let S = null, pendingSlot = null, busy = false, hintSeq = 0, hintLoading = false;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+async function api(path, body) {
+  const res = await fetch(path, body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const data = await res.json();
+  if (data.error) throw new Error(data.error);
+  return data;
+}
+
+function typeChips(types) {
+  return `<span class="types">${(types||[]).map(t => `<span style="border-color:${TYPE_COLOR[t]||'#555'};color:${TYPE_COLOR[t]||'#ddd'}">${esc(t)}</span>`).join("")}</span>`;
+}
+function hpColor(r) { return r > .5 ? "var(--good)" : r > .2 ? "var(--warn)" : "var(--bad)"; }
+function stages(st) {
+  const parts = Object.entries(st||{}).map(([k,v]) => `<span class="${v>0?'stage-up':'stage-down'}">${esc(k)}${v>0?'+':''}${v}</span>`);
+  return parts.length ? parts.join(" ") : `<span class="muted">能力等级无变化</span>`;
+}
+
+function renderAI() {
+  const ai = S.ai, act = ai.team.find(p => p.active) || {};
+  const ratio = act.hp_ratio ?? 1;
+  const bench = ai.team.map(p => `<span class="chip ${p.fainted?'fainted':''} ${p.active?'active':''}" title="${esc((p.seen_moves||[]).join('、'))}">${esc(p.name)}${p.fainted?'':` ${Math.round(p.hp_ratio*100)}%`}</span>`).join("")
+    + (ai.unseen ? `<span class="chip">未登场 ×${ai.unseen}</span>` : "");
+  $("aiCard").innerHTML = `
+    <div class="side-title">AI（${esc(S.level_name)}）· 存活 ${ai.alive}/6</div>
+    <div class="row"><span class="pet-name">${esc(ai.active_name)}</span>${typeChips(act.types)}<span class="status">${esc(act.status||"")}</span></div>
+    <div class="hpbar"><div style="width:${ratio*100}%;background:${hpColor(ratio)}"></div></div>
+    <div class="row muted">血条约 ${Math.round(ratio*100)}%（看不到具体体力）· ${stages(ai.stages)}</div>
+    <div class="row muted" style="margin-top:4px">已见技能：${esc((act.seen_moves||[]).join("、") || "暂无")}</div>
+    <div class="bench row">${bench}</div>`;
+}
+
+function renderMe() {
+  const me = S.me, act = me.team[me.active - 1];
+  const ratio = act.hp / act.max_hp;
+  const bench = me.team.map(p => `<span class="chip ${p.fainted?'fainted':''} ${p.slot===me.active?'active':''}">${esc(p.name)} ${p.hp}/${p.max_hp}${p.status?' · '+esc(p.status):''}</span>`).join("");
+  $("meCard").innerHTML = `
+    <div class="side-title">你</div>
+    <div class="row"><span class="pet-name">${esc(act.name)}</span>${typeChips(act.types)}<span class="status">${esc(act.status||"")}</span></div>
+    <div class="hpbar"><div style="width:${ratio*100}%;background:${hpColor(ratio)}"></div></div>
+    <div class="row"><b>${act.hp}</b><span class="muted">/ ${act.max_hp}</span> · ${stages(me.stages)}
+      <span class="muted">· ${esc(act.nature)} · 速度 ${act.stats.spe}</span></div>
+    <div class="bench row">${bench}</div>`;
+}
+
+function renderMatchup() {
+  const aiAct = activeAiPet();
+  const meAct = S.me.team[S.me.active - 1];
+  const turnText = `第 ${S.turn + (S.finished ? 0 : 1)} 回合 / 上限 ${S.turn_limit}`;
+  if (!aiAct || !meAct || S.pending.ai || S.pending.me) {
+    const note = S.pending.ai ? " · AI 精灵已倒下（待替补）" : (S.pending.me ? " · 请选择替补上场" : "");
+    $("matchupBar").innerHTML = `<div class="vs">${turnText}${note}</div>`;
+    return;
+  }
+  const myTypes = meAct.types || [], aiTypes = aiAct.types || [];
+  const offBadges = stabTypes(myTypes).map(t => effBadge(typeEff(t, aiTypes), false, `${t}→ `)).join(" ");
+  const bestMove = bestAttackEff(meAct, aiTypes);
+  const defBadges = stabTypes(aiTypes).map(t => effBadge(typeEff(t, myTypes), true, `${t}→ `)).join(" ");
+  $("matchupBar").innerHTML = `<div class="matchup-bar">
+    <div class="matchup-group"><span class="muted">我打AI：</span>${offBadges}${bestMove != null ? ` <span class="muted">· 技能最高</span> ${effBadge(bestMove, false)}` : ""}</div>
+    <div class="matchup-group"><span class="muted">AI打我：</span>${defBadges}</div>
+    <div class="turn-pill">${turnText}</div>
+  </div>`;
+}
+
+function moveButton(m, action, label, defTypes) {
+  const pp = m.pp == null ? "" : ` · PP ${m.pp}/${m.pp_max}`;
+  const pri = m.priority ? ` · 先制${m.priority > 0 ? '+' : ''}${m.priority}` : "";
+  const cat = {physical: "物理", special: "特殊", status: "属性"}[m.category] || "";
+  const color = TYPE_COLOR[m.type] || "#555";
+  const eff = (m.power > 0 && defTypes && defTypes.length) ? typeEff(m.type, defTypes) : null;
+  const badge = eff != null ? effBadge(eff, false) : "";
+  return `<button class="move" ${action ? `data-act='${esc(JSON.stringify(action))}'` : "disabled"} title="${esc(m.effect)}" style="border-left:4px solid ${color}">
+    <div class="mhead"><span class="mname">${esc(label || m.name)}</span>${badge}</div>
+    <div class="meta">${esc(m.type)} · ${cat} · 威力 ${m.power || "—"} · 命中 ${m.always_hit ? "必中" : m.accuracy}${pp}${pri}</div>
+    ${m.effect ? `<div class="meta">${esc(m.effect.slice(0, 40))}${m.effect.length > 40 ? '…' : ''}</div>` : ""}</button>`;
+}
+
+function switchMatchupHtml(pet, aiAct) {
+  if (!aiAct || pet.fainted || S.pending.ai) return "";
+  const off = bestAttackEff(pet, aiAct.types);
+  const def = worstDefenseEff(pet.types, aiAct.types);
+  return `<div class="sw-eff">${effBadge(off, false, "攻 ")}${def != null ? " " + effBadge(def, true, "防 ") : ""}</div>`;
+}
+
+function renderActions() {
+  const box = $("actions"), legal = S.legal || [];
+  if (S.finished) {
+    const w = (S.result||{}).winner;
+    box.innerHTML = `<div class="banner">${w === "p1" ? "🎉 你赢了！" : w === "p2" ? "AI 赢了" : "平局"}</div>
+      <div class="muted" style="text-align:center">${S.result && S.result.reason === "timeout" ? "（50 回合判定）" : ""} 共 ${S.turn} 回合 · 种子 ${S.seed}</div>`;
+    return;
+  }
+  const me = S.me, aiAct = activeAiPet(), aiTypes = (aiAct && !S.pending.ai) ? aiAct.types : [];
+  let html = "";
+  if (S.pending.me) {
+    html += `<div class="side-title">你的精灵倒下了：选替补，再选它这回合用的技能（AI 同时出招，看不到你的选择）</div><div class="switches">`;
+    for (const p of me.team) {
+      const ok = legal.some(a => a.kind === "replace" && a.slot === p.slot);
+      html += `<button class="switch" ${ok ? `data-slot="${p.slot}"` : "disabled"} style="${pendingSlot===p.slot?'border-color:var(--accent)':''}">${esc(p.name)} ${typeChips(p.types)}<small>${p.fainted ? "已倒下" : `${p.hp}/${p.max_hp}`}</small>${switchMatchupHtml(p, aiAct)}</button>`;
+    }
+    html += `</div>`;
+    if (pendingSlot) {
+      const pet = me.team[pendingSlot - 1];
+      html += `<div class="section-label">${esc(pet.name)} 的技能</div><div class="moves">`;
+      for (const m of pet.moves) {
+        const a = legal.find(x => x.kind === "replace" && x.slot === pendingSlot && x.move === m.name);
+        html += moveButton(m, a, null, aiTypes);
+      }
+      const bare = legal.find(x => x.kind === "replace" && x.slot === pendingSlot && !x.move);
+      if (bare) html += `<button data-act='${esc(JSON.stringify(bare))}'>派出（没有可用技能）</button>`;
+      html += `</div>`;
+    }
+  } else {
+    const act = me.team[me.active - 1];
+    html += `<div class="side-title">选择这回合的行动${S.pending.ai ? "（AI 的精灵倒下了，它正在同时选替补和技能）" : ""}</div><div class="moves">`;
+    for (const m of act.moves) html += moveButton(m, legal.find(a => a.kind === "move" && a.move === m.name), null, aiTypes);
+    html += `</div><div class="section-label">换人（换人总是先结算）</div><div class="switches">`;
+    for (const p of me.team) {
+      if (p.slot === me.active) continue;
+      const a = legal.find(x => x.kind === "switch" && x.slot === p.slot);
+      html += `<button class="switch" ${a ? `data-act='${esc(JSON.stringify(a))}'` : "disabled"}>${esc(p.name)} ${typeChips(p.types)}<small>${p.fainted ? "已倒下" : `${p.hp}/${p.max_hp}`}</small>${switchMatchupHtml(p, aiAct)}</button>`;
+    }
+    html += `</div>`;
+    const pass = legal.find(a => a.kind === "pass");
+    if (pass) html += `<div style="margin-top:10px"><button data-act='${esc(JSON.stringify(pass))}'>无操作（PP 用完）</button></div>`;
+  }
+  box.innerHTML = html;
+}
+
+function renderLog() {
+  $("log").innerHTML = [...(S.log||[])].reverse().map(t => `<div class="turn"><b>第 ${t.turn} 回合</b><br>${t.lines.map(esc).join("<br>")}</div>`).join("") || `<div class="muted">还没有记录</div>`;
+  const t = S.ai_last;
+  $("aiThought").innerHTML = `<div class="side-title">AI 上一回合的想法</div>` + (t ? `
+    <div>出招：<b>${esc(t.chosen)}</b> <span class="muted">（想了 ${t.think_seconds} 秒${t.value !== undefined ? `，自评局面 ${t.value > 0 ? '+' : ''}${t.value}` : ""}）</span></div>
+    ${(t.options||[]).map(o => `<div class="prob"><div>${esc(o.text)}<div class="bar" style="width:${o.prob*100}%"></div></div><div class="muted">${Math.round(o.prob*100)}%</div></div>`).join("")}` : `<div class="muted">—</div>`);
+}
+
+function render() {
+  if (!S) return;
+  renderAI(); renderMatchup(); renderMe(); renderActions(); renderLog();
+  $("hintBtn").disabled = S.finished || busy || hintLoading;
+}
+
+function renderChart() {
+  const meTypes = new Set(S ? (S.me.team[S.me.active - 1]?.types || []) : []);
+  const aiTypes = new Set(activeAiPet()?.types || []);
+  let h = `<table class="chart-table"><thead><tr><th>攻\\防</th>`;
+  for (const d of ALL_TYPES) {
+    h += `<th class="${aiTypes.has(d)?'hl-col':''}" style="color:${TYPE_COLOR[d]||'#ddd'}">${d}</th>`;
+  }
+  h += `</tr></thead><tbody>`;
+  for (const a of ALL_TYPES) {
+    h += `<tr class="${meTypes.has(a)?'hl-row':''}"><th style="color:${TYPE_COLOR[a]||'#ddd'}">${a}</th>`;
+    for (const d of ALL_TYPES) {
+      const v = singleMult(a, d);
+      const cls = (v === 2 ? "c2" : v === 0.5 ? "c05" : v === 0 ? "c0" : "") + (aiTypes.has(d) ? " hl-col" : "");
+      h += `<td class="${cls}">${v === 1 ? "·" : v}</td>`;
+    }
+    h += `</tr>`;
+  }
+  h += `</tbody></table>`;
+  $("chartBody").innerHTML = h;
+}
+$("openChart").addEventListener("click", () => { renderChart(); $("chartModal").classList.add("open"); });
+$("closeChart").addEventListener("click", () => $("chartModal").classList.remove("open"));
+$("chartModal").addEventListener("click", e => { if (e.target.id === "chartModal") $("chartModal").classList.remove("open"); });
+
+function renderHintData(h) {
+  if (!h || h.finished) { $("hint").innerHTML = `<div class="muted" style="font-size:12px">对局已结束</div>`; return; }
+  const fmtPct = v => Math.min(100, Math.max(0, (v || 0) * 100)).toFixed(1);
+  const wpVal = Math.min(100, Math.max(0, (h.win_prob ?? ((h.value + 1) / 2)) * 100));
+  const wp = wpVal.toFixed(1);
+  const wcls = wpVal >= 58 ? "good" : wpVal <= 42 ? "bad" : "even";
+  const oppText = (h.opponent_pred && h.opponent_pred.length)
+    ? `<div class="hint-opp">预判对手：${h.opponent_pred.map(o => `${esc(o.text)} ${fmtPct(o.prob)}%`).join("、")}</div>`
+    : "";
+  const extraNote = (h.summary || "").split("；").slice(1).join("；");
+  const summaryHtml = `<div class="hint-summary">
+    <div><b>第 ${esc(h.next_turn || (h.turn + 1))} 回合</b> · <span class="hint-win ${wcls}">胜率 ${wp}%（${esc(h.win_label || "")}）</span> <span class="muted">估值 ${h.value > 0 ? '+' : ''}${h.value}</span></div>
+    ${extraNote ? `<div class="muted" style="margin-top:2px">${esc(extraNote)}</div>` : ""}
+    ${oppText}
+  </div>`;
+  const optsHtml = (h.options || []).map((o, idx) => {
+    const pVal = Math.min(100, Math.max(0, (o.prob || 0) * 100));
+    const pPct = pVal.toFixed(1);
+    const owp = o.win_prob != null ? ` · 胜率 ${fmtPct(o.win_prob)}%` : "";
+    const rec = o.recommended !== false;
+    const counter = (o.counter_text && o.counter_win != null)
+      ? `<div class="hint-counter">对手最强应对：${esc(o.counter_text)} → 胜率 ${fmtPct(o.counter_win)}%</div>` : "";
+    return `<div class="hint-item ${idx === 0 && rec ? 'top' : ''} ${rec ? '' : 'notrec'}">
+      <div class="hint-item-top">
+        <b>${idx === 0 && rec ? '★ ' : ''}${esc(o.text)}</b>
+        <span class="hint-nums">${rec ? `推荐 ${pPct}%` : '不推荐'}${owp}</span>
+      </div>
+      <div class="hint-bar-wrap"><div class="hint-bar" style="width:${rec ? Math.max(2, pVal) : 0}%"></div></div>
+      ${o.reason ? `<div class="hint-reason">${esc(o.reason)}</div>` : ""}
+      ${counter}
+    </div>`;
+  }).join("");
+  const legend = `<div class="hint-legend">推荐% = 最强模型（DUCT-600）在 3 个信念世界里的搜索出招概率；胜率 = 该招在 MCTS 模拟中的访问加权期望胜率。</div>`;
+  $("hint").innerHTML = summaryHtml + (optsHtml || `<div class="muted">暂无建议</div>`) + legend;
+}
+
+async function requestHint(force = false) {
+  if (!S || S.finished) { $("hint").innerHTML = S && S.finished ? `<div class="muted" style="font-size:12px">对局已结束</div>` : ""; return; }
+  if (!force && !$("autoHint").checked) return;
+  const seq = ++hintSeq;
+  const expectTurn = S.turn;
+  hintLoading = true;
+  $("hintBtn").disabled = true;
+  $("hint").innerHTML = `<span class="thinking">第 ${expectTurn + 1} 回合 AI 建议计算中…</span>`;
+  try {
+    const h = await api("/api/hint", {});
+    if (seq !== hintSeq || !S || S.turn !== expectTurn) return;
+    renderHintData(h);
+  } catch (e) {
+    if (seq === hintSeq) $("hint").innerHTML = `<span class="err">${esc(e.message)}</span>`;
+  } finally {
+    if (seq === hintSeq) {
+      hintLoading = false;
+      $("hintBtn").disabled = !S || S.finished || busy;
+    }
+  }
+}
+
+async function act(action) {
+  if (busy) return;
+  hintSeq++; hintLoading = false;
+  busy = true; $("status").innerHTML = `<span class="thinking">AI 思考中…</span>`; render();
+  let ok = false;
+  try { S = await api("/api/act", {action}); pendingSlot = null; $("hint").innerHTML = ""; $("status").textContent = ""; ok = true; }
+  catch (e) { $("status").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+  busy = false; render();
+  if (ok) requestHint(false);
+}
+
+$("actions").addEventListener("click", e => {
+  const btn = e.target.closest("button");
+  if (!btn || btn.disabled) return;
+  if (btn.dataset.act) act(JSON.parse(btn.dataset.act));
+  else if (btn.dataset.slot) { pendingSlot = +btn.dataset.slot; render(); }
+});
+
+$("hintBtn").addEventListener("click", () => requestHint(true));
+$("autoHint").addEventListener("change", () => { if ($("autoHint").checked && S && !S.finished) requestHint(true); });
+
+// ---------- 组阵容 ----------
+let POOL = [], TEAMS = {}, SAVED = {}, draft = [], customMine = null, customAI = null, RULES = {cap: 100, banned: []};
+const draftPoints = () => draft.reduce((n, k) => n + (byKey(k).points || 0), 0);
+const byKey = k => POOL.find(p => p.key === k);
+const STAT_CN = {hp: "体", atk: "攻", def: "防", spa: "特攻", spd: "特防", spe: "速"};
+
+function fillTeamSelects(keepMine, keepAI) {
+  const opts = {...TEAMS};
+  const build = (sel, custom, label, keep) => {
+    const entries = Object.entries(opts);
+    if (custom) entries.unshift([label.key, label.text]);
+    sel.innerHTML = entries.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join("");
+    if (keep && [...sel.options].some(o => o.value === keep)) sel.value = keep;
+  };
+  build($("myTeam"), customMine, {key: "custom:mine", text: "✎ 自组（未保存）"}, keepMine);
+  build($("aiTeam"), customAI, {key: "custom:ai", text: "✎ 自组（未保存）"}, keepAI);
+}
+
+function poolCard(p) {
+  const taken = p.banned || draft.some(k => byKey(k).species === p.species) || draftPoints() + p.points > RULES.cap;
+  const main = p.stats.atk >= p.stats.spa ? `攻 ${p.stats.atk}` : `特攻 ${p.stats.spa}`;
+  return `<button class="pcard ${taken ? 'taken' : ''}" data-add="${esc(p.key)}" title="${esc(p.moves.map(m => `${m.name}（${m.type} ${m.power || '属性'}）${m.effect ? '：' + m.effect : ''}`).join('\n'))}">
+    <div class="top"><span class="nm">${esc(p.name)}</span><span>${p.banned ? '<span class="tag ban">禁用</span>' : `<span class="tag pts ${p.points ? 'hot' : ''}">${p.points} 分</span>`} <span class="tag ${p.source === 'pets' ? 'mine' : ''}">${p.source === 'pets' ? '我的' : '常见'}</span></span></div>
+    <div>${typeChips(p.types)}</div>
+    <div class="meta">${esc(p.nature)} · 体 ${p.stats.hp} · ${main} · 速 ${p.stats.spe}</div>
+    <div class="meta">${p.moves.map(m => esc(m.name)).join(" / ")}</div></button>`;
+}
+
+function renderPool() {
+  const q = $("search").value.trim(), src = $("srcFilter").value, ty = $("typeFilter").value;
+  const list = POOL.filter(p => (!src || p.source === src) && (!ty || p.types.includes(ty)) &&
+    (!q || p.name.includes(q) || p.moves.some(m => m.name.includes(q))));
+  $("pool").innerHTML = list.map(poolCard).join("") || `<div class="muted">没有符合条件的精灵</div>`;
+  $("poolCount").textContent = `${list.length} 个配置`;
+}
+
+function renderSlots() {
+  let html = "";
+  for (let i = 0; i < 6; i++) {
+    const p = draft[i] && byKey(draft[i]);
+    html += p ? `<div class="slot filled"><div class="idx">${i + 1}</div>
+        <div><b>${esc(p.name)}</b>${i === 0 ? '<span class="lead">首发</span>' : ''} <span class="tag pts ${p.points ? 'hot' : ''}">${p.points} 分</span> ${typeChips(p.types)}
+          <div class="meta">${esc(p.nature)} · ${Object.keys(STAT_CN).map(k => `${STAT_CN[k]}${p.stats[k]}`).join(" ")}</div>
+          <div class="meta">${p.moves.map(m => esc(m.name)).join(" / ")}</div></div>
+        <div class="ops"><button data-up="${i}" ${i === 0 ? 'disabled' : ''}>↑</button><button data-down="${i}" ${i === draft.length - 1 ? 'disabled' : ''}>↓</button><button data-del="${i}">✕</button></div></div>`
+      : `<div class="slot"><div class="idx">${i + 1}</div><div class="muted">从左边点一只加入</div><div></div></div>`;
+  }
+  const used = draftPoints();
+  html = `<div class="points-line">阵容分数 <b class="${used > RULES.cap ? 'over' : ''}">${used}</b> / ${RULES.cap}<div class="hpbar"><div style="width:${Math.min(100, used / RULES.cap * 100)}%;background:${used > RULES.cap ? 'var(--bad)' : 'var(--accent)'}"></div></div></div>` + html;
+  $("slots").innerHTML = html;
+  $("savedList").innerHTML = Object.entries(SAVED).map(([name, keys]) =>
+    `<div class="saved-row"><div><b>${esc(name)}</b><div class="meta muted">${keys.map(k => esc((byKey(k) || {}).name || k)).join("、")}</div></div>
+     <div><button data-load="${esc(name)}">载入</button><button data-remove="${esc(name)}">删除</button></div></div>`).join("") || `<div class="muted">还没有保存的队伍</div>`;
+}
+
+function renderBuilder() { renderPool(); renderSlots(); }
+const msg = t => { $("builderMsg").textContent = t; };
+
+$("pool").addEventListener("click", e => {
+  const b = e.target.closest("[data-add]"); if (!b) return;
+  const p = byKey(b.dataset.add);
+  if (draft.length >= 6) return msg("已经 6 只了，先删掉一只");
+  if (p.banned) return msg(`${p.name} 本周禁用`);
+  if (draftPoints() + p.points > RULES.cap) return msg(`${p.name} ${p.points} 分，加进来就超过 ${RULES.cap} 分上限了（现在 ${draftPoints()} 分）`);
+  if (draft.some(k => byKey(k).species === p.species)) return msg(`${p.name} 已经在队里了（同一物种只能带一只）`);
+  draft.push(p.key); msg(""); renderBuilder();
+});
+$("slots").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  if (d.del !== undefined) draft.splice(+d.del, 1);
+  if (d.up !== undefined) { const i = +d.up; [draft[i - 1], draft[i]] = [draft[i], draft[i - 1]]; }
+  if (d.down !== undefined) { const i = +d.down; [draft[i + 1], draft[i]] = [draft[i], draft[i + 1]]; }
+  renderBuilder();
+});
+$("savedList").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.load) { draft = [...SAVED[b.dataset.load]]; $("teamName").value = b.dataset.load; renderBuilder(); }
+  if (b.dataset.remove) {
+    const r = await api("/api/delete_team", {name: b.dataset.remove});
+    SAVED = r.saved; TEAMS = r.teams; fillTeamSelects($("myTeam").value, $("aiTeam").value); renderBuilder();
+  }
+});
+$("saveTeam").addEventListener("click", async () => {
+  try {
+    const name = $("teamName").value.trim();
+    const r = await api("/api/save_team", {name, keys: draft});
+    SAVED = r.saved; TEAMS = r.teams; fillTeamSelects($("myTeam").value, $("aiTeam").value);
+    msg(`已保存“${name}”，在“我的队伍 / AI 队伍”下拉里选 ★ ${name}`); renderSlots();
+  } catch (err) { msg(err.message); }
+});
+$("useMine").addEventListener("click", () => {
+  if (!draft.length) return msg("队伍是空的");
+  customMine = [...draft]; fillTeamSelects("custom:mine", $("aiTeam").value);
+  document.body.classList.remove("building"); $("newGame").click();
+});
+$("useAI").addEventListener("click", () => {
+  if (!draft.length) return msg("队伍是空的");
+  customAI = [...draft]; fillTeamSelects($("myTeam").value, "custom:ai");
+  msg("已设为 AI 的队伍（AI 队伍下拉里是“自组”）");
+});
+$("openBuilder").addEventListener("click", () => { document.body.classList.add("building"); renderBuilder(); });
+$("closeBuilder").addEventListener("click", () => document.body.classList.remove("building"));
+["search", "srcFilter", "typeFilter"].forEach(id => $(id).addEventListener("input", renderPool));
+
+$("newGame").addEventListener("click", async () => {
+  hintSeq++; hintLoading = false;
+  $("status").innerHTML = `<span class="thinking">准备中…</span>`;
+  const pick = (v, custom) => v.startsWith("custom:") ? custom : v;
+  let ok = false;
+  try {
+    S = await api("/api/new", {my_team: pick($("myTeam").value, customMine), ai_team: pick($("aiTeam").value, customAI), level: $("level").value});
+    pendingSlot = null; $("hint").innerHTML = ""; $("status").textContent = ""; ok = true;
+  } catch (e) { $("status").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+  render();
+  if (ok) requestHint(false);
+});
+
+(async () => {
+  const opt = await api("/api/options");
+  TEAMS = opt.teams; SAVED = opt.saved || {}; RULES = opt.rules || RULES;
+  const firstSaved = Object.keys(TEAMS).find(k => k.startsWith("saved:"));
+  fillTeamSelects(firstSaved || Object.keys(TEAMS)[0], "meta:random");
+  $("rulesNote").textContent = `${RULES.season || ""} · 阵容上限 ${RULES.cap} 分 · 禁用：${(RULES.banned || []).join("、")}`;
+  $("level").innerHTML = Object.entries(opt.levels).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join("");
+  $("level").value = "belief_mcts";
+  POOL = await api("/api/pool");
+  const types = [...new Set(POOL.flatMap(p => p.types))].sort();
+  $("typeFilter").innerHTML += types.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+  const st = await api("/api/state");
+  if (!st.none) { S = st; render(); requestHint(false); }
+})();
+</script>
+</body>
+</html>

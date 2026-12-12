@@ -1,0 +1,19 @@
+id: 142
+name: 肯扎特
+build: PVP常见-固执
+types: [战斗]
+level: 100
+iv: 31
+nature: 固执
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 252, atk: 198, def: 44, spa: 0, spd: 0, spe: 16}
+actual_stats: {hp: 382, atk: 336, def: 217, spa: 178, spd: 186, spe: 230}
+base_stats_derived: {hp: 89, atk: 110, def: 85, spa: 81, spd: 75, spe: 95}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 袭爪飞龙脚, type: 战斗, category: physical, power: 150, accuracy: 100, pp: 5, pp_max: 5}
+  - {name: 瞬踢, type: 战斗, category: physical, power: 60, accuracy: 100, pp: 30, pp_max: 30, priority: 1}
+  - {name: 膝撞, type: 普通, category: physical, power: 60, accuracy: 100, pp: 35, pp_max: 35}
+  - {name: 脚部强化, type: 普通, category: status, power: 0, accuracy: 100, pp: 30, pp_max: 30, effect: 技能使用成功时，100%改变自身攻击等级+1；技能使用成功时，100%改变自身命中等级+1}

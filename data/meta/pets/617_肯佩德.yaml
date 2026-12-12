@@ -1,0 +1,19 @@
+id: 617
+name: 肯佩德
+build: PVP常见-开朗
+types: [水, 暗影]
+level: 100
+iv: 31
+nature: 开朗
+ability: 会心
+flags: [精灵Buff]
+evs: {hp: 180, atk: 0, def: 75, spa: 0, spd: 0, spe: 255}
+actual_stats: {hp: 418, atk: 260, def: 232, spa: 185, spd: 198, spe: 334}
+base_stats_derived: {hp: 116, atk: 112, def: 89, spa: 85, spd: 81, spe: 102}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 暗流深渊, type: 水暗影, category: physical, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 技能使用成功时，15%改变自身攻击等级+1}
+  - {name: 黑色漩涡, type: 水暗影, category: physical, power: 110, accuracy: 95, pp: 10, pp_max: 10}
+  - {name: 黑水守护, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 20, pp_max: 20, effect: 抵挡下1次对手的攻击}
+  - {name: 黑暗操控, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 10, pp_max: 10, effect: 5回合自身的攻击力和对手相同}

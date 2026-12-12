@@ -1,0 +1,20 @@
+id: 609
+name: 可泰勒
+build: PVP常见-胆小
+types: [冰]
+level: 100
+iv: 31
+nature: 胆小
+ability: 精准
+flags: [精灵Buff]
+evs: {hp: 4, atk: 0, def: 0, spa: 252, spd: 0, spe: 252}
+actual_stats: {hp: 370, atk: 185, def: 194, spa: 331, spd: 200, spe: 347}
+stat_bonus: {spe: 10}
+base_stats_derived: {hp: 114, atk: 85, def: 79, spa: 116, spd: 82, spe: 104}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 压迫气息, type: 普通, category: special, power: 0, accuracy: 95, pp: 5, pp_max: 5, effect: 威力随机，随机范围150~220}
+  - {name: 飞速冰环, type: 冰, category: special, power: 65, accuracy: 95, pp: 30, pp_max: 30, priority: 1, effect: 命中后10%令对方冻伤}
+  - {name: 脱力, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变对手攻击等级-1；技能使用成功时，100%改变对手防御等级-1；技能使用成功时，100%改变对手特攻等级-1；技能使用成功时，100%改变对手特防等级-1；技能使用成功时，100%改变对手速度等级-1；技能使用成功时，100%改变对手命中等级-1}
+  - {name: 狂乱冰封, type: 冰, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 技能使用成功时，15%改变对手速度等级-1}

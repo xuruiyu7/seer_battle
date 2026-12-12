@@ -1,0 +1,19 @@
+id: 806
+name: 大耳吉嘟
+build: PVP常见-胆小
+types: [飞行]
+level: 100
+iv: 31
+nature: 胆小
+ability: 会心
+flags: [精灵Buff]
+evs: {hp: 4, atk: 0, def: 0, spa: 252, spd: 0, spe: 254}
+actual_stats: {hp: 390, atk: 187, def: 200, spa: 309, spd: 202, spe: 329}
+base_stats_derived: {hp: 124, atk: 86, def: 82, spa: 105, spd: 83, spe: 100}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 狂风厮杀, type: 飞行, category: special, power: 145, accuracy: 95, pp: 5, pp_max: 5, effect: 3回合内每回合都能附加30点固定伤害}
+  - {name: 闪光一击, type: 普通, category: physical, power: 70, accuracy: 100, pp: 30, pp_max: 30, priority: 2}
+  - {name: 蓄能重击, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变自身特攻等级+2；技能使用成功时，100%改变自身特防等级+2}
+  - {name: 暴风袭击, type: 普通, category: special, power: 130, accuracy: 95, pp: 5, pp_max: 5, effect: 技能使用成功时，10%改变对手速度等级-1}

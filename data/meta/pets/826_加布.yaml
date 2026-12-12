@@ -1,0 +1,19 @@
+id: 826
+name: 加布
+build: PVP常见-胆小
+types: [龙]
+level: 100
+iv: 31
+nature: 胆小
+ability: 未开启
+flags: [精灵Buff]
+evs: {hp: 36, atk: 0, def: 0, spa: 220, spd: 0, spe: 254}
+actual_stats: {hp: 404, atk: 180, def: 204, spa: 329, spd: 216, spe: 305}
+base_stats_derived: {hp: 127, atk: 82, def: 84, spa: 119, spd: 90, spe: 89}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 高昂龙吼, type: 龙, category: special, power: 90, accuracy: 100, pp: 20, pp_max: 20, priority: 1, effect: 消除对手能力提升状态}
+  - {name: 魔龙冲天, type: 龙, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 5%令对手疲惫2回合}
+  - {name: 力量威慑, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变对手攻击等级-1；技能使用成功时，100%改变对手防御等级-1；技能使用成功时，100%改变对手特攻等级-1；技能使用成功时，100%改变对手特防等级-1}
+  - {name: 幻象法球, type: 龙, category: special, power: 85, accuracy: 100, pp: 20, pp_max: 20, effect: 1回合使对方攻击伤害是正常状态下的1/2倍}

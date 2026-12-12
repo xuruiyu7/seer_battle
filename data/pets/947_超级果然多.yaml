@@ -1,0 +1,21 @@
+id: 947
+name: 超级果然多
+build: 个体31-固执-叶绿
+gender: 雄
+types: [草]
+level: 100
+iv: 31
+nature: 固执
+ability: 叶绿
+evs: {hp: 220, atk: 254, def: 0, spa: 0, spd: 0, spe: 36}
+actual_stats: {hp: 442, atk: 371, def: 206, spa: 176, spd: 212, spe: 241}
+base_stats_derived: {hp: 123, atk: 119, def: 85, spa: 80, spd: 88, spe: 98}
+base_stats_note: BWIKI 核对：123/119/85/80/88/98，合计 593
+obtained: 2026-10-11
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_234259_340.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 水果盛宴, type: 草, category: physical, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 10%概率额外附加100点固定伤害}
+  - {name: 果然之心, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身攻击等级+2；技能使用成功时，100%改变自身速度等级+1}
+  - {name: 叶片突击, type: 草, category: physical, power: 60, accuracy: 100, pp: 30, pp_max: 30, priority: 1}
+  - {name: 荆棘突刺, type: 普通, category: physical, power: 130, accuracy: 95, pp: 10, pp_max: 10, effect: 消除对手能力提升状态}

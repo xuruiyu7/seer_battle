@@ -1,0 +1,19 @@
+id: 429
+name: 艾克里桑
+build: PVP常见-胆小
+types: [飞行, 超能]
+level: 100
+iv: 31
+nature: 胆小
+ability: 回避
+flags: [精灵Buff]
+evs: {hp: 4, atk: 0, def: 0, spa: 252, spd: 0, spe: 254}
+actual_stats: {hp: 366, atk: 167, def: 208, spa: 311, spd: 218, spe: 340}
+base_stats_derived: {hp: 112, atk: 75, def: 86, spa: 106, spd: 91, spe: 105}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 幻化千鸟, type: 飞行超能, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 命中后10%令对手睡眠}
+  - {name: 魔能气流, type: 超能, category: special, power: 130, accuracy: 95, pp: 5, pp_max: 5, effect: 消除对手能力提升状态}
+  - {name: 邪念附身, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身特攻等级+2；技能使用成功时，100%改变自身命中等级+1；技能使用成功时，100%改变自身防御等级-1}
+  - {name: 风之羽翼, type: 飞行, category: special, power: 70, accuracy: 100, pp: 20, pp_max: 20, effect: 先出手的话威力为2倍}

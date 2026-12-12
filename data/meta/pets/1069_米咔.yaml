@@ -1,0 +1,19 @@
+id: 1069
+name: 米咔
+build: PVP常见-胆小
+types: [光]
+level: 100
+iv: 31
+nature: 胆小
+ability: 光环
+flags: [精灵Buff]
+evs: {hp: 32, atk: 0, def: 0, spa: 224, spd: 0, spe: 254}
+actual_stats: {hp: 403, atk: 180, def: 208, spa: 324, spd: 212, spe: 347}
+base_stats_derived: {hp: 127, atk: 82, def: 86, spa: 116, spd: 88, spe: 108}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 阿玛迪斯光, type: 光, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 技能使用成功时，20%改变对手命中等级-2}
+  - {name: 光之盾, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 5, pp_max: 5, effect: 先出手时，1回合自己不会受到对手攻击性技能伤害并反弹对手造成伤害的1/2}
+  - {name: 光线锁定, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身特攻等级+1；技能使用成功时，100%改变自身速度等级+1；技能使用成功时，100%改变自身命中等级+1}
+  - {name: 光速突击, type: 光, category: physical, power: 70, accuracy: 100, pp: 25, pp_max: 25, priority: 1}

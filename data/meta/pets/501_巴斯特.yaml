@@ -1,0 +1,19 @@
+id: 501
+name: 巴斯特
+build: PVP常见-固执
+types: [机械, 地面]
+level: 100
+iv: 31
+nature: 固执
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 60, atk: 198, def: 0, spa: 0, spd: 0, spe: 252}
+actual_stats: {hp: 406, atk: 314, def: 276, spa: 203, spd: 276, spe: 279}
+base_stats_derived: {hp: 125, atk: 100, def: 120, spa: 95, spd: 120, spe: 90}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 铁爪百烈斩, type: 机械, category: physical, power: 150, accuracy: 100, always_hit: true, pp: 5, pp_max: 5}
+  - {name: 土遁击, type: 地面, category: physical, power: 70, accuracy: 100, pp: 20, pp_max: 20, priority: 1}
+  - {name: 风沙漩涡, type: 地面, category: physical, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 技能使用成功时，10%改变对手攻击等级-1}
+  - {name: 大地守护, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 20, pp_max: 20, effect: 3回合自己受到特殊攻击伤害减半}

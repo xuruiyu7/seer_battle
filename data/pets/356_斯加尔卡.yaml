@@ -1,0 +1,21 @@
+id: 356
+name: 斯加尔卡
+build: 个体31-勇敢-未开启
+gender: 雄
+types: [电]
+level: 100
+iv: 31
+nature: 勇敢
+ability: 未开启
+evs: {hp: 255, atk: 255, def: 0, spa: 0, spd: 0, spe: 0}
+actual_stats: {hp: 426, atk: 362, def: 240, spa: 216, spd: 204, spe: 163}
+base_stats_derived: {hp: 111, atk: 115, def: 102, spa: 90, spd: 84, spe: 73}
+base_stats_note: BWIKI 核对：111/115/102/90/84/73，合计 575
+obtained: 2025-09-16
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_234601_215.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 电闪光华阵, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 1, pp_max: 1, effect: 消耗自身全部体力，己方下2次攻击技能必定打出致命一击}
+  - {name: 阴云密布, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变对手攻击等级-1；技能使用成功时，100%改变对手命中等级-1}
+  - {name: 蓄能炸弹, type: 电, category: physical, power: 150, accuracy: 100, pp: 5, pp_max: 5, effect: 对方所受伤害的1/4会反弹给自己}
+  - {name: 迅雷击, type: 电, category: physical, power: 65, accuracy: 100, pp: 35, pp_max: 35, priority: 1}

@@ -1,0 +1,19 @@
+id: 784
+name: 拜洛亚斯
+build: PVP常见-开朗
+types: [飞行]
+level: 100
+iv: 31
+nature: 开朗
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 4, atk: 252, def: 0, spa: 0, spd: 0, spe: 254}
+actual_stats: {hp: 374, atk: 325, def: 202, spa: 194, spd: 200, spe: 340}
+base_stats_derived: {hp: 116, atk: 113, def: 83, spa: 90, spd: 82, spe: 105}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 裂风破兵刃, type: 飞行, category: physical, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 技能使用成功时，10%改变自身攻击等级+1}
+  - {name: 精神干涉, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变对手命中等级-2}
+  - {name: 飞空斩, type: 普通, category: physical, power: 70, accuracy: 100, pp: 25, pp_max: 25, priority: 1}
+  - {name: 切割之翼, type: 飞行, category: physical, power: 120, accuracy: 95, pp: 5, pp_max: 5, effect: 3回合内每回合都能附加30点固定伤害}

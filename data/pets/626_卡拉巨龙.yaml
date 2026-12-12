@@ -1,0 +1,21 @@
+id: 626
+name: 卡拉巨龙
+build: 个体31-固执-坚硬
+gender: 雌
+types: [飞行, 龙]
+level: 100
+iv: 31
+nature: 固执
+ability: 坚硬
+evs: {hp: 220, atk: 254, def: 36, spa: 0, spd: 0, spe: 0}
+actual_stats: {hp: 432, atk: 373, def: 223, spa: 167, spd: 218, spe: 250}
+base_stats_derived: {hp: 118, atk: 120, def: 89, spa: 75, spd: 91, spe: 107}
+base_stats_note: BWIKI 核对：118/120/89/75/91/107，合计 600
+obtained: 2026-10-15
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_235534_941.png"
+status: 六项/学习力/四技能已转；技能按用户确认（巨龙灵光闪/闪光一击/巨龙展翅/疯狂撕咬）更新（2026-11-15）
+moves:
+  - {name: 巨龙灵光闪, type: 龙, category: physical, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 命中后10%令对方害怕}
+  - {name: 闪光一击, type: 普通, category: physical, power: 70, accuracy: 100, pp: 30, pp_max: 30, priority: 2}
+  - {name: 巨龙展翅, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变对方攻击等级-1；技能使用成功时，100%改变对方防御等级-1；技能使用成功时，100%改变对方命中等级-1}
+  - {name: 疯狂撕咬, type: 普通, category: physical, power: 25, accuracy: 100, pp: 5, pp_max: 5, effect: 1回合做4~8次进攻}

@@ -1,0 +1,19 @@
+id: 037
+name: 洛吉拉斯
+build: PVP常见-胆小
+types: [火]
+level: 100
+iv: 31
+nature: 胆小
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 136, atk: 0, def: 0, spa: 120, spd: 0, spe: 254}
+actual_stats: {hp: 331, atk: 183, def: 192, spa: 284, spd: 206, spe: 329}
+base_stats_derived: {hp: 78, atk: 84, def: 78, spa: 109, spd: 85, spe: 100}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 烈焰冲撞, type: 火, category: special, power: 125, accuracy: 100, pp: 15, pp_max: 15, effect: 对方所受伤害的1/4会反弹给自己}
+  - {name: 空气切裂, type: 飞行, category: special, power: 75, accuracy: 95, pp: 20, pp_max: 20, effect: 额外附加60点固定伤害}
+  - {name: 鬼脸, type: 普通, category: status, power: 0, accuracy: 100, pp: 15, pp_max: 15, effect: 技能使用成功时，100%改变对手速度等级-2}
+  - {name: 龙之怒, type: 火, category: special, power: 40, accuracy: 100, pp: 15, pp_max: 15, effect: 额外附加40点固定伤害}

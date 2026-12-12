@@ -1,0 +1,21 @@
+id: 970
+name: 希莉娅
+build: 个体31-胆小-会心
+gender: 雌
+types: [飞行]
+level: 100
+iv: 31
+nature: 胆小
+ability: 会心
+evs: {hp: 60, atk: 0, def: 0, spa: 196, spd: 0, spe: 254}
+actual_stats: {hp: 400, atk: 169, def: 198, spa: 313, spd: 206, spe: 347}
+base_stats_derived: {hp: 122, atk: 76, def: 81, spa: 114, spd: 85, spe: 108}
+base_stats_note: BWIKI 核对：122/76/81/114/85/108，合计 586
+obtained: 2026-10-16
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_234538_375.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 风之约定, type: 飞行, category: special, power: 145, accuracy: 95, pp: 5, pp_max: 5, effect: 技能使用成功时，15%改变自身特攻等级+1}
+  - {name: 高空飞行, type: 普通, category: status, power: 0, accuracy: 100, pp: 20, pp_max: 20, effect: 技能使用成功时，100%改变对手命中等级-2}
+  - {name: 风影舞动, type: 普通, category: status, power: 0, accuracy: 100, pp: 15, pp_max: 15, effect: 技能使用成功时，100%改变对手攻击等级-1；技能使用成功时，100%改变对手防御等级-1；技能使用成功时，100%改变对手特攻等级-1；技能使用成功时，100%改变对手特防等级-1}
+  - {name: 摇曳, type: 普通, category: status, power: 0, accuracy: 90, pp: 15, pp_max: 15, effect: 3回合若本方先手攻击，使得对方的技能失效}

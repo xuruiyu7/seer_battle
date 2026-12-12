@@ -1,0 +1,21 @@
+id: 303
+name: 丽莎布布
+build: 个体31-沉着-坚硬
+gender: 雌
+types: [草]
+level: 100
+iv: 31
+nature: 沉着
+ability: 坚硬
+evs: {hp: 252, atk: 0, def: 156, spa: 40, spd: 62, spe: 0}
+actual_stats: {hp: 464, atk: 178, def: 287, spa: 264, spd: 303, spe: 188}
+base_stats_derived: {hp: 130, atk: 81, def: 106, spa: 109, spd: 112, spe: 76}
+base_stats_note: BWIKI 核对：130/81/106/109/112/76，合计 614
+obtained: 2025-11-04
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_234319_657.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 叶绿光束, type: 草, category: special, power: 100, accuracy: 100, pp: 14, pp_max: 15, effect: 消除对手能力提升状态}
+  - {name: 花草能量, type: 普通, category: status, power: 0, accuracy: 100, pp: 20, pp_max: 20, effect: 技能使用成功时，100%改变自身特攻等级+2}
+  - {name: 究极吸取, type: 草, category: special, power: 80, accuracy: 100, pp: 10, pp_max: 10, effect: 给予对方损伤的一半会回复自己的体力}
+  - {name: 金光绿叶, type: 草, category: special, power: 150, accuracy: 100, pp: 5, pp_max: 5, effect: 3回合内每回合使用技能恢复自身最大体力的1/10}

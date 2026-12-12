@@ -1,0 +1,19 @@
+id: 405
+name: 提姆提姆
+build: PVP常见-固执
+types: [战斗]
+level: 100
+iv: 31
+nature: 固执
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 152, atk: 254, def: 104, spa: 0, spd: 0, spe: 0}
+actual_stats: {hp: 439, atk: 329, def: 302, spa: 171, spd: 196, spe: 196}
+base_stats_derived: {hp: 130, atk: 100, def: 120, spa: 77, spd: 80, spe: 80}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 压制冲撞, type: 战斗, category: physical, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 命中后10%令对方害怕}
+  - {name: 折射舞步, type: 普通, category: status, power: 0, accuracy: 100, pp: 15, pp_max: 15, effect: 技能使用成功时，100%改变自身攻击等级+1；技能使用成功时，100%改变自身速度等级+1}
+  - {name: 战神附体, type: 战斗, category: special, power: 130, accuracy: 95, pp: 5, pp_max: 5, effect: 消除对手能力提升状态}
+  - {name: 闪光一击, type: 普通, category: physical, power: 70, accuracy: 100, pp: 30, pp_max: 30, priority: 2}

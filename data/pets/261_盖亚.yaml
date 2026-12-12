@@ -1,0 +1,22 @@
+id: 261
+name: 盖亚
+build: 个体31-固执-坚硬
+gender: 雄
+types: [战斗]
+level: 100
+iv: 31
+nature: 固执
+ability: 坚硬
+soul_seal: 攻击固伤30   # 怀旧服魂印：攻击技能额外 30 固伤（用户 2026-11-29：一般会带）
+evs: {hp: 4, atk: 254, def: 0, spa: 0, spd: 0, spe: 252}
+actual_stats: {hp: 352, atk: 371, def: 210, spa: 205, spd: 192, spe: 309}
+base_stats_derived: {hp: 105, atk: 119, def: 87, spa: 96, spd: 78, spe: 105}
+base_stats_note: BWIKI 核对：105/119/87/96/78/105，合计 590
+obtained: 2025-10-26
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_235014_912.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 石破天惊, type: 战斗, category: physical, power: 150, accuracy: 100, pp: 5, pp_max: 5, effect: 消除对手能力提升状态}
+  - {name: 返璞归真, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变自身攻击等级+2；技能使用成功时，100%改变自身命中等级+2}
+  - {name: 破元闪, type: 战斗, category: physical, power: 60, accuracy: 100, pp: 25, pp_max: 25, priority: 1}
+  - {name: 日月皆伤, type: 普通, category: physical, power: 140, accuracy: 100, pp: 5, pp_max: 5, effect: 消除对手能力提升状态}

@@ -1,0 +1,21 @@
+id: 729
+name: 鱼龙王
+build: 个体31-保守-冰霜
+gender: 雌
+types: [水]
+level: 100
+iv: 31
+nature: 保守
+ability: 冰霜
+evs: {hp: 55, atk: 0, def: 0, spa: 255, spd: 0, spe: 200}
+actual_stats: {hp: 410, atk: 212, def: 182, spa: 373, spd: 226, spe: 274}
+base_stats_derived: {hp: 128, atk: 100, def: 73, spa: 120, spd: 95, spe: 94}
+base_stats_note: BWIKI 核对：128/100/73/120/95/94，合计 610
+obtained: 2025-09-14
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\a2b5ac84-a1d3-4f65-a4ff-ce70bf15cc19.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 滔天龙汲水, type: 水, category: special, power: 150, accuracy: 100, pp: 5, pp_max: 5, effect: 10%令对手疲惫2回合}
+  - {name: 祈雨, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变自身特攻等级+2；技能使用成功时，100%改变自身特防等级+2}
+  - {name: 暗潮, type: 水, category: special, power: 40, accuracy: 100, pp: 30, pp_max: 30, priority: 1}
+  - {name: 洗礼, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 15, pp_max: 15, effect: 恢复自身最大体力的1/2}

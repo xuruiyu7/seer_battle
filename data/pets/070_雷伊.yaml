@@ -1,0 +1,21 @@
+id: 070
+name: 雷伊
+build: 个体31-固执-回神
+gender: 雄
+types: [电]
+level: 100
+iv: 31
+nature: 固执
+ability: 回神
+evs: {hp: 252, atk: 254, def: 0, spa: 0, spd: 0, spe: 4}
+actual_stats: {hp: 406, atk: 367, def: 206, spa: 215, spd: 210, spe: 267}
+base_stats_derived: {hp: 101, def: 85, spd: 87, spe: 115}
+base_stats_note: BWIKI 为初始形态（合计 532），与面板差 hp+60、atk+20、def+30、spa+1、spd+20、spe+20，保留反推值
+obtained: 2025-11-21
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_234609_649.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 雷神天明闪, type: 电, category: physical, power: 160, accuracy: 100, always_hit: true, pp: 3, pp_max: 3, effect: 10%概率伤害为4倍}
+  - {name: 极光刃, type: 普通, category: physical, power: 130, accuracy: 100, pp: 20, pp_max: 20, effect: 消除对手能力提升状态}
+  - {name: 闪光击, type: 电, category: physical, power: 60, accuracy: 100, pp: 35, pp_max: 35, priority: 1}
+  - {name: 雷神觉醒, type: 普通, category: status, power: 0, accuracy: 100, pp: 20, pp_max: 20, effect: 技能使用成功时，100%改变自身攻击等级+2；技能使用成功时，100%改变自身速度等级+2}

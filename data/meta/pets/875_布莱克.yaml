@@ -1,0 +1,19 @@
+id: 875
+name: 布莱克
+build: PVP常见-固执
+types: [暗影]
+level: 100
+iv: 31
+nature: 固执
+ability: 黑夜
+flags: [精灵Buff]
+evs: {hp: 116, atk: 230, def: 0, spa: 0, spd: 0, spe: 164}
+actual_stats: {hp: 414, atk: 360, def: 226, spa: 172, spd: 202, spe: 281}
+base_stats_derived: {hp: 122, atk: 117, def: 95, spa: 78, spd: 83, spe: 102}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 双重暗影, type: 暗影, category: physical, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 若本次攻击造成的伤害小于250，则自身攻击提升1个等级}
+  - {name: 邪灵击, type: 暗影, category: physical, power: 85, accuracy: 100, pp: 20, pp_max: 20, priority: 1, effect: 当次攻击击败对方出战精灵时恢复自身最大体力的1/4}
+  - {name: 夜魔之球, type: 暗影, category: physical, power: 130, accuracy: 95, pp: 5, pp_max: 5, effect: 消除对手能力提升状态}
+  - {name: 暗夜守护, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变自身攻击等级+1；技能使用成功时，100%改变自身防御等级+1；技能使用成功时，100%改变自身特攻等级+1；技能使用成功时，100%改变自身特防等级+1；技能使用成功时，100%改变自身速度等级+1}

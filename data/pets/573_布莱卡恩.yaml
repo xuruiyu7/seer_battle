@@ -1,0 +1,21 @@
+id: 573
+name: 布莱卡恩
+build: 个体31-保守-会心
+gender: 雌
+types: [草, 暗影]
+level: 100
+iv: 31
+nature: 保守
+ability: 会心
+evs: {hp: 164, atk: 0, def: 0, spa: 254, spd: 0, spe: 92}
+actual_stats: {hp: 426, atk: 181, def: 214, spa: 373, spd: 218, spe: 249}
+base_stats_derived: {hp: 122, atk: 83, def: 89, spa: 120, spd: 91, spe: 95}
+base_stats_note: BWIKI 核对：122/83/89/120/91/95，合计 600
+obtained: 2025-11-29
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_235220_449.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 黑影绞杀, type: 草暗影, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 命中后10%令对方害怕}
+  - {name: 能力吞噬, type: 普通, category: status, power: 0, accuracy: 70, pp: 5, pp_max: 5, effect: 使对手的能力提升效果转化到自己身上}
+  - {name: 无影草, type: 草, category: special, power: 60, accuracy: 100, pp: 25, pp_max: 25, priority: 1}
+  - {name: 暗影之怒, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变自身特攻等级+1；技能使用成功时，100%改变自身速度等级+1}

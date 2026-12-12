@@ -1,0 +1,19 @@
+id: 288
+name: 厄斯沃姆
+build: PVP常见-固执
+types: [机械]
+level: 100
+iv: 31
+nature: 固执
+ability: 未开启
+flags: [精灵Buff]
+evs: {hp: 240, atk: 238, def: 0, spa: 0, spd: 32, spe: 0}
+actual_stats: {hp: 391, atk: 358, def: 196, spa: 185, spd: 204, spe: 232}
+base_stats_derived: {hp: 95, atk: 115, def: 80, spa: 85, spd: 80, spe: 98}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 千斤扳手, type: 机械, category: physical, power: 115, accuracy: 100, pp: 15, pp_max: 15, priority: 1}
+  - {name: 索命绞刑台, type: 机械, category: physical, power: 130, accuracy: 90, pp: 5, pp_max: 5, effect: 10%令对手疲惫2回合}
+  - {name: 推进冲击, type: 普通, category: physical, power: 90, accuracy: 100, pp: 20, pp_max: 20, priority: 1}
+  - {name: 无尽纠缠, type: 普通, category: status, power: 0, accuracy: 95, pp: 5, pp_max: 5, effect: 2回合攻击伤害是正常状态下的2倍}

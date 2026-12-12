@@ -1,0 +1,19 @@
+id: 898
+name: 赛伯斯特
+build: PVP常见-保守
+types: [机械]
+level: 100
+iv: 31
+nature: 保守
+ability: 未开启
+flags: [精灵Buff]
+evs: {hp: 164, atk: 0, def: 68, spa: 238, spd: 0, spe: 40}
+actual_stats: {hp: 444, atk: 178, def: 233, spa: 358, spd: 212, spe: 256}
+base_stats_derived: {hp: 131, atk: 81, def: 90, spa: 115, spd: 88, spe: 105}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 聚能激光, type: 机械, category: special, power: 140, accuracy: 95, pp: 5, pp_max: 5, effect: 解除自身的能力下降状态}
+  - {name: 净化之光, type: 机械, category: special, power: 70, accuracy: 100, pp: 15, pp_max: 15, priority: 1, effect: 消除对手能力提升状态}
+  - {name: 机械改良, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身攻击等级+1；技能使用成功时，100%改变自身防御等级+1；技能使用成功时，100%改变自身特攻等级+1；技能使用成功时，100%改变自身特防等级+1；技能使用成功时，100%改变自身速度等级+1}
+  - {name: 机甲修复, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 10, pp_max: 10, effect: 恢复自身最大体力的1/2}

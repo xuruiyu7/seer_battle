@@ -1,0 +1,19 @@
+id: 1502
+name: 闪光星吉拉
+build: PVP常见-保守
+types: [普通]
+level: 100
+iv: 31
+nature: 保守
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 156, atk: 0, def: 0, spa: 254, spd: 100, spe: 0}
+actual_stats: {hp: 432, atk: 178, def: 208, spa: 362, spd: 239, spe: 228}
+base_stats_derived: {hp: 126, atk: 81, def: 86, spa: 115, spd: 89, spe: 96}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 晶核闪光破, type: 普通, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 技能使用成功时，20%改变对手特防等级-1}
+  - {name: 透明光波, type: 普通, category: special, power: 80, accuracy: 100, pp: 25, pp_max: 25, effect: 消除对手能力提升状态}
+  - {name: 晶体之光, type: 普通, category: special, power: 75, accuracy: 100, pp: 20, pp_max: 20, priority: 1}
+  - {name: 恢复, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 20, pp_max: 20, effect: 恢复自身最大体力的1/2}

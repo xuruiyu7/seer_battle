@@ -1,0 +1,19 @@
+id: 579
+name: 库洛卡
+build: PVP常见-胆小
+types: [地面, 暗影]
+level: 100
+iv: 31
+nature: 胆小
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 4, atk: 0, def: 0, spa: 252, spd: 0, spe: 254}
+actual_stats: {hp: 380, atk: 178, def: 208, spa: 339, spd: 216, spe: 338}
+base_stats_derived: {hp: 119, atk: 81, def: 86, spa: 120, spd: 90, spe: 104}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 干裂魔影, type: 地面暗影, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 15%概率额外附加100点固定伤害}
+  - {name: 黑暗吸取, type: 暗影, category: special, power: 130, accuracy: 95, pp: 5, pp_max: 5, effect: 连续使用每次威力增加10，最高威力40}
+  - {name: 暴走能量, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身特攻等级+2；技能使用成功时，100%改变自身命中等级+2}
+  - {name: 掩护, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 1, pp_max: 1, effect: 消耗自身全部体力(体力降到0)，使下一只出战精灵的防御和特防能力提升1个等级}

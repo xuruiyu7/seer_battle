@@ -1,0 +1,21 @@
+id: 502
+name: 朵拉格
+build: 个体31-胆小-坚硬
+gender: 无
+types: [水, 龙]
+level: 100
+iv: 31
+nature: 胆小
+ability: 坚硬
+evs: {hp: 0, atk: 0, def: 0, spa: 255, spd: 0, spe: 255}
+actual_stats: {hp: 441, atk: 208, def: 226, spa: 339, spd: 226, spe: 312}
+base_stats_derived: {hp: 150, atk: 98, def: 95, spa: 120, spd: 95, spe: 92}
+base_stats_note: BWIKI 核对：150/98/95/120/95/92，合计 650
+obtained: 2025-11-03
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_235242_495.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 水之龙息, type: 水龙, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 技能使用成功时，10%改变自身特攻等级+1}
+  - {name: 青龙的震怒, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身特攻等级+2；技能使用成功时，100%改变自身速度等级+1}
+  - {name: 暗涌突袭, type: 水, category: special, power: 60, accuracy: 100, pp: 25, pp_max: 25, priority: 1}
+  - {name: 惊涛骇浪, type: 水, category: special, power: 135, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，15%改变对手特防等级-1}

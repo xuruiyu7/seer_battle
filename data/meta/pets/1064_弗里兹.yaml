@@ -1,0 +1,19 @@
+id: 1064
+name: 弗里兹
+build: PVP常见-开朗
+types: [冰, 龙]
+level: 100
+iv: 31
+nature: 开朗
+ability: 回避
+flags: [精灵Buff]
+evs: {hp: 0, atk: 255, def: 0, spa: 0, spd: 0, spe: 255}
+actual_stats: {hp: 395, atk: 337, def: 212, spa: 176, spd: 214, spe: 334}
+base_stats_derived: {hp: 127, atk: 119, def: 88, spa: 80, spd: 89, spe: 102}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 真龙玄冰闪, type: 冰龙, category: physical, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 对方处于冻伤状态时，附加60点伤害}
+  - {name: 寒流, type: 普通, category: status, power: 0, accuracy: 100, pp: 30, pp_max: 30, effect: 技能使用成功时，100%改变对手速度等级-2}
+  - {name: 冻结之爪, type: 冰龙, category: physical, power: 60, accuracy: 100, pp: 30, pp_max: 30, priority: 1, effect: 命中后10%令对方冻伤}
+  - {name: 冰甲护体, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身防御等级+1；技能使用成功时，100%改变自身特防等级+1；5回合内受到物理攻击时，有50%概率将对手冻伤}

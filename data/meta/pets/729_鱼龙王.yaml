@@ -1,0 +1,19 @@
+id: 729
+name: 鱼龙王
+build: PVP常见-胆小
+types: [水]
+level: 100
+iv: 31
+nature: 胆小
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 124, atk: 0, def: 0, spa: 132, spd: 0, spe: 254}
+actual_stats: {hp: 428, atk: 212, def: 182, spa: 309, spd: 226, spe: 316}
+base_stats_derived: {hp: 128, atk: 100, def: 73, spa: 120, spd: 95, spe: 94}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 滔天龙汲水, type: 水, category: special, power: 150, accuracy: 100, pp: 5, pp_max: 5, effect: 10%令对手疲惫2回合}
+  - {name: 祈雨, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变自身特攻等级+2；技能使用成功时，100%改变自身特防等级+2}
+  - {name: 深海寒流, type: 冰, category: special, power: 120, accuracy: 100, pp: 15, pp_max: 15, effect: 命中后10%令对方冻伤}
+  - {name: 洗礼, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 15, pp_max: 15, effect: 恢复自身最大体力的1/2}

@@ -1,0 +1,19 @@
+id: 832
+name: 斯特尔
+build: PVP常见-顽皮
+types: [暗影]
+level: 100
+iv: 31
+nature: 顽皮
+ability: 平衡
+flags: [精灵Buff]
+evs: {hp: 252, atk: 0, def: 166, spa: 0, spd: 92, spe: 0}
+actual_stats: {hp: 464, atk: 254, def: 281, spa: 174, spd: 235, spe: 222}
+base_stats_derived: {hp: 130, atk: 109, def: 89, spa: 79, spd: 88, spe: 93}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 电光火石, type: 普通, category: physical, power: 40, accuracy: 100, pp: 30, pp_max: 30, priority: 1}
+  - {name: 恐怖残绕, type: 暗影, category: physical, power: 120, accuracy: 100, pp: 5, pp_max: 5, effect: 命中后5%令对方害怕}
+  - {name: 黑暗入袭, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变自身攻击等级+2；技能使用成功时，100%改变自身防御等级+2}
+  - {name: 暗影自爆, type: 普通, category: physical, power: 0, accuracy: 100, pp: 1, pp_max: 1, priority: 2, effect: 牺牲全部体力给对手造成250~300点伤害，造成致命伤害时，对手剩下1点体力}

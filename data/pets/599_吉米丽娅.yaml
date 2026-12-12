@@ -1,0 +1,21 @@
+id: 599
+name: 吉米丽娅
+build: 个体31-胆小-未开启
+gender: 雌
+types: [火]
+level: 100
+iv: 31
+nature: 胆小
+ability: 未开启
+evs: {hp: 0, atk: 0, def: 0, spa: 255, spd: 0, spe: 255}
+actual_stats: {hp: 357, atk: 176, def: 192, spa: 335, spd: 216, spe: 331}
+base_stats_derived: {hp: 108, atk: 80, def: 78, spa: 118, spd: 90, spe: 101}
+base_stats_note: BWIKI 核对：108/80/78/118/90/101，合计 575
+obtained: 2026-09-28
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_234359_993.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 星火爆, type: 火, category: special, power: 145, accuracy: 95, pp: 5, pp_max: 5, effect: 额外附加50点固定伤害}
+  - {name: 寂灭灼烧, type: 火, category: physical, power: 110, accuracy: 90, pp: 5, pp_max: 5, effect: 消除对手能力提升状态}
+  - {name: 传承, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 1, pp_max: 1, effect: 消耗自身全部体力(体力降到0)，使下一只出战精灵的速度和命中能力提升1个等级}
+  - {name: 快攻, type: 普通, category: physical, power: 45, accuracy: 100, pp: 40, pp_max: 40, priority: 1}

@@ -1,0 +1,19 @@
+id: 622
+name: 加鲁德
+build: PVP常见-勇敢
+types: [战斗, 暗影]
+level: 100
+iv: 31
+nature: 勇敢
+ability: 未开启
+flags: [精灵Buff]
+evs: {hp: 252, atk: 158, def: 100, spa: 0, spd: 0, spe: 0}
+actual_stats: {hp: 438, atk: 336, def: 237, spa: 262, spd: 208, spe: 178}
+base_stats_derived: {hp: 117, atk: 115, def: 88, spa: 113, spd: 86, spe: 81}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 暗黑爆裂拳, type: 战斗暗影, category: physical, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 10%概率额外附加50点固定伤害}
+  - {name: 黑煞拳风, type: 战斗暗影, category: special, power: 120, accuracy: 95, pp: 5, pp_max: 5, effect: 消除对手能力提升状态}
+  - {name: 极限战意, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身攻击等级+2；技能使用成功时，100%改变自身特攻等级+2}
+  - {name: 急速重拳, type: 战斗, category: physical, power: 65, accuracy: 100, pp: 30, pp_max: 30, priority: 1}

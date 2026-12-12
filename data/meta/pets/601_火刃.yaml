@@ -1,0 +1,20 @@
+id: 601
+name: 火刃
+build: PVP常见-开朗
+types: [战斗, 火]
+level: 100
+iv: 31
+nature: 开朗
+ability: 会心
+flags: [精灵Buff]
+evs: {hp: 4, atk: 252, def: 0, spa: 0, spd: 0, spe: 254}
+actual_stats: {hp: 356, atk: 325, def: 194, spa: 235, spd: 192, spe: 361}
+stat_bonus: {spe: 10}
+base_stats_derived: {hp: 107, atk: 113, def: 79, spa: 113, spd: 78, spe: 110}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 爆裂钩爪, type: 战斗火, category: physical, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 技能使用成功时，15%改变自身攻击等级+1}
+  - {name: 速射火球, type: 火, category: special, power: 65, accuracy: 100, pp: 30, pp_max: 30, priority: 1}
+  - {name: 锯刃切割, type: 战斗, category: physical, power: 130, accuracy: 95, pp: 5, pp_max: 5, effect: 15%概率令对手在3回合内每回合受到30点固定伤害}
+  - {name: 炎火之力, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 10, pp_max: 10, effect: 下2回合自身攻击技能必定打出致命一击}

@@ -1,0 +1,19 @@
+id: 309
+name: 魔焰猩猩
+build: PVP常见-胆小
+types: [火]
+level: 100
+iv: 31
+nature: 胆小
+ability: 炎火
+flags: [精灵Buff]
+evs: {hp: 4, atk: 0, def: 0, spa: 252, spd: 0, spe: 254}
+actual_stats: {hp: 382, atk: 234, def: 196, spa: 323, spd: 196, spe: 360}
+base_stats_derived: {hp: 120, atk: 112, def: 80, spa: 112, spd: 80, spe: 114}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 不灭之火, type: 火, category: special, power: 150, accuracy: 100, pp: 5, pp_max: 5, effect: 5回合内每回合都能附加30点固定伤害}
+  - {name: 魔焰裂空击, type: 火, category: physical, power: 150, accuracy: 100, pp: 5, pp_max: 5, effect: 使用后5回合攻击击中对象要害概率增加1/16}
+  - {name: 觉醒, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身攻击等级+2；技能使用成功时，100%改变自身特攻等级+2}
+  - {name: 音速火拳, type: 火, category: physical, power: 70, accuracy: 100, pp: 25, pp_max: 25, priority: 1}

@@ -1,0 +1,19 @@
+id: 916
+name: 瓦诺恩
+build: PVP常见-勇敢
+types: [暗影]
+level: 100
+iv: 31
+nature: 勇敢
+ability: 黑夜
+flags: [精灵Buff]
+evs: {hp: 252, atk: 182, def: 76, spa: 0, spd: 0, spe: 0}
+actual_stats: {hp: 460, atk: 349, def: 235, spa: 206, spd: 214, spe: 190}
+base_stats_derived: {hp: 128, atk: 118, def: 90, spa: 85, spd: 89, spe: 88}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 暴走, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身攻击等级+2；技能使用成功时，100%改变自身速度等级+2；技能使用成功时，100%改变自身防御等级-1；技能使用成功时，100%改变自身特防等级-1；技能使用成功时，100%改变自身命中等级-1}
+  - {name: 狂暴冲锋, type: 暗影, category: physical, power: 130, accuracy: 95, pp: 5, pp_max: 5, effect: 消除对手能力提升状态}
+  - {name: 暗影降临, type: 暗影, category: physical, power: 150, accuracy: 100, pp: 5, pp_max: 5, effect: 命中后10%令对方害怕}
+  - {name: 暗算, type: 普通, category: physical, power: 70, accuracy: 100, pp: 25, pp_max: 25, priority: 1}

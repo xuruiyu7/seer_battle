@@ -1,0 +1,21 @@
+id: 421
+name: 厄尔塞拉
+build: 个体31-保守-未开启
+gender: 雌
+types: [光]
+level: 100
+iv: 31
+nature: 保守
+ability: 未开启
+evs: {hp: 255, atk: 0, def: 0, spa: 255, spd: 0, spe: 0}
+actual_stats: {hp: 408, atk: 174, def: 218, spa: 356, spd: 224, spe: 242}
+base_stats_derived: {hp: 102, atk: 79, def: 91, spa: 112, spd: 94, spe: 103}
+base_stats_note: BWIKI 核对：102/79/91/112/94/103，合计 581
+obtained: 2025-11-30
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_235101_825.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 奇幻光芒, type: 光, category: special, power: 140, accuracy: 95, pp: 5, pp_max: 5, effect: 命中时有30%概率令对手中毒、烧伤或冻伤}
+  - {name: 光芒附体, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身攻击等级+1；技能使用成功时，100%改变自身防御等级+1；技能使用成功时，100%改变自身特攻等级+1；技能使用成功时，100%改变自身特防等级+1；技能使用成功时，100%改变自身速度等级+1}
+  - {name: 金光闪烁, type: 光, category: special, power: 90, accuracy: 100, pp: 20, pp_max: 20, effect: 消除对手能力提升状态}
+  - {name: 鬼火, type: 普通, category: status, power: 0, accuracy: 95, pp: 15, pp_max: 15, effect: 命中后100%令对方烧伤}

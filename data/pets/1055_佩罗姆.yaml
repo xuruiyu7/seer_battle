@@ -1,0 +1,21 @@
+id: 1055
+name: 佩罗姆
+build: 个体29-保守-未开启
+gender: 无
+types: [机械]
+level: 100
+iv: 29
+nature: 保守
+ability: 未开启
+evs: {hp: 188, atk: 0, def: 0, spa: 202, spd: 0, spe: 120}
+actual_stats: {hp: 442, atk: 174, def: 224, spa: 348, spd: 216, spe: 244}
+base_stats_derived: {hp: 128, atk: 80, def: 95, spa: 116, spd: 91, spe: 90}
+base_stats_note: BWIKI 核对：128/80/95/116/91/90，合计 600
+obtained: 2026-11-05
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_234654_542.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 离子加农炮, type: 机械, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 命中后10%令对方麻痹}
+  - {name: 干扰弹, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变对手攻击等级-1；技能使用成功时，100%改变对手防御等级-1；技能使用成功时，100%改变对手特攻等级-1；技能使用成功时，100%改变对手特防等级-1；技能使用成功时，100%改变对手速度等级-1；技能使用成功时，100%改变对手命中等级-1}
+  - {name: 远程导弹, type: 机械, category: special, power: 80, accuracy: 100, pp: 20, pp_max: 20, priority: 2}
+  - {name: 机甲修复, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 10, pp_max: 10, effect: 恢复自身最大体力的1/2}

@@ -1,0 +1,22 @@
+id: 318
+name: 卡鲁克斯
+build: 个体31-开朗-碎裂-Lv99
+gender: 雄
+types: [地面]
+level: 99
+iv: 31
+nature: 开朗
+ability: 碎裂
+flags: [精灵Buff]
+evs: {hp: 0, atk: 255, def: 0, spa: 0, spd: 0, spe: 255}
+actual_stats: {hp: 367, atk: 330, def: 233, spa: 165, spd: 194, spe: 315}
+base_stats_derived: {hp: 115, atk: 117, def: 100, spa: 75, spd: 80, spe: 95}
+base_stats_note: BWIKI 核对：115/117/100/75/80/95，合计 582
+obtained: 2025-12-08
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_234734_714.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 爆裂极突刺, type: 地面, category: physical, power: 150, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，15%改变对手攻击等级-1；技能使用成功时，15%改变对手防御等级-1；技能使用成功时，15%改变对手特攻等级-1}
+  - {name: 大地之心, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 10, pp_max: 10, effect: 2回合内地面系技能威力为2倍}
+  - {name: 破攻, type: 普通, category: status, power: 0, accuracy: 100, pp: 25, pp_max: 25, effect: 技能使用成功时，100%改变对手攻击等级-2}
+  - {name: 破甲, type: 普通, category: status, power: 0, accuracy: 100, pp: 20, pp_max: 20, effect: 技能使用成功时，100%改变对手防御等级-2}

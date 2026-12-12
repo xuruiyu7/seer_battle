@@ -1,0 +1,19 @@
+id: 760
+name: 炎魔
+build: PVP常见-固执
+types: [火]
+level: 100
+iv: 31
+nature: 固执
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 204, atk: 158, def: 0, spa: 0, spd: 72, spe: 76}
+actual_stats: {hp: 442, atk: 347, def: 226, spa: 216, spd: 204, spe: 241}
+base_stats_derived: {hp: 125, atk: 120, def: 95, spa: 102, spd: 75, spe: 93}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 苍炎日无极, type: 火, category: physical, power: 150, accuracy: 100, pp: 5, pp_max: 5, effect: 命中后10%令对方害怕}
+  - {name: 热血, type: 普通, category: status, power: 0, accuracy: 100, pp: 15, pp_max: 15, effect: 技能使用成功时，100%改变自身攻击等级+2；技能使用成功时，100%改变自身速度等级+1}
+  - {name: 暗算, type: 普通, category: physical, power: 70, accuracy: 100, pp: 25, pp_max: 25, priority: 1}
+  - {name: 天罚, type: 普通, category: physical, power: 30, accuracy: 100, pp: 10, pp_max: 10, effect: 1回合做4~8次攻击}

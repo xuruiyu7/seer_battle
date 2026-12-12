@@ -1,0 +1,19 @@
+id: 894
+name: 艾斯特
+build: PVP常见-开朗
+types: [冰]
+level: 100
+iv: 31
+nature: 开朗
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 0, atk: 255, def: 0, spa: 0, spd: 0, spe: 255}
+actual_stats: {hp: 377, atk: 331, def: 208, spa: 190, spd: 206, spe: 334}
+base_stats_derived: {hp: 118, atk: 116, def: 86, spa: 88, spd: 85, spe: 102}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 玄冰冲撞, type: 冰, category: physical, power: 145, accuracy: 95, pp: 5, pp_max: 5, effect: 10%概率额外附加80点固定伤害}
+  - {name: 雪之精华, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变自身攻击等级+1；技能使用成功时，100%改变自身特攻等级+1；技能使用成功时，100%改变自身速度等级+1}
+  - {name: 霜冻之舞, type: 冰, category: physical, power: 70, accuracy: 100, pp: 30, pp_max: 30, priority: 1}
+  - {name: 寒冰怒击, type: 冰, category: physical, power: 135, accuracy: 95, pp: 5, pp_max: 5, effect: 使用后1回合攻击击中对象要害概率增加1/16}

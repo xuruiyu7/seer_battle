@@ -1,0 +1,22 @@
+id: 315
+name: 卡鲁耶克
+build: 个体31-胆小-平衡
+gender: 雄
+types: [神秘]
+level: 100
+iv: 31
+nature: 胆小
+ability: 平衡
+flags: [精灵Buff]
+evs: {hp: 4, atk: 0, def: 0, spa: 252, spd: 0, spe: 254}
+actual_stats: {hp: 352, atk: 194, def: 204, spa: 339, spd: 226, spe: 320}
+base_stats_derived: {hp: 105, atk: 90, def: 84, spa: 120, spd: 95, spe: 96}
+base_stats_note: BWIKI 核对：105/90/84/120/95/96，合计 590
+obtained: 2025-05-07
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_235126_524.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 超核灵光术, type: 神秘, category: special, power: 150, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，20%改变自身特攻等级+1}
+  - {name: 超核聚能, type: 普通, category: status, power: 0, accuracy: 100, pp: 15, pp_max: 15, effect: 技能使用成功时，100%改变自身特攻等级+2}
+  - {name: 异界幻象, type: 神秘, category: special, power: 0, accuracy: 100, pp: 10, pp_max: 10}
+  - {name: 晶核术, type: 神秘, category: special, power: 70, accuracy: 100, pp: 35, pp_max: 35, effect: 技能使用成功时，20%改变自身特攻等级+1}

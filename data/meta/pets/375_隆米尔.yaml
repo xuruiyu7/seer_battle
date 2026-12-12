@@ -1,0 +1,19 @@
+id: 375
+name: 隆米尔
+build: PVP常见-保守
+types: [机械]
+level: 100
+iv: 31
+nature: 保守
+ability: 机能
+flags: [精灵Buff]
+evs: {hp: 172, atk: 0, def: 84, spa: 254, spd: 0, spe: 0}
+actual_stats: {hp: 408, atk: 183, def: 247, spa: 325, spd: 260, spe: 176}
+base_stats_derived: {hp: 112, atk: 84, def: 95, spa: 98, spd: 112, spe: 70}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 定向横扫炮, type: 机械, category: special, power: 140, accuracy: 95, pp: 5, pp_max: 5, effect: 技能使用成功时，20%改变自身命中等级+1}
+  - {name: 远程导弹, type: 机械, category: special, power: 80, accuracy: 100, pp: 20, pp_max: 20, priority: 2}
+  - {name: 修理弹, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 10, pp_max: 10, effect: 恢复自身最大体力的1/2}
+  - {name: 火力掩护, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变对手特攻等级-2}

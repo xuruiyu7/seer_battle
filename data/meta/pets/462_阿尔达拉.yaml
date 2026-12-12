@@ -1,0 +1,19 @@
+id: 462
+name: 阿尔达拉
+build: PVP常见-固执
+types: [光, 飞行]
+level: 100
+iv: 31
+nature: 固执
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 4, atk: 254, def: 0, spa: 0, spd: 0, spe: 252}
+actual_stats: {hp: 360, atk: 351, def: 200, spa: 232, spd: 202, spe: 289}
+base_stats_derived: {hp: 109, atk: 110, def: 82, spa: 111, spd: 83, spe: 95}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 光羽天翔, type: 光飞行, category: physical, power: 100, accuracy: 95, pp: 10, pp_max: 10, effect: 先出手的话威力为2倍}
+  - {name: 飞旋冲击, type: 飞行, category: physical, power: 120, accuracy: 100, pp: 10, pp_max: 10, effect: 额外附加40点固定伤害}
+  - {name: 净化风暴, type: 光飞行, category: special, power: 110, accuracy: 95, pp: 10, pp_max: 10, effect: 消除对手能力提升状态}
+  - {name: 光闪击, type: 光, category: physical, power: 70, accuracy: 100, pp: 30, pp_max: 30, priority: 3}

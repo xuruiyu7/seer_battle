@@ -1,0 +1,23 @@
+id: 609
+name: 可泰勒
+build: 个体31-胆小-精准
+gender: 雄
+types: [冰]
+level: 100
+iv: 31
+nature: 胆小
+ability: 精准
+evs: {hp: 0, atk: 0, def: 0, spa: 255, spd: 0, spe: 255}
+actual_stats: {hp: 369, atk: 185, def: 194, spa: 331, spd: 200, spe: 348}
+base_stats_derived: {hp: 114, atk: 85, def: 79, spa: 116, spd: 82, spe: 104}
+stat_bonus: {spe: 10}
+stat_bonus_note: BWIKI 种族值重算后的差额（红色数值/刻印/异能修正），用于对齐面板
+base_stats_note: BWIKI 核对：114/85/79/116/82/104，合计 580
+obtained: 2025-12-24
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_234832_460.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 狂乱冰封, type: 冰, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 技能使用成功时，15%改变对手速度等级-1}
+  - {name: 脱力, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变对手攻击等级-1；技能使用成功时，100%改变对手防御等级-1；技能使用成功时，100%改变对手特攻等级-1；技能使用成功时，100%改变对手特防等级-1；技能使用成功时，100%改变对手速度等级-1；技能使用成功时，100%改变对手命中等级-1}
+  - {name: 飞速冰环, type: 冰, category: special, power: 65, accuracy: 95, pp: 30, pp_max: 30, priority: 1, effect: 命中后10%令对方冻伤}
+  - {name: 压迫气息, type: 普通, category: special, power: 0, accuracy: 95, pp: 5, pp_max: 5, effect: 威力随机，随机范围150~220}

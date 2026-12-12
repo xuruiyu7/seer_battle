@@ -1,0 +1,19 @@
+id: 2029
+name: 雪团团
+build: PVP常见-胆小
+types: [冰]
+level: 100
+iv: 31
+nature: 胆小
+ability: 回避
+flags: [精灵Buff]
+evs: {hp: 4, atk: 0, def: 0, spa: 252, spd: 0, spe: 254}
+actual_stats: {hp: 394, atk: 172, def: 208, spa: 333, spd: 208, spe: 342}
+base_stats_derived: {hp: 126, atk: 78, def: 86, spa: 117, spd: 86, spe: 106}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 寒流涌动袭, type: 冰, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 若对手处于冻伤状态则附加100点固定伤害}
+  - {name: 飞雪降临, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变对手速度等级-1；技能使用成功时，100%改变对手命中等级-2}
+  - {name: 冰心咒术, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身防御等级+1；技能使用成功时，100%改变自身特攻等级+1；技能使用成功时，100%改变自身特防等级+1}
+  - {name: 冷凝波, type: 冰, category: special, power: 70, accuracy: 100, pp: 20, pp_max: 20, priority: 1}

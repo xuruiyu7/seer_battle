@@ -1,0 +1,200 @@
+# 赛尔号（怀旧服）数据包格式示例 v0.1
+# ---------------------------------------------------------------------------
+# 说明：
+# 1. 这是"格式示例"，数值全部是占位符，不要直接用于训练。
+# 2. 真实数据请按同样结构提供；字段缺省时引擎应报错而不是猜。
+# 3. 建议拆成 species.yaml / moves.yaml / type_chart.yaml / natures.yaml /
+#    abilities.yaml / sets.yaml 六个文件，这里为了直观合并展示。
+# 4. 每个文件带 version 与 sha256，避免"数据悄悄变了，模型对不上"。
+# ---------------------------------------------------------------------------
+
+meta:
+  version: "seer-classic-2026.11"
+  level: 100
+  team_size: 6
+  # 对战开始是否展示对方全队；怀旧服按"只看到首发"处理
+  team_preview: false
+  # 是否存在特性 / 携带道具 / 刻印 / 称号 / 战队加成
+  has_abilities: true
+  has_items: false
+  has_emblems: false
+
+# ---------------------------------------------------------------------------
+# 属性克制：attack_type -> defend_type -> 倍率
+# 只写非 1.0 的项；双属性由引擎相乘（2*2=4，2*0.5=1，0 直接免疫）
+# ---------------------------------------------------------------------------
+type_chart:
+  version: "classic"
+  rules:
+    火:
+      草: 2.0
+      冰: 2.0
+      机械: 2.0
+      水: 0.5
+      火: 0.5
+      龙: 0.5
+    水:
+      火: 2.0
+      地面: 2.0
+      草: 0.5
+      水: 0.5
+      龙: 0.5
+    草:
+      水: 2.0
+      地面: 2.0
+      火: 0.5
+      草: 0.5
+      飞行: 0.5
+      机械: 0.5
+    电:
+      水: 2.0
+      飞行: 2.0
+      草: 0.5
+      电: 0.5
+      地面: 0.0
+    地面:
+      火: 2.0
+      电: 2.0
+      机械: 2.0
+      草: 0.5
+      飞行: 0.0
+  # 完整表请按游戏版本补全；P0 会用 100 场真实对战做抽查
+
+# ---------------------------------------------------------------------------
+# 性格：+10% / -10%，无修正的性格两项都填 1.0
+# ---------------------------------------------------------------------------
+natures:
+  - {id: "gu_zhi", name: "固执", up: "atk", down: "spa"}
+  - {id: "bao_shou", name: "保守", up: "spa", down: "atk"}
+  - {id: "kai_lang", name: "开朗", up: "spe", down: "spa"}
+  - {id: "dan_xiao", name: "胆小", up: "spe", down: "atk"}
+  - {id: "tan_shuai", name: "坦率", up: null, down: null}
+
+# ---------------------------------------------------------------------------
+# 精灵：种族值 + 可学技能 + 特性
+# ---------------------------------------------------------------------------
+species:
+  - id: "sp_001"
+    name: "示例精灵A"
+    types: ["火"]
+    base_stats: {hp: 80, atk: 110, def: 80, spa: 85, spd: 80, spe: 100}
+    abilities: ["ab_001"]
+    learnable_moves:
+      - "mv_001"
+      - "mv_002"
+      - "mv_003"
+      - "mv_004"
+    tags: ["physical_sweeper"]
+    # 该精灵在环境中的常见定位，用于阵容搜索的启发式，不参与战斗计算
+    roles: ["破盾", "收割"]
+
+  - id: "sp_002"
+    name: "示例精灵B"
+    types: ["水", "飞行"]
+    base_stats: {hp: 95, atk: 70, def: 100, spa: 105, spd: 95, spe: 80}
+    abilities: ["ab_002"]
+    learnable_moves: ["mv_005", "mv_006", "mv_007"]
+    tags: ["special_wallbreaker"]
+    roles: ["特攻输出", "抗压"]
+
+# ---------------------------------------------------------------------------
+# 技能
+# category: physical / special / status
+# effects 用结构化列表，不要写自然语言；引擎只认结构化字段
+# ---------------------------------------------------------------------------
+moves:
+  - id: "mv_001"
+    name: "示例火系物攻"
+    type: "火"
+    category: "physical"
+    power: 80
+    accuracy: 100          # 100 表示必中；<100 走命中判定
+    pp: 15
+    priority: 0
+    target: "opponent"
+    effects:
+      - {kind: "damage"}
+      - {kind: "status", status: "burn", chance: 0.10}
+
+  - id: "mv_002"
+    name: "示例先制技能"
+    type: "普通"
+    category: "physical"
+    power: 40
+    accuracy: 100
+    pp: 20
+    priority: 1
+    target: "opponent"
+    effects:
+      - {kind: "damage"}
+
+  - id: "mv_003"
+    name: "示例强化技能"
+    type: "火"
+    category: "status"
+    power: 0
+    accuracy: 100
+    pp: 10
+    priority: 0
+    target: "self"
+    effects:
+      - {kind: "stat_stage", stat: "atk", delta: 2}
+      - {kind: "stat_stage", stat: "spa", delta: 1}
+
+  - id: "mv_004"
+    name: "示例回复技能"
+    type: "火"
+    category: "status"
+    power: 0
+    accuracy: 100
+    pp: 5
+    priority: 0
+    target: "self"
+    effects:
+      - {kind: "heal", fraction: 0.5}
+
+  - id: "mv_005"
+    name: "示例水系特攻"
+    type: "水"
+    category: "special"
+    power: 90
+    accuracy: 95
+    pp: 10
+    priority: 0
+    target: "opponent"
+    effects:
+      - {kind: "damage"}
+
+# ---------------------------------------------------------------------------
+# 推荐配置：同一只精灵可以有多套，是"对手建模"的先验来源
+# evs 总和必须 <= 510；ivs 缺省 31
+# ---------------------------------------------------------------------------
+sets:
+  - id: "set_001"
+    species: "sp_001"
+    name: "高速物攻型"
+    nature: "kai_lang"
+    ivs: {hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31}
+    evs: {hp: 4, atk: 252, spe: 252}
+    ability: "ab_001"
+    moves: ["mv_001", "mv_002", "mv_003", "mv_004"]
+    weight: 0.55            # 该配置在环境中的使用率先验
+
+  - id: "set_002"
+    species: "sp_001"
+    name: "耐久强化型"
+    nature: "gu_zhi"
+    ivs: {hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31}
+    evs: {hp: 252, atk: 252, def: 4}
+    ability: "ab_001"
+    moves: ["mv_001", "mv_003", "mv_004", "mv_002"]
+    weight: 0.30
+
+# ---------------------------------------------------------------------------
+# 队伍：6 个 set_id；阵容搜索的输出也长这样
+# ---------------------------------------------------------------------------
+teams:
+  - id: "team_example"
+    name: "示例队"
+    sets: ["set_001", "set_003", "set_005", "set_007", "set_009", "set_011"]
+    notes: "仅演示格式，set_003 等需另行定义"

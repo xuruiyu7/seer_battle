@@ -1,0 +1,19 @@
+id: 748
+name: 塔格沃
+build: PVP常见-固执
+types: [普通]
+level: 100
+iv: 31
+nature: 固执
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 252, atk: 246, def: 0, spa: 0, spd: 12, spe: 0}
+actual_stats: {hp: 434, atk: 371, def: 208, spa: 185, spd: 203, spe: 226}
+base_stats_derived: {hp: 115, atk: 120, def: 86, spa: 85, spd: 82, spe: 95}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 重伤伏击, type: 普通, category: physical, power: 145, accuracy: 95, pp: 5, pp_max: 5, effect: 自身HP小于1/8时威力为2倍}
+  - {name: 快攻, type: 普通, category: physical, power: 45, accuracy: 100, pp: 40, pp_max: 40, priority: 1}
+  - {name: 衰竭, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 3回合使对方攻击伤害是正常状态下的1/2倍}
+  - {name: 速游, type: 普通, category: status, power: 0, accuracy: 100, pp: 25, pp_max: 25, effect: 技能使用成功时，100%改变自身速度等级+1}

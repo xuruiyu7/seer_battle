@@ -1,0 +1,23 @@
+id: 798
+name: 卡修斯
+build: 个体31-固执-会心
+gender: 雄
+types: [地面, 暗影]
+level: 100
+iv: 31
+nature: 固执
+ability: 会心
+evs: {hp: 244, atk: 254, def: 0, spa: 0, spd: 0, spe: 12}
+actual_stats: {hp: 444, atk: 369, def: 222, spa: 192, spd: 216, spe: 241}
+base_stats_derived: {hp: 121, atk: 118, def: 83, spa: 89, spd: 80, spe: 101}
+stat_bonus: {def: 20, spd: 20}
+stat_bonus_note: BWIKI 种族值重算后的差额（红色数值/刻印/异能修正），用于对齐面板
+base_stats_note: BWIKI 核对：121/118/83/89/80/101，合计 592
+obtained: 2025-11-30
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_235605_155.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 量子绝灭波, type: 地面暗影, category: physical, power: 150, accuracy: 100, always_hit: true, pp: 5, pp_max: 5, effect: 30%概率令对手在3回合内每回合受到50点固定伤害}
+  - {name: 万山绝影, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身攻击等级+1；技能使用成功时，100%改变自身防御等级+1；技能使用成功时，100%改变自身特攻等级+1；技能使用成功时，100%改变自身特防等级+1；技能使用成功时，100%改变自身速度等级+1；技能使用成功时，100%改变自身命中等级+1}
+  - {name: 乾坤反转, type: 地面暗影, category: physical, power: 110, accuracy: 95, pp: 10, pp_max: 10, effect: 使对手的能力提升效果转化到自己身上}
+  - {name: 融入黑暗, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 20, pp_max: 20, effect: 1回合若本方先手攻击，使得对方的技能失效}

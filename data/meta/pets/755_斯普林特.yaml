@@ -1,0 +1,19 @@
+id: 755
+name: 斯普林特
+build: PVP常见-胆小
+types: [冰, 暗影]
+level: 100
+iv: 31
+nature: 胆小
+ability: 未开启
+flags: [精灵Buff]
+evs: {hp: 56, atk: 0, def: 0, spa: 0, spd: 200, spe: 254}
+actual_stats: {hp: 405, atk: 183, def: 198, spa: 272, spd: 258, spe: 320}
+base_stats_derived: {hp: 125, atk: 84, def: 81, spa: 118, spd: 86, spe: 96}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 紫雾霜冻, type: 冰暗影, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 若本次攻击造成的伤害小于100，则自身特攻提升1个等级}
+  - {name: 黑暗遮蔽, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 5, pp_max: 5, effect: 2回合内特殊攻击对自身必定miss}
+  - {name: 黑暗突击, type: 暗影, category: special, power: 65, accuracy: 100, pp: 30, pp_max: 30, priority: 1}
+  - {name: 灵魂寄托, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 1, pp_max: 1, effect: 消耗自身全部体力，己方下2次攻击技能必定打出致命一击}

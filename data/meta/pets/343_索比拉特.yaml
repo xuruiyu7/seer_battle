@@ -1,0 +1,19 @@
+id: 343
+name: 索比拉特
+build: PVP常见-胆小
+types: [暗影]
+level: 100
+iv: 31
+nature: 胆小
+ability: 回避
+flags: [精灵Buff]
+evs: {hp: 0, atk: 0, def: 0, spa: 255, spd: 0, spe: 255}
+actual_stats: {hp: 351, atk: 214, def: 200, spa: 319, spd: 212, spe: 329}
+base_stats_derived: {hp: 105, atk: 101, def: 82, spa: 110, spd: 88, spe: 100}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 快攻, type: 普通, category: physical, power: 45, accuracy: 100, pp: 40, pp_max: 40, priority: 1}
+  - {name: 黑色幻影, type: 暗影, category: special, power: 130, accuracy: 100, pp: 5, pp_max: 5, effect: 命中后5%令对方害怕}
+  - {name: 鬼影重重, type: 暗影, category: special, power: 150, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变对手命中等级-1}
+  - {name: 极速, type: 普通, category: status, power: 0, accuracy: 100, pp: 30, pp_max: 30, effect: 技能使用成功时，100%改变自身速度等级+2}

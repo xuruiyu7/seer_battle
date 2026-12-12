@@ -1,0 +1,19 @@
+id: 573
+name: 布莱卡恩
+build: PVP常见-保守
+types: [草, 暗影]
+level: 100
+iv: 31
+nature: 保守
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 220, atk: 0, def: 0, spa: 122, spd: 84, spe: 84}
+actual_stats: {hp: 440, atk: 181, def: 214, spa: 337, spd: 239, spe: 247}
+base_stats_derived: {hp: 122, atk: 83, def: 89, spa: 120, spd: 91, spe: 95}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 暗影之怒, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变自身特攻等级+1；技能使用成功时，100%改变自身速度等级+1}
+  - {name: 黑影绞杀, type: 草暗影, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 命中后10%令对方害怕}
+  - {name: 无影草, type: 草, category: special, power: 60, accuracy: 100, pp: 25, pp_max: 25, priority: 1}
+  - {name: 能力吞噬, type: 普通, category: status, power: 0, accuracy: 70, pp: 5, pp_max: 5, effect: 使对手的能力提升效果转化到自己身上}

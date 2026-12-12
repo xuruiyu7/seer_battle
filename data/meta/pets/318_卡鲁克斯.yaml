@@ -1,0 +1,19 @@
+id: 318
+name: 卡鲁克斯
+build: PVP常见-开朗
+types: [地面]
+level: 100
+iv: 31
+nature: 开朗
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 84, atk: 172, def: 0, spa: 0, spd: 0, spe: 254}
+actual_stats: {hp: 392, atk: 313, def: 236, spa: 167, spd: 196, spe: 318}
+base_stats_derived: {hp: 115, atk: 117, def: 100, spa: 75, spd: 80, spe: 95}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 十字切, type: 普通, category: physical, power: 120, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，15%改变对手防御等级-1}
+  - {name: 大地之力, type: 普通, category: status, power: 0, accuracy: 100, pp: 20, pp_max: 20, effect: 技能使用成功时，100%改变自身攻击等级+2}
+  - {name: 爆裂极突刺, type: 地面, category: physical, power: 150, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，15%改变对手攻击等级-1；技能使用成功时，15%改变对手防御等级-1；技能使用成功时，15%改变对手特攻等级-1}
+  - {name: 顿足, type: 普通, category: status, power: 0, accuracy: 100, pp: 25, pp_max: 25, effect: 技能使用成功时，100%改变对手速度等级-2}

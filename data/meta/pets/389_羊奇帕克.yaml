@@ -1,0 +1,19 @@
+id: 389
+name: 羊奇帕克
+build: PVP常见-狂妄
+types: [草]
+level: 100
+iv: 31
+nature: 狂妄
+ability: 未开启
+flags: [精灵Buff]
+evs: {hp: 220, atk: 32, def: 196, spa: 0, spd: 62, spe: 0}
+actual_stats: {hp: 446, atk: 194, def: 305, spa: 216, spd: 314, spe: 127}
+base_stats_derived: {hp: 125, atk: 75, def: 110, spa: 90, spd: 117, spe: 53}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 活化根须, type: 草, category: physical, power: 120, accuracy: 95, pp: 10, pp_max: 10, effect: 1回合使对方攻击伤害是正常状态下的1/2倍}
+  - {name: 仙尘波, type: 草, category: physical, power: 60, accuracy: 100, pp: 25, pp_max: 25, effect: 消除对手能力提升状态}
+  - {name: 细胞针, type: 普通, category: status, power: 0, accuracy: 100, pp: 15, pp_max: 15, effect: 技能使用成功时，100%改变对手防御等级-1；技能使用成功时，100%改变对手特防等级-1；技能使用成功时，100%改变对手速度等级-1}
+  - {name: 扎根, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 15, pp_max: 15, effect: 5回合内每回合使用技能恢复自身最大体力的1/6}

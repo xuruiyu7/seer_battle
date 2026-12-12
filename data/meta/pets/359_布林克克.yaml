@@ -1,0 +1,19 @@
+id: 359
+name: 布林克克
+build: PVP常见-固执
+types: [水]
+level: 100
+iv: 31
+nature: 固执
+ability: 平衡
+flags: [精灵Buff]
+evs: {hp: 156, atk: 254, def: 100, spa: 0, spd: 0, spe: 0}
+actual_stats: {hp: 400, atk: 369, def: 249, spa: 208, spd: 200, spe: 216}
+base_stats_derived: {hp: 110, atk: 118, def: 94, spa: 98, spd: 82, spe: 90}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 混沌潮汐, type: 水, category: physical, power: 150, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，20%改变自身特攻等级+1}
+  - {name: 剧蚀之触, type: 普通, category: physical, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 命中后10%令对方中毒}
+  - {name: 闪光一击, type: 普通, category: physical, power: 70, accuracy: 100, pp: 30, pp_max: 30, priority: 2}
+  - {name: 海妖之力, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身攻击等级+2}

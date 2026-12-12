@@ -1,0 +1,19 @@
+id: 363
+name: 鲁比克
+build: PVP常见-保守
+types: [机械]
+level: 100
+iv: 31
+nature: 保守
+ability: 未开启
+flags: [精灵Buff]
+evs: {hp: 252, atk: 0, def: 76, spa: 182, spd: 0, spe: 0}
+actual_stats: {hp: 414, atk: 185, def: 229, spa: 314, spd: 202, spe: 218}
+base_stats_derived: {hp: 105, atk: 85, def: 87, spa: 102, spd: 83, spe: 91}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 多彩虹光, type: 机械, category: special, power: 150, accuracy: 100, pp: 5, pp_max: 5, effect: 命中后5%令对方中毒；命中后5%令对方烧伤；命中后5%令对方冻伤}
+  - {name: 立方体, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身特攻等级+1；技能使用成功时，100%改变自身特防等级+2}
+  - {name: 拆分重组, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 15, pp_max: 15, effect: 解除自身的能力下降状态；恢复自身最大体力的1/3}
+  - {name: 旋转, type: 普通, category: status, power: 0, accuracy: 100, pp: 30, pp_max: 30, effect: 技能使用成功时，100%改变自身防御等级+1；技能使用成功时，100%改变自身速度等级+1}

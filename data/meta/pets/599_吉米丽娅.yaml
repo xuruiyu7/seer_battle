@@ -1,0 +1,19 @@
+id: 599
+name: 吉米丽娅
+build: PVP常见-胆小
+types: [火]
+level: 100
+iv: 31
+nature: 胆小
+ability: 未开启
+flags: [精灵Buff]
+evs: {hp: 72, atk: 0, def: 0, spa: 184, spd: 0, spe: 254}
+actual_stats: {hp: 375, atk: 176, def: 192, spa: 318, spd: 216, spe: 331}
+base_stats_derived: {hp: 108, atk: 80, def: 78, spa: 118, spd: 90, spe: 101}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 星火爆, type: 火, category: special, power: 145, accuracy: 95, pp: 5, pp_max: 5, effect: 额外附加50点固定伤害}
+  - {name: 炎火之力, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 10, pp_max: 10, effect: 下2回合自身攻击技能必定打出致命一击}
+  - {name: 快攻, type: 普通, category: physical, power: 45, accuracy: 100, pp: 40, pp_max: 40, priority: 1}
+  - {name: 传承, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 1, pp_max: 1, effect: 消耗自身全部体力(体力降到0)，使下一只出战精灵的速度和命中能力提升1个等级}

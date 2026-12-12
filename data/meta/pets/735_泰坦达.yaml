@@ -1,0 +1,19 @@
+id: 735
+name: 泰坦达
+build: PVP常见-保守
+types: [电, 冰]
+level: 100
+iv: 31
+nature: 保守
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 172, atk: 0, def: 0, spa: 234, spd: 104, spe: 0}
+actual_stats: {hp: 420, atk: 187, def: 206, spa: 359, spd: 242, spe: 226}
+base_stats_derived: {hp: 118, atk: 86, def: 85, spa: 116, spd: 90, spe: 95}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 九天寒雷, type: 电冰, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 命中后10%令对方麻痹}
+  - {name: 迅雷击, type: 电, category: physical, power: 65, accuracy: 100, pp: 35, pp_max: 35, priority: 1}
+  - {name: 天雷, type: 电, category: special, power: 130, accuracy: 95, pp: 5, pp_max: 5, effect: 消除对手能力提升状态；命中后10%令对方麻痹}
+  - {name: 寒冰震荡波, type: 冰, category: special, power: 105, accuracy: 100, always_hit: true, pp: 15, pp_max: 15}

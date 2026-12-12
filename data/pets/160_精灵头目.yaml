@@ -1,0 +1,22 @@
+id: 160
+name: 精灵头目
+build: 个体30-大胆-未开启
+gender: 雌
+types: [冰]
+level: 100
+iv: 30
+nature: 大胆
+ability: 未开启
+flags: [精灵Buff]
+evs: {hp: 255, atk: 0, def: 82, spa: 173, spd: 0, spe: 0}
+actual_stats: {hp: 353, atk: 191, def: 248, spa: 298, spd: 219, spe: 227}
+base_stats_derived: {hp: 75, atk: 89, def: 85, spa: 110, spd: 92, spe: 96}
+base_stats_note: BWIKI 核对：75/89/85/110/92/96，合计 547
+obtained: 2025-08-13
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_234841_563.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 极寒之地, type: 冰, category: special, power: 145, accuracy: 100, pp: 5, pp_max: 5, effect: 命中后10%令对方冻伤}
+  - {name: 冰结, type: 普通, category: status, power: 0, accuracy: 100, pp: 30, pp_max: 30, effect: 技能使用成功时，100%改变对手命中等级-1}
+  - {name: 深冻, type: 普通, category: status, power: 0, accuracy: 95, pp: 25, pp_max: 25, effect: 命中后100%令对方冻伤}
+  - {name: 冰雪天, type: 普通, category: status, power: 0, accuracy: 100, pp: 30, pp_max: 30, effect: 技能使用成功时，100%改变自身特攻等级+1；技能使用成功时，100%改变对手特防等级-1}

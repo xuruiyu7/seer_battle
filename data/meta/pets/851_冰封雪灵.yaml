@@ -1,0 +1,19 @@
+id: 851
+name: 冰封雪灵
+build: PVP常见-保守
+types: [冰]
+level: 100
+iv: 31
+nature: 保守
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 152, atk: 0, def: 0, spa: 254, spd: 104, spe: 0}
+actual_stats: {hp: 419, atk: 172, def: 206, spa: 369, spd: 244, spe: 234}
+base_stats_derived: {hp: 120, atk: 78, def: 85, spa: 118, spd: 91, spe: 99}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 寒气威慑, type: 冰, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 1回合自己受到特殊攻击伤害减半}
+  - {name: 极度爆发, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变自身特攻等级+2；技能使用成功时，100%改变自身特防等级+2}
+  - {name: 融化之冰, type: 冰, category: special, power: 90, accuracy: 100, pp: 20, pp_max: 20, effect: 消除对手能力提升状态}
+  - {name: 急速冷冻, type: 冰, category: special, power: 70, accuracy: 100, pp: 20, pp_max: 20, priority: 1, effect: 命中后10%令对方冻伤}

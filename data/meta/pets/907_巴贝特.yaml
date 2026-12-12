@@ -1,0 +1,20 @@
+id: 907
+name: 巴贝特
+build: PVP常见-胆小
+types: [水]
+level: 100
+iv: 31
+nature: 胆小
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 36, atk: 0, def: 0, spa: 220, spd: 0, spe: 254}
+actual_stats: {hp: 410, atk: 190, def: 216, spa: 323, spd: 212, spe: 328}
+stat_bonus: {spe: 21}
+base_stats_derived: {hp: 130, atk: 88, def: 90, spa: 116, spd: 88, spe: 90}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 高能水炮, type: 水, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 使用后3回合攻击击中对象要害概率增加1/16}
+  - {name: 祈雨, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变自身特攻等级+2；技能使用成功时，100%改变自身特防等级+2}
+  - {name: 急速水流, type: 水, category: special, power: 70, accuracy: 100, pp: 20, pp_max: 20, priority: 1}
+  - {name: 滔天巨浪, type: 水, category: special, power: 130, accuracy: 95, pp: 5, pp_max: 5, effect: 命中后15%令对方害怕}

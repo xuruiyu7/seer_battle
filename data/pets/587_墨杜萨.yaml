@@ -1,0 +1,21 @@
+id: 587
+name: 墨杜萨
+build: 个体31-保守-未开启
+gender: 雌
+types: [超能]
+level: 100
+iv: 31
+nature: 保守
+ability: 未开启
+evs: {hp: 255, atk: 0, def: 175, spa: 0, spd: 0, spe: 80}
+actual_stats: {hp: 424, atk: 172, def: 237, spa: 301, spd: 226, spe: 252}
+base_stats_derived: {hp: 110, atk: 78, def: 79, spa: 119, spd: 95, spe: 98}
+base_stats_note: BWIKI 核对：110/78/79/119/95/98，合计 579
+obtained: 2026-01-02
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_234909_184.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 石化之视, type: 普通, category: status, power: 0, accuracy: 60, pp: 10, pp_max: 10, effect: 命中后100%令对手石化}
+  - {name: 墨杜萨之力, type: 普通, category: status, power: 0, accuracy: 100, pp: 20, pp_max: 20, effect: 技能使用成功时，100%改变自身特攻等级+2}
+  - {name: 源力气场, type: 超能, category: special, power: 145, accuracy: 95, pp: 5, pp_max: 5, effect: 命中后10%令对手石化}
+  - {name: 瞬影念杀, type: 超能, category: special, power: 65, accuracy: 95, pp: 30, pp_max: 30, priority: 1}

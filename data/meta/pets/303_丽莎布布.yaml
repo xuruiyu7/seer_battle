@@ -1,0 +1,19 @@
+id: 303
+name: 丽莎布布
+build: PVP常见-狂妄
+types: [草]
+level: 100
+iv: 31
+nature: 狂妄
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 252, atk: 0, def: 188, spa: 0, spd: 70, spe: 0}
+actual_stats: {hp: 464, atk: 198, def: 295, spa: 254, spd: 305, spe: 169}
+base_stats_derived: {hp: 130, atk: 81, def: 106, spa: 109, spd: 112, spe: 76}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 金光绿叶, type: 草, category: special, power: 150, accuracy: 100, pp: 5, pp_max: 5, effect: 3回合内每回合使用技能恢复自身最大体力的1/10}
+  - {name: 光合作用, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 5, pp_max: 5, effect: 恢复自身最大体力的1/2；对选中对象或本方全体恢复1/3的体力}
+  - {name: 叶绿光束, type: 草, category: special, power: 100, accuracy: 100, pp: 15, pp_max: 15, effect: 消除对手能力提升状态}
+  - {name: 寄生种子, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 5回合吸取对方最大体力的1/8(对草系无效)}

@@ -1,0 +1,19 @@
+id: 793
+name: 杜尼鲁
+build: PVP常见-保守
+types: [电]
+level: 100
+iv: 31
+nature: 保守
+ability: 蓄电
+flags: [精灵Buff]
+evs: {hp: 200, atk: 0, def: 0, spa: 254, spd: 56, spe: 0}
+actual_stats: {hp: 435, atk: 180, def: 190, spa: 362, spd: 240, spe: 228}
+base_stats_derived: {hp: 122, atk: 82, def: 77, spa: 115, spd: 95, spe: 96}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 咆哮怒吼, type: 普通, category: special, power: 130, accuracy: 95, pp: 5, pp_max: 5, effect: 消除对手能力提升状态}
+  - {name: 闪电回旋, type: 电, category: special, power: 145, accuracy: 95, pp: 5, pp_max: 5, effect: 命中后10%令对方麻痹}
+  - {name: 急速电容球, type: 电, category: special, power: 75, accuracy: 100, pp: 15, pp_max: 15, priority: 1, effect: 命中后10%令对方麻痹}
+  - {name: 雷神战甲, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 5, pp_max: 5, effect: 5回合内受到物理攻击时有50%概率将对手麻痹}

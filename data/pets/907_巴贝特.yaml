@@ -1,0 +1,24 @@
+id: 907
+name: 巴贝特
+build: 个体31-胆小-流水
+gender: 雄
+types: [水]
+level: 100
+iv: 31
+nature: 胆小
+ability: 流水
+trait: 抵挡
+evs: {hp: 0, atk: 0, def: 0, spa: 255, spd: 0, spe: 255}
+actual_stats: {hp: 401, atk: 190, def: 216, spa: 331, spd: 212, spe: 328}
+base_stats_derived: {hp: 130, atk: 88, def: 90, spa: 116, spd: 88, spe: 90}
+stat_bonus: {spe: 21}
+stat_bonus_note: BWIKI 种族值重算后的差额（红色数值/刻印/异能修正），用于对齐面板
+base_stats_note: BWIKI 核对：130/88/90/116/88/90，合计 602
+obtained: 2026-10-30
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_234136_148.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 高能水炮, type: 水, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 使用后3回合攻击击中对象要害概率增加1/16}
+  - {name: 滔天巨浪, type: 水, category: special, power: 130, accuracy: 95, pp: 5, pp_max: 5, effect: 命中后15%令对方害怕}
+  - {name: 急速水流, type: 水, category: special, power: 70, accuracy: 100, pp: 20, pp_max: 20, priority: 1}
+  - {name: 祈雨, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变自身特攻等级+2；技能使用成功时，100%改变自身特防等级+2}

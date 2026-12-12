@@ -1,0 +1,19 @@
+id: 274
+name: 塔克林
+build: PVP常见-固执
+types: [龙]
+level: 100
+iv: 31
+nature: 固执
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 140, atk: 118, def: 0, spa: 0, spd: 0, spe: 252}
+actual_stats: {hp: 436, atk: 336, def: 236, spa: 203, spd: 196, spe: 271}
+base_stats_derived: {hp: 130, atk: 120, def: 100, spa: 95, spd: 80, spe: 86}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 潜龙伏地啸, type: 龙, category: physical, power: 150, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，10%改变对手攻击等级-2}
+  - {name: 神龙摆尾, type: 龙, category: physical, power: 90, accuracy: 100, pp: 15, pp_max: 15, priority: 1}
+  - {name: 龙之威仪, type: 普通, category: status, power: 0, accuracy: 100, pp: 15, pp_max: 15, effect: 技能使用成功时，100%改变对手攻击等级-1；技能使用成功时，100%改变对手防御等级-1；技能使用成功时，100%改变对手特攻等级-1；技能使用成功时，100%改变对手特防等级-1；技能使用成功时，100%改变对手速度等级-1}
+  - {name: 龙性图腾, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 1, pp_max: 1, priority: 2, effect: 恢复自身最大体力的1/1}

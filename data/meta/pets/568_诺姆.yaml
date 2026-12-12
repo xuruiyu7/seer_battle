@@ -1,0 +1,19 @@
+id: 568
+name: 诺姆
+build: PVP常见-保守
+types: [普通]
+level: 100
+iv: 31
+nature: 保守
+ability: 未开启
+flags: [精灵Buff]
+evs: {hp: 188, atk: 0, def: 68, spa: 254, spd: 0, spe: 0}
+actual_stats: {hp: 412, atk: 167, def: 211, spa: 360, spd: 220, spe: 242}
+base_stats_derived: {hp: 112, atk: 75, def: 79, spa: 114, spd: 92, spe: 103}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 无尽之源, type: 普通, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 5回合内每回合都能附加30点固定伤害}
+  - {name: 虚无之身, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 10, pp_max: 10, effect: 5回合自身受到物理攻击伤害减半}
+  - {name: 瞬念袭, type: 普通, category: special, power: 65, accuracy: 100, pp: 25, pp_max: 25, priority: 1}
+  - {name: 元素之力, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身特攻等级+2}

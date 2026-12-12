@@ -1,0 +1,19 @@
+id: 570
+name: 克拉肯
+build: PVP常见-胆小
+types: [水]
+level: 100
+iv: 31
+nature: 胆小
+ability: 流水
+flags: [精灵Buff]
+evs: {hp: 0, atk: 0, def: 0, spa: 255, spd: 0, spe: 255}
+actual_stats: {hp: 359, atk: 178, def: 190, spa: 335, spd: 196, spe: 345}
+base_stats_derived: {hp: 109, atk: 81, def: 77, spa: 118, spd: 80, spe: 107}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 海啸, type: 水, category: special, power: 70, accuracy: 100, pp: 25, pp_max: 25, effect: 额外附加20点固定伤害}
+  - {name: 逆水冰袭, type: 水, category: special, power: 140, accuracy: 95, pp: 5, pp_max: 5, effect: 命中后15%令对方冻伤}
+  - {name: 怒目而视, type: 普通, category: status, power: 0, accuracy: 100, pp: 15, pp_max: 15, effect: 技能使用成功时，100%改变对手防御等级-1；技能使用成功时，100%改变对手特防等级-1}
+  - {name: 浑浊之水, type: 普通, category: status, power: 0, accuracy: 100, pp: 20, pp_max: 20, effect: 技能使用成功时，100%改变对手命中等级-2}

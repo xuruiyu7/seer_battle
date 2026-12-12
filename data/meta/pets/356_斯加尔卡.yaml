@@ -1,0 +1,19 @@
+id: 356
+name: 斯加尔卡
+build: PVP常见-开朗
+types: [电]
+level: 100
+iv: 31
+nature: 开朗
+ability: 蓄电
+flags: [精灵Buff]
+evs: {hp: 108, atk: 148, def: 0, spa: 0, spd: 0, spe: 254}
+actual_stats: {hp: 390, atk: 303, def: 240, spa: 194, spd: 204, spe: 270}
+base_stats_derived: {hp: 111, atk: 115, def: 102, spa: 90, spd: 84, spe: 73}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 蓄能炸弹, type: 电, category: physical, power: 150, accuracy: 100, pp: 5, pp_max: 5, effect: 对方所受伤害的1/4会反弹给自己}
+  - {name: 虚体闪电, type: 超能, category: physical, power: 120, accuracy: 100, pp: 10, pp_max: 10}
+  - {name: 电闪光华阵, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 1, pp_max: 1, effect: 消耗自身全部体力，己方下2次攻击技能必定打出致命一击}
+  - {name: 迅雷击, type: 电, category: physical, power: 65, accuracy: 100, pp: 35, pp_max: 35, priority: 1}

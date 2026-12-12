@@ -1,0 +1,19 @@
+id: 432
+name: 杰西卡
+build: PVP常见-固执
+types: [战斗]
+level: 100
+iv: 31
+nature: 固执
+ability: 未开启
+flags: [精灵Buff]
+evs: {hp: 164, atk: 174, def: 0, spa: 0, spd: 0, spe: 172}
+actual_stats: {hp: 410, atk: 347, def: 242, spa: 189, spd: 210, spe: 241}
+base_stats_derived: {hp: 114, atk: 118, def: 103, spa: 87, spd: 87, spe: 81}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 光速刺拳, type: 战斗, category: physical, power: 20, accuracy: 100, pp: 30, pp_max: 30, priority: 1, effect: 1回合做3~5次攻击}
+  - {name: 冲刺, type: 普通, category: status, power: 0, accuracy: 100, pp: 30, pp_max: 30, effect: 技能使用成功时，100%改变自身攻击等级+1；技能使用成功时，100%改变自身速度等级+1}
+  - {name: 穿透打击, type: 普通, category: physical, power: 30, accuracy: 90, pp: 10, pp_max: 10, effect: 额外附加150点固定伤害}
+  - {name: 霸王冲锋拳, type: 战斗, category: physical, power: 150, accuracy: 100, pp: 5, pp_max: 5, effect: 10%令对手疲惫3回合}

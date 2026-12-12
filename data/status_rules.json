@@ -1,0 +1,16 @@
+{
+  "version": "seer-status-v2",
+  "source": "玩家确认的怀旧服规则（2026-12-11）：麻痹/害怕/疲惫/石化/睡眠=控制类 1–2 回合随机（睡眠受任意伤害醒）；中毒/烧伤/冻伤=持续 1–3 回合随机（算上本回合），回合末扣 1/8；烧伤双攻初始威力 -50%；冻伤不减攻；中毒再次触发只刷新回合不翻倍；寄生扣 1/8 并给对方在场回等量；不同异常叠加生效",
+  "status": {
+    "none": {},
+    "paralysis": {"name_cn": "麻痹", "kind": "control", "min_turns": 1, "max_turns": 2},
+    "poison": {"name_cn": "中毒", "kind": "debuff", "tick_fraction": 0.125, "min_turns": 1, "max_turns": 3, "reapply_doubles": false},
+    "burn": {"name_cn": "烧伤", "kind": "debuff", "tick_fraction": 0.125, "min_turns": 1, "max_turns": 3, "attack_power_multiplier": 0.5},
+    "leech": {"name_cn": "寄生", "kind": "debuff", "tick_fraction": 0.125, "heal_opponent": true},
+    "frostbite": {"name_cn": "冻伤", "kind": "debuff", "tick_fraction": 0.125, "min_turns": 1, "max_turns": 3},
+    "afraid": {"name_cn": "害怕", "kind": "control", "min_turns": 1, "max_turns": 2},
+    "fatigue": {"name_cn": "疲惫", "kind": "control", "min_turns": 1, "max_turns": 2},
+    "sleep": {"name_cn": "睡眠", "kind": "control", "min_turns": 1, "max_turns": 2, "wake_on_hit": true},
+    "petrify": {"name_cn": "石化", "kind": "control", "min_turns": 1, "max_turns": 2}
+  }
+}

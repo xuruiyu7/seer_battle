@@ -1,0 +1,19 @@
+id: 566
+name: 桑特诺娃
+build: PVP常见-保守
+types: [光]
+level: 100
+iv: 31
+nature: 保守
+ability: 精准
+flags: [精灵Buff]
+evs: {hp: 176, atk: 0, def: 0, spa: 230, spd: 104, spe: 0}
+actual_stats: {hp: 405, atk: 180, def: 198, spa: 358, spd: 230, spe: 250}
+base_stats_derived: {hp: 110, atk: 82, def: 81, spa: 116, spd: 84, spe: 107}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 魔光灭杀, type: 光, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 额外附加30点固定伤害}
+  - {name: 无限念气, type: 普通, category: special, power: 30, accuracy: 95, pp: 5, pp_max: 5, effect: 1回合做5~7次攻击}
+  - {name: 炫光闪, type: 光, category: special, power: 70, accuracy: 100, pp: 25, pp_max: 25, priority: 1}
+  - {name: 神念, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变自身特攻等级+2；技能使用成功时，100%改变自身速度等级+1；技能使用成功时，100%改变自身命中等级-1}

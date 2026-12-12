@@ -1,0 +1,19 @@
+id: 447
+name: 格兰诺
+build: PVP常见-保守
+types: [冰, 光]
+level: 100
+iv: 31
+nature: 保守
+ability: 吸血
+flags: [精灵Buff]
+evs: {hp: 252, atk: 0, def: 0, spa: 134, spd: 124, spe: 0}
+actual_stats: {hp: 410, atk: 176, def: 188, spa: 329, spd: 243, spe: 232}
+base_stats_derived: {hp: 103, atk: 80, def: 76, spa: 115, spd: 88, spe: 98}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 心灵能量, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 10, pp_max: 10, effect: 自身雄性，下两回合必定先手；自身雌性，下两回合必定致命一击}
+  - {name: 寒冰冲撞, type: 冰, category: physical, power: 90, accuracy: 95, pp: 10, pp_max: 10, effect: 额外附加50点固定伤害}
+  - {name: 光闪击, type: 光, category: physical, power: 70, accuracy: 100, pp: 30, pp_max: 30, priority: 3}
+  - {name: 光舞冰裂, type: 冰光, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 命中后15%令对方冻伤}

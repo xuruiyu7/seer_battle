@@ -1,0 +1,22 @@
+id: 501
+name: 巴斯特
+build: 个体31-开朗-坚硬
+gender: 无
+types: [机械, 地面]
+level: 100
+iv: 31
+nature: 开朗
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 116, atk: 140, def: 0, spa: 0, spd: 0, spe: 254}
+actual_stats: {hp: 420, atk: 271, def: 276, spa: 203, spd: 276, spe: 307}
+base_stats_derived: {hp: 125, atk: 100, def: 120, spa: 95, spd: 120, spe: 90}
+base_stats_note: BWIKI 核对：125/100/120/95/120/90，合计 650
+obtained: 2025-12-18
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_235554_001.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 大地守护, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 20, pp_max: 20, effect: 3回合自己受到特殊攻击伤害减半}
+  - {name: 痛苦撕裂, type: 普通, category: physical, power: 0, accuracy: 95, pp: 10, pp_max: 10, effect: 100%概率令对手在5回合内每回合受到100点固定伤害}
+  - {name: 土遁击, type: 地面, category: physical, power: 70, accuracy: 100, pp: 20, pp_max: 20, priority: 1}
+  - {name: 风沙漩涡, type: 地面, category: physical, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 技能使用成功时，10%改变对手攻击等级-1}

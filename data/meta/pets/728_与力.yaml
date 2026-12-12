@@ -1,0 +1,19 @@
+id: 728
+name: 与力
+build: PVP常见-胆小
+types: [暗影]
+level: 100
+iv: 31
+nature: 胆小
+ability: 黑夜
+flags: [精灵Buff]
+evs: {hp: 4, atk: 0, def: 0, spa: 252, spd: 0, spe: 254}
+actual_stats: {hp: 366, atk: 185, def: 192, spa: 335, spd: 226, spe: 316}
+base_stats_derived: {hp: 112, atk: 85, def: 78, spa: 118, spd: 95, spe: 94}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 黑炎飞泄, type: 暗影, category: special, power: 140, accuracy: 95, pp: 5, pp_max: 5, effect: 额外附加20点固定伤害}
+  - {name: 内心窥探, type: 普通, category: status, power: 0, accuracy: 100, pp: 5, pp_max: 5, effect: 技能使用成功时，100%改变对手攻击等级-1；技能使用成功时，100%改变对手防御等级-1；技能使用成功时，100%改变对手特攻等级-1；技能使用成功时，100%改变对手特防等级-1；技能使用成功时，100%改变对手速度等级-1；技能使用成功时，100%改变对手命中等级-1}
+  - {name: 疲乏撕咬, type: 暗影, category: special, power: 100, accuracy: 100, pp: 5, pp_max: 5, effect: 当次攻击击败对方时减少对方下次出战精灵的最大体力1/3}
+  - {name: 夜空闪, type: 暗影, category: physical, power: 70, accuracy: 100, pp: 30, pp_max: 30, priority: 1}

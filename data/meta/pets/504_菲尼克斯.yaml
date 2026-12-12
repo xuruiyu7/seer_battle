@@ -1,0 +1,19 @@
+id: 504
+name: 菲尼克斯
+build: PVP常见-胆小
+types: [火, 飞行]
+level: 100
+iv: 31
+nature: 胆小
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 0, atk: 0, def: 32, spa: 224, spd: 0, spe: 254}
+actual_stats: {hp: 401, atk: 203, def: 244, spa: 322, spd: 236, spe: 351}
+base_stats_derived: {hp: 130, atk: 95, def: 100, spa: 115, spd: 100, spe: 110}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 烈风火羽, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变对手攻击等级-1；技能使用成功时，100%改变对手防御等级-1；技能使用成功时，100%改变对手特攻等级-1；技能使用成功时，100%改变对手特防等级-1；技能使用成功时，100%改变对手速度等级-1}
+  - {name: 火焰护身, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 1, pp_max: 1, effect: 抵挡下2次对手的攻击}
+  - {name: 凤之火焰, type: 火, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 解除自身的能力下降状态}
+  - {name: 瞬闪飓风, type: 飞行, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 10%令对手疲惫2回合}

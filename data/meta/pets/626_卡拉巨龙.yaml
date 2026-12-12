@@ -1,0 +1,19 @@
+id: 626
+name: 卡拉巨龙
+build: PVP常见-固执
+types: [飞行, 龙]
+level: 100
+iv: 31
+nature: 固执
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 220, atk: 254, def: 36, spa: 0, spd: 0, spe: 0}
+actual_stats: {hp: 432, atk: 373, def: 223, spa: 167, spd: 218, spe: 250}
+base_stats_derived: {hp: 118, atk: 120, def: 89, spa: 75, spd: 91, spe: 107}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 巨龙灵光闪, type: 飞行龙, category: physical, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 命中后10%令对方害怕}
+  - {name: 锁定, type: 普通, category: status, power: 0, accuracy: 100, pp: 10, pp_max: 10, effect: 技能使用成功时，100%改变自身攻击等级+2；技能使用成功时，100%改变自身命中等级+2}
+  - {name: 暗灭飞刺, type: 飞行龙, category: physical, power: 80, accuracy: 95, pp: 20, pp_max: 20, effect: 后出手的话威力为2倍}
+  - {name: 闪光一击, type: 普通, category: physical, power: 70, accuracy: 100, pp: 30, pp_max: 30, priority: 2}

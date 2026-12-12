@@ -1,0 +1,21 @@
+id: 504
+name: 菲尼克斯
+build: 个体31-保守-会心
+gender: 雌
+types: [火, 飞行]
+level: 100
+iv: 31
+nature: 保守
+ability: 会心
+evs: {hp: 4, atk: 0, def: 44, spa: 254, spd: 0, spe: 208}
+actual_stats: {hp: 402, atk: 203, def: 247, spa: 362, spd: 236, spe: 308}
+base_stats_derived: {hp: 130, atk: 95, def: 100, spa: 115, spd: 100, spe: 110}
+base_stats_note: BWIKI 核对：130/95/100/115/100/110，合计 650
+obtained: 2026-10-06
+source: "D:\\GGGGGGGGame\\seer_ai\\pets\\ScreenShot_2026-11-09_235252_051.png"
+status: 六项/学习力/四技能已转；经 BWIKI API 核对（2026-11-10）
+moves:
+  - {name: 凤凰九重天, type: 火飞行, category: special, power: 150, accuracy: 95, pp: 5, pp_max: 5, effect: 消除对手能力提升状态；命中后10%令对方烧伤}
+  - {name: 极限强击, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 5, pp_max: 5, effect: 下2回合自身攻击技能必定打出致命一击}
+  - {name: 凤之磐涅, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 1, pp_max: 1, effect: 恢复自身最大体力的1/1；解除自身的能力下降状态}
+  - {name: 火焰护身, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 1, pp_max: 1, effect: 抵挡下2次对手的攻击}

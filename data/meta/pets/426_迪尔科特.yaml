@@ -1,0 +1,19 @@
+id: 426
+name: 迪尔科特
+build: PVP常见-保守
+types: [战斗, 火]
+level: 100
+iv: 31
+nature: 保守
+ability: 坚硬
+flags: [精灵Buff]
+evs: {hp: 36, atk: 0, def: 0, spa: 254, spd: 220, spe: 0}
+actual_stats: {hp: 360, atk: 162, def: 204, spa: 342, spd: 267, spe: 246}
+base_stats_derived: {hp: 105, atk: 72, def: 84, spa: 106, spd: 88, spe: 105}
+source: B站《【赛尔号XIn计划】PVP精灵性格学习力整理》BV1Cy4c6LETV（2026-11-02）转录
+status: 视频转录 + BWIKI 种族值/技能；六项按公式计算
+moves:
+  - {name: 炽热岩浆, type: 火, category: special, power: 20, accuracy: 95, pp: 10, pp_max: 10, effect: 1回合做5~7次攻击}
+  - {name: 爆炎波动阵, type: 战斗火, category: special, power: 80, accuracy: 95, pp: 15, pp_max: 15, effect: 命中后15%令对方烧伤}
+  - {name: 血色拳刃, type: 战斗, category: special, power: 110, accuracy: 95, pp: 10, pp_max: 10, effect: 命中后10%令对方害怕}
+  - {name: 血之契约, type: 普通, category: status, power: 0, accuracy: 100, always_hit: true, pp: 10, pp_max: 10, effect: 损失1/2的体力，提升自身的能力}
