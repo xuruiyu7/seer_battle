@@ -126,12 +126,12 @@ def _move_expected_damage(
             flat = sum(int(x.get("value", 0)) for x in attacker.passives if x.get("kind") == "attack_flat_damage")
             dmg += flat
         if spec.get("fixed_damage"):
-            dmg += float(spec["fixed_damage"])
+            dmg += float(spec["fixed_damage"]) * float(spec.get("fixed_damage_chance", 1.0))
         if spec.get("max_hp_fraction_damage"):
             dmg += float(spec["max_hp_fraction_damage"]) * defender.max_hp
     else:
         if spec.get("fixed_damage"):
-            dmg = float(spec["fixed_damage"])
+            dmg = float(spec["fixed_damage"]) * float(spec.get("fixed_damage_chance", 1.0))
         elif spec.get("max_hp_fraction_damage"):
             dmg = float(spec["max_hp_fraction_damage"]) * defender.max_hp
         elif spec.get("sacrifice_damage"):

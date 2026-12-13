@@ -20,6 +20,10 @@ def _load(model_path: str):
     import numpy as np
 
     data = np.load(model_path)
+    if "net_type" in data and str(data["net_type"]) == "entity_v8":
+        from seer.learn.model3 import EntityPolicyValueNet
+
+        return EntityPolicyValueNet.load(model_path)
     if "Wp" in data:                      # 双头网络：带策略头
         from seer.learn.model2 import PolicyValueNet
 
@@ -28,7 +32,11 @@ def _load(model_path: str):
 
 
 def feature_fn(net) -> Callable:
-    """按模型输入维度选特征版本：48 = v1，56 = v2，111 = v3，122 = v4，177 = v4p。"""
+    """按模型结构或输入维度选特征版本：EntityNet=v6e(357)，其余 48..189 依次映射。"""
+    if "We" in net.params:
+        from seer.learn.features6 import features_v6e as features
+
+        return features
     width = net.params["W0"].shape[0]
     if width == 48:
         from seer.learn.features import features
@@ -38,17 +46,21 @@ def feature_fn(net) -> Callable:
         from seer.learn.features3 import features
     elif width == 122:
         from seer.learn.features4 import features
+    elif width == 134:
+        from seer.learn.features5 import features
     elif width == 177:
         from seer.learn.features3 import features_v4p as features
+    elif width == 189:
+        from seer.learn.features5 import features_v5p as features
+    elif width == 357:
+        from seer.learn.features6 import features_v6e as features
     else:
         raise ValueError(f"未知特征维度：{width}")
     return features
 
 
 def _predict(net, x):
-    from seer.learn.model2 import PolicyValueNet
-
-    if isinstance(net, PolicyValueNet):
+    if "Wp" in net.params:
         return net.predict(x)[0]
     return net.predict(x)
 
@@ -104,18 +116,29 @@ def policy_logits(model_path: str, battle, side: str):
 
 
 def policy_and_value(model_path: str, battle, side: str):
-    """双头网络一次前向同时返回 (value_in_[-1,1], policy_logits)；单头/不可用返回 (None, None)。"""
+    """多头网络一次前向同时返回 (value_in_[-1,1], policy_logits)；单头/不可用返回 (None, None)。"""
     if not model_path or not Path(model_path).exists():
         return None, None
     net = _NETS.get(model_path)
     if net is None:
         net = _NETS[model_path] = _load(model_path)
-    from seer.learn.model2 import PolicyValueNet
-
-    if not isinstance(net, PolicyValueNet):
+    if "Wp" not in net.params:
         return None, None
-    prob, logits = net.predict(feature_fn(net)(battle, side))
-    return float(2.0 * prob[0] - 1.0), logits[0]
+    out = net.predict(feature_fn(net)(battle, side))
+    return float(2.0 * out[0][0] - 1.0), out[1][0]
 
 
-__all__ = ["nn_evaluator", "policy_logits", "policy_and_value"]
+def replace_and_value(model_path: str, battle, side: str):
+    """实体注意力三头网络一次前向返回 (value_in_[-1,1], replace_logits_5)；不可用返回 (None, None)。"""
+    if not model_path or not Path(model_path).exists():
+        return None, None
+    net = _NETS.get(model_path)
+    if net is None:
+        net = _NETS[model_path] = _load(model_path)
+    if "Wr_out" not in net.params:
+        return None, None
+    prob, _, logits_r = net.predict(feature_fn(net)(battle, side))
+    return float(2.0 * prob[0] - 1.0), logits_r[0]
+
+
+__all__ = ["nn_evaluator", "policy_logits", "policy_and_value", "replace_and_value"]

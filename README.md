@@ -3,7 +3,7 @@
 内置完整的赛尔号怀旧服 6v6 对战规则引擎、AlphaZero 风格策略-价值 MCTS（`DUCT-600`）与不完全信息信念追踪，并提供**开箱即用的网页版人机对弈界面**和每回合实时 AI 战术建议。
 
 - **零重型依赖**：除 Python 标准库外**仅依赖 `numpy`**，无需 PyTorch、Node.js 或独立数据库。
-- **开箱即玩最强模型**：仓库已随附训练完成的冠军估值网络（[data/models/value.npz](data/models/value.npz)）与策略网络（[data/models/policy_v2.npz](data/models/policy_v2.npz)，合计约 234 KB），克隆后即可直接对战。
+- **开箱即玩最强模型**：仓库已随附训练完成的实体注意力三头冠军模型 [data/models/value.npz](data/models/value.npz)（`entity_v8`，约 377 KB，同时输出局面估值、出招策略与替补策略三头）及备用策略网络 [data/models/policy_v2.npz](data/models/policy_v2.npz)（约 133 KB），克隆后即可直接对战。
 
 ---
 
@@ -62,13 +62,13 @@ python -m seer.play.server --port 8765 --open
 | `seer/sim` | 6v6 对战循环 `Battle`（换人、替补阶段、快速克隆、必中/先制/会心等规则） |
 | `seer/belief` | 不完全信息信念追踪（推断对手未明牌精灵与努力值配置） |
 | `seer/solve` | Open-Loop `DUCT-600` MCTS、矩阵博弈纳什求解器与 CFR |
-| `seer/learn` | 自博弈数据生成、特征工程（v1–v4p）、纯 numpy 神经网络与门控迭代 |
+| `seer/learn` | 自博弈数据生成、特征工程（v1–v6e）、纯 numpy 神经网络与实体注意力三头模型（`entity_v8`）迭代 |
 | `seer/arena` | Bot 接口与配对评测场 |
 | `seer/team` | PSRO 阵容与首发优化（P6） |
 | `seer/play` | HTTP 服务与单文件网页前端（人机对弈 + 组队 + 实时 AI 建议） |
 | `seer/replay` | 实战对战记录格式与引擎校验器 |
 | `reference/` | 伤害公式参考实现与黄金测试 |
-| `data/` | 精灵/环境配置、技能库、对位表、预设队伍与冠军模型权重 |
+| `data/` | 精灵/环境配置、技能库、对位表、预设/多流派阵容库（`teams_league.json`）与冠军模型权重 |
 | `tools/` | BWIKI 数据抓取/校验/审计、数据库构建与速度基准测试 |
 | `docs/` | 规划进展、机制核对清单、记录指南与历史笔记 |
 

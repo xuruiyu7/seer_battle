@@ -434,10 +434,16 @@ def hybrid_action(battle: Battle, side: str, rng: random.Random) -> dict:
 
 
 def _state_value(battle: Battle, side: str) -> float:
-    if battle.finished:
-        return 100.0 if battle.result and battle.result["winner"] == side else -100.0
     me = _actor(battle, side)
     opponent = _actor(battle, "p2" if side == "p1" else "p1")
+    if battle.finished:
+        winner = battle.result.get("winner") if battle.result else None
+        if winner == "draw":
+            return 0.0
+        if winner == side:
+            # 同样获胜时优先保留更多体力、更早结束，避免平手随机选到无效回合
+            return 100.0 + me.hp / max(1, me.max_hp) - battle.turn * 0.05
+        return -100.0 - opponent.hp / max(1, opponent.max_hp)
     value = me.hp / me.max_hp - opponent.hp / opponent.max_hp
     value += 0.03 * sum(me.stages.as_dict().values())
     value -= 0.03 * sum(opponent.stages.as_dict().values())

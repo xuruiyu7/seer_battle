@@ -113,7 +113,7 @@ def split_masks(g: np.ndarray, seed: int = 0):
 
 def train(paths: List[str], out: Path, hidden=(64, 32), epochs: int = 30, batch: int = 512,
           lr: float = 5e-4, l2: float = 1e-5, seed: int = 0, policy_weight: float = 1.0,
-          heads: str = "both", log=print) -> dict:
+          heads: str = "both", dropout: float = 0.0, log=print) -> dict:
     x, y, g, p, mask = _load(paths)
     mt, mv, ms = split_masks(g, seed)
     xt, xv, xs = x[mt], x[mv], x[ms]
@@ -129,6 +129,7 @@ def train(paths: List[str], out: Path, hidden=(64, 32), epochs: int = 30, batch:
     step = 0
     best = (math.inf, None)
     labelled_t = (mt_.sum(axis=1) > 0) & (pt.sum(axis=1) > 0.99)
+    keep_prob = 1.0 - float(dropout)
     log(f"训练 {len(yt)} / 验证 {len(yv)} / 测试 {len(ys)} 个样本；有策略标签 {float(labelled_t.mean()):.0%}")
 
     for epoch in range(epochs):
@@ -138,7 +139,23 @@ def train(paths: List[str], out: Path, hidden=(64, 32), epochs: int = 30, batch:
             idx = order[start:start + batch]
             xb, yb, pb, mb = xt[idx], yt[idx], pt[idx], mt_[idx]
             lab = labelled_t[idx][:, None]
-            logit_v, logits_p, cache = net._forward(xb)
+            if dropout > 0.0:
+                h_act = ((xb - net.mean) / net.std).astype(np.float32)
+                cache = [h_act]
+                dmasks = []
+                for i in range(len(net.sizes) - 1):
+                    z = np.tanh(h_act @ net.params[f"W{i}"] + net.params[f"b{i}"])
+                    mask_d = (rng.random(z.shape) < keep_prob).astype(np.float32) / keep_prob
+                    h_act = z * mask_d
+                    cache.append(z)
+                    dmasks.append(mask_d)
+                logit_v = (h_act @ net.params["Wv"] + net.params["bv"])[:, 0]
+                logits_p = h_act @ net.params["Wp"] + net.params["bp"]
+                h = h_act
+            else:
+                logit_v, logits_p, cache = net._forward(xb)
+                dmasks = None
+                h = cache[-1]
             prob_v = 1.0 / (1.0 + np.exp(-logit_v))
             gv = ((prob_v - yb) / len(xb))[:, None] if heads != "policy" else np.zeros_like(logit_v)[:, None]
 
@@ -151,14 +168,16 @@ def train(paths: List[str], out: Path, hidden=(64, 32), epochs: int = 30, batch:
             n_lab = max(1.0, float(labelled_t[idx].sum()))
             gp = policy_weight * ((prob_p - pb) * mb * lab) / n_lab
 
-            h = cache[-1]
             dh = gv @ net.params["Wv"].T + gp @ net.params["Wp"].T
-            grads = {"Wv": h.T @ gv, "bv": gv.sum(axis=0),
-                     "Wp": h.T @ gp, "bp": gp.sum(axis=0)}
+            grads = {"Wv": h.T @ gv + l2 * net.params["Wv"], "bv": gv.sum(axis=0),
+                     "Wp": h.T @ gp + l2 * net.params["Wp"], "bp": gp.sum(axis=0)}
             for i in reversed(range(len(net.sizes) - 1)):
+                if dmasks is not None:
+                    dh = dh * dmasks[i]
                 # dh 是 dL/d(第 i 层输出，tanh 之后)；先乘 tanh 导数得到 dL/dz
                 dz = dh * (1.0 - cache[i + 1] ** 2)
-                grads[f"W{i}"] = cache[i].T @ dz + l2 * net.params[f"W{i}"]
+                in_act = cache[i] if (dmasks is None or i == 0) else (cache[i] * dmasks[i - 1])
+                grads[f"W{i}"] = in_act.T @ dz + l2 * net.params[f"W{i}"]
                 grads[f"b{i}"] = dz.sum(axis=0)
                 dh = dz @ net.params[f"W{i}"].T
             step += 1
@@ -172,9 +191,10 @@ def train(paths: List[str], out: Path, hidden=(64, 32), epochs: int = 30, batch:
                 net.params[key] -= lr_now * mh / (np.sqrt(vh) + 1e-8)
 
         val = _evaluate(net, xv, yv, pv_, mv_)
-        log(f"  第 {epoch + 1} 轮 验证 价值 {val['value']:.4f}  策略 {val['policy']:.4f}  合计 {val['total']:.4f}")
-        if val["total"] < best[0]:
-            best = (val["total"], {k: v.copy() for k, v in net.params.items()})
+        score_val = val["value"] + (policy_weight * val["policy"] if not math.isnan(val["policy"]) else 0.0)
+        log(f"  第 {epoch + 1} 轮 验证 价值 {val['value']:.4f}  策略 {val['policy']:.4f}  合计 {score_val:.4f}")
+        if score_val < best[0]:
+            best = (score_val, {k: v.copy() for k, v in net.params.items()})
     if best[1] is not None:
         net.params = best[1]
 
@@ -230,13 +250,15 @@ def main(argv=None) -> int:
     parser.add_argument("--hidden", type=int, nargs="+", default=[64, 32])
     parser.add_argument("--lr", type=float, default=5e-4)
     parser.add_argument("--l2", type=float, default=1e-5)
+    parser.add_argument("--dropout", type=float, default=0.0)
     parser.add_argument("--policy-weight", type=float, default=1.0)
     parser.add_argument("--heads", default="both", choices=["both", "policy"],
                         help="policy = 只训练策略头（价值头保持随机，不用）")
     args = parser.parse_args(argv)
     start = time.perf_counter()
     report = train(args.data, Path(args.out), tuple(args.hidden), args.epochs,
-                   lr=args.lr, l2=args.l2, policy_weight=args.policy_weight, heads=args.heads)
+                   lr=args.lr, l2=args.l2, policy_weight=args.policy_weight,
+                   heads=args.heads, dropout=args.dropout)
     report["seconds"] = round(time.perf_counter() - start, 1)
     print(json.dumps(report, ensure_ascii=False, indent=1))
     return 0

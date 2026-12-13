@@ -29,7 +29,32 @@ def _priors_and_value(
     if n <= 1:
         return np.ones(n, dtype=np.float64), None
     if battle.pending.get(side):
-        return np.full(n, 1.0 / n, dtype=np.float64), None
+        from seer.learn.evaluator import replace_and_value
+        from seer.learn.selfplay import replace_slot
+
+        val_side: Optional[float] = None
+        logits_r = None
+        if model_path and Path(model_path).exists():
+            val_side, logits_r = replace_and_value(model_path, battle, side)
+        if logits_r is None and policy_path and Path(policy_path).exists():
+            _, logits_r = replace_and_value(policy_path, battle, side)
+        if logits_r is None:
+            return np.full(n, 1.0 / n, dtype=np.float64), val_side
+        slot_list = [replace_slot(battle, side, a) for a in actions]
+        distinct = sorted({s for s in slot_list if 0 <= s < len(logits_r)})
+        if not distinct:
+            return np.full(n, 1.0 / n, dtype=np.float64), val_side
+        s_raw = np.array([float(logits_r[s]) for s in distinct], dtype=np.float64)
+        s_raw -= s_raw.max()
+        s_ex = np.exp(s_raw)
+        s_probs = s_ex / s_ex.sum() if s_ex.sum() > 0 else np.full(len(distinct), 1.0 / len(distinct))
+        slot_prob = {s: float(p) for s, p in zip(distinct, s_probs)}
+        counts = {s: sum(1 for x in slot_list if x == s) for s in distinct}
+        out = np.empty(n, dtype=np.float64)
+        for i, s in enumerate(slot_list):
+            out[i] = (slot_prob[s] / counts[s]) if s in slot_prob else 1e-6
+        tot = out.sum()
+        return (out / tot if tot > 0 else np.full(n, 1.0 / n, dtype=np.float64)), val_side
     from seer.learn.evaluator import policy_and_value, policy_logits
     from seer.learn.selfplay import action_slot
 

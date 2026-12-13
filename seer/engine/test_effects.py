@@ -55,6 +55,10 @@ class TestParseEffect(unittest.TestCase):
     def test_misc(self):
         self.assertTrue(parse_effect("消除对手能力提升状态")["clear_opponent_stages"])
         self.assertEqual(parse_effect("额外附加40点固定伤害")["fixed_damage"], 40)
+        self.assertNotIn("fixed_damage_chance", parse_effect("额外附加40点固定伤害"))
+        prob_fixed = parse_effect("10%概率额外附加100点固定伤害")
+        self.assertEqual(prob_fixed["fixed_damage"], 100)
+        self.assertAlmostEqual(prob_fixed["fixed_damage_chance"], 0.1)
         self.assertEqual(parse_effect("1回合做2~3次攻击")["multi_hit"], (2, 3))
         self.assertEqual(parse_effect("先出手的话威力为2倍")["power_if_first"], 2.0)
         self.assertEqual(parse_effect("抵挡下2次对手的攻击")["protect"], 2)

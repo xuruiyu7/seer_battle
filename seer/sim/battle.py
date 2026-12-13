@@ -512,7 +512,7 @@ class Battle:
         """首个非本系伤害免疫（迷你果）：只挡第一次，之后失效。"""
         if damage <= 0:
             return damage
-        if move_type in (defender.profile.types or ()):
+        if stab_multiplier(move_type, defender.profile.types) > 1.0:
             return damage
         for passive in defender.passives:
             if passive.get("kind") != "first_non_stab_immunity":
@@ -556,7 +556,9 @@ class Battle:
         def floor_stage(context):
             fixed = int(context.spec.get("fixed_damage", 0))
             if fixed:
-                context.damage += fixed
+                chance = float(context.spec.get("fixed_damage_chance", 1.0))
+                if chance >= 1.0 or self._proc("fixed_damage", chance):
+                    context.damage += fixed
             floor = int(context.spec.get("floor_damage", 0))
             if floor:
                 context.damage = max(context.damage, floor)
@@ -1014,10 +1016,20 @@ class Battle:
                 event["healed"] = self._heal(actor, self._fraction_of(fraction, actor.max_hp))
             if spec.get("on_ko_stat"):
                 change = spec["on_ko_stat"]
-                target = actor if change.get("target") in ("self",) else defender
                 stat = change.get("stat")
-                if stat:
-                    target.stages.set(stat, max(-6, min(6, target.stages.get(stat) + int(change.get("delta", 0)))))
+                delta = int(change.get("delta", 0))
+                if stat and delta:
+                    target_tag = change.get("target")
+                    if target_tag == "opponent_next":
+                        opp = self._opponent(side)
+                        cur = self.next_pet_stages[opp]
+                        cur[stat] = max(-6, min(6, int(cur.get(stat, 0)) + delta))
+                        event["opponent_next_stages"] = {stat: delta}
+                    elif target_tag in ("self",):
+                        actor.stages.set(stat, max(-6, min(6, actor.stages.get(stat) + delta)))
+                        event["on_ko_self_stages"] = {stat: delta}
+                    else:
+                        defender.stages.set(stat, max(-6, min(6, defender.stages.get(stat) + delta)))
         if spec.get("self_faint"):
             actor.apply_damage(actor.max_hp)
             event["self_faint"] = True
@@ -1505,6 +1517,10 @@ class Battle:
         if power <= 0:
             # 属性技：先结算固定伤害（如按对方速度 1/6），再结算效果（强化/状态/回复/保护）
             fixed = int(spec.get("fixed_damage", 0))
+            if fixed:
+                chance = float(spec.get("fixed_damage_chance", 1.0))
+                if chance < 1.0 and not self._proc("fixed_damage", chance):
+                    fixed = 0
             if spec.get("sacrifice_damage"):
                 low, high = spec["sacrifice_damage"]
                 fixed = self._randint("sacrifice_damage", int(low), int(high), user=side, move=move_name)

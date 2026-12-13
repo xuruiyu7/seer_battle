@@ -18,6 +18,7 @@ from typing import List
 import numpy as np
 
 from seer.arena.evaluation import counter_multiplier, race  # noqa: F401  (保持与 v2 相同的依赖)
+from seer.engine.damage import stab_multiplier
 from seer.engine.effects import parse_effect
 from seer.engine.types import effectiveness
 from seer.learn.features2 import features_list as features_v2_list
@@ -59,7 +60,7 @@ def _move_block(pet, foe) -> List[float]:
         prio = float(move.get("priority") or 0) / 3.0
         if foe_types and str(move.get("type") or "") not in ("", "?"):
             eff = float(effectiveness(str(move["type"]), foe_types)) / 4.0
-            stab = 1.0 if str(move["type"]) in (pet.profile.types or ()) else 0.0
+            stab = 1.0 if stab_multiplier(str(move["type"]), pet.profile.types) > 1.0 else 0.0
         else:
             eff, stab = 1.0 / 4.0, 0.0
         is_setup, is_heal = _move_flags(move)

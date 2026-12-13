@@ -314,6 +314,10 @@ class Game:
                 parts.append("消耗自身全部体力")
             elif kind == "damage_taken_multiplier":
                 parts.append(f"{int(e.get('duration', 1))}回合受到伤害×{e.get('value', 1)}")
+            elif kind in ("on_ko_stat_stage", "stat_stage_on_ko"):
+                who = "自身" if e.get("target") == "self" else "对方新登场精灵"
+                st = stat_names.get(str(e.get("stat", "")), str(e.get("stat", "")))
+                parts.append(f"击败对方时令{who}{st}{int(e.get('delta', 0)):+d}")
         return "；".join(p for p in parts if p)
 
     @classmethod
@@ -496,6 +500,14 @@ class Game:
                     text += f"，下一只出战精灵接下来 {event['team_crit']} 次攻击技能必定致命一击"
                 if event.get("next_pet_stages"):
                     text += "，下一只出战精灵能力提升"
+                if event.get("opponent_next_stages"):
+                    stat_cn = {"atk": "攻击", "def": "防御", "spa": "特攻", "spd": "特防", "spe": "速度", "acc": "命中"}
+                    st_txt = "、".join(f"{stat_cn.get(k, k)}{int(v):+d}" for k, v in event["opponent_next_stages"].items())
+                    text += f"，令对方下一只登场精灵{st_txt}"
+                if event.get("on_ko_self_stages"):
+                    stat_cn = {"atk": "攻击", "def": "防御", "spa": "特攻", "spd": "特防", "spe": "速度", "acc": "命中"}
+                    st_txt = "、".join(f"{stat_cn.get(k, k)}{int(v):+d}" for k, v in event["on_ko_self_stages"].items())
+                    text += f"，击败对手令自身{st_txt}"
                 if event.get("status_applied"):
                     text += f"，附加了{status_cn(event['status_applied'])}"
                 if event.get("healed"):

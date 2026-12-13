@@ -154,6 +154,9 @@ def parse_effect(text: str) -> dict:
                 continue
             if re.search(r"额外附加(\d+)点固定伤害", chunk):
                 spec["fixed_damage"] = int(re.search(r"额外附加(\d+)点固定伤害", chunk).group(1))
+                chance = _chance(chunk)
+                if chance < 1.0:
+                    spec["fixed_damage_chance"] = chance
                 continue
             if re.search(r"1回合做(\d+)~(\d+)次(?:攻击|进攻)", chunk):
                 match = re.search(r"1回合做(\d+)~(\d+)次(?:攻击|进攻)", chunk)

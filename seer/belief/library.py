@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence
 
 from seer.engine import paths  # noqa: F401
+from seer.engine.damage import stab_multiplier
 from seer.engine.effects import parse_effect
 from seer.engine.pet import PetProfile, load_pet
 from calibrate_stats import NATURES
@@ -140,7 +141,7 @@ def alt_moveset(profile: PetProfile, pool: Sequence[dict]) -> Optional[List[dict
         s
         for s in pool
         if s.get("category") == category
-        and s.get("type") in profile.types
+        and stab_multiplier(s.get("type"), profile.types) > 1.0
         and int(s.get("power") or 0) > int(profile.moves[weakest].get("power") or 0)
         and int(s.get("accuracy") or 0) >= 95
         and s.get("name") not in held

@@ -839,6 +839,47 @@ class TestMoveEffects(unittest.TestCase):
             self.assertTrue(hit2["hit"], f"seed={seed}")
             self.assertEqual(hit2["accuracy"], 100.0)
 
+    def test_probabilistic_fixed_damage_not_guaranteed(self):
+        """10% 概率额外附加 100 固伤的技能（如水果盛宴）不能变成 100% 必加。"""
+        from seer.play.explain import _move_expected_damage
+        from seer.play.server import load_profile
+
+        g = load_profile("pets:947_超级果然多")
+        p = load_profile("meta:1055_佩罗姆")
+        dmgs = []
+        for seed in range(25):
+            b = Battle.pvp([g], [p], seed=seed)
+            ev = next(e for e in b.step("水果盛宴", "干扰弹") if e.get("user") == "p1" and e.get("type") == "move")
+            if ev["hit"] and not ev.get("crit"):
+                dmgs.append(ev["damage"])
+        self.assertTrue(any(d < 180 for d in dmgs), f"水果盛宴不暴击时多数回合应低于 180 伤害：{dmgs}")
+        b0 = Battle.pvp([g], [p], seed=0)
+        d_fruit, _ = _move_expected_damage(b0, "p1", b0.p1, b0.p2, b0.p1.move_by_name("水果盛宴"))
+        d_thorn, _ = _move_expected_damage(b0, "p1", b0.p1, b0.p2, b0.p1.move_by_name("荆棘突刺"))
+        self.assertGreater(d_thorn, d_fruit)
+
+    def test_kraken_tsunami_ko_debuffs_next_opponent(self):
+        """克拉肯【海啸】击败对手后，应令对方下一只登场精灵特攻 -1。"""
+        from seer.play.server import load_profile
+
+        kraken = load_profile("pets:570_克拉肯")
+        foe1 = load_profile("meta:950_闪光伊娃丝")
+        foe2 = load_profile("meta:315_卡鲁耶克")
+        b = Battle.pvp([kraken], [foe1, foe2], seed=42)
+        b.p2.hp = 10
+        events = b.step("海啸", "炫光飞舞")
+        hit = next(e for e in events if e.get("user") == "p1" and e.get("type") == "move")
+        self.assertTrue(b.p2.fainted)
+        self.assertEqual(hit.get("opponent_next_stages"), {"spa": -1})
+        self.assertEqual(b.next_pet_stages["p2"], {"spa": -1})
+        self.assertEqual(b.p2.stages.get("spa"), 0)
+
+        # 对手换上第二只精灵后，应立刻吃到特攻 -1 并清空暂存
+        b.apply({"p1": {"kind": "move", "move": "海啸"}, "p2": {"kind": "replace", "slot": 2, "move": "异界幻象"}})
+        self.assertEqual(b.active["p2"], 1)
+        self.assertEqual(b.p2.stages.get("spa"), -1)
+        self.assertEqual(b.next_pet_stages["p2"], {})
+
 
 class TestLogFormat(unittest.TestCase):
     def setUp(self):

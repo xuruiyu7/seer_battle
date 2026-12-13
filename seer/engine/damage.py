@@ -8,6 +8,7 @@ from functools import lru_cache
 from typing import Dict, Mapping, Optional
 
 from seer.engine import paths  # noqa: F401
+from seer.engine.types import split_type_name
 import damage_model
 from damage_model import CRIT_RATE_DEFAULT, prob_at_least, summarize
 
@@ -15,15 +16,19 @@ from damage_model import CRIT_RATE_DEFAULT, prob_at_least, summarize
 GLOBAL_MULTIPLIER = 1
 
 
-def stab_multiplier(move_type: str, attacker_types) -> float:
-    """本系补正：技能属性属于攻击方任一属性 → 1.5，否则 1.0。
-
-    双属性精灵用自身两种属性中的任意一种都是 1.5。
-    """
-    types = tuple(attacker_types)
-    if move_type in (None, "", "?"):
+@lru_cache(maxsize=2048)
+def _stab_cached(move_type: str, attacker_types: tuple) -> float:
+    if move_type in (None, "", "?") or not attacker_types:
         return 1.0
-    return 1.5 if move_type in types else 1.0
+    if move_type in attacker_types:
+        return 1.5
+    parts = split_type_name(move_type)
+    return 1.5 if parts and all(p in attacker_types for p in parts) else 1.0
+
+
+def stab_multiplier(move_type: str, attacker_types) -> float:
+    """本系补正：单属性命中任一自身属性 → 1.5；双属性合写技能（如「水龙」）分属性全属自身属性 → 1.5；否则 1.0。"""
+    return _stab_cached(move_type, tuple(attacker_types or ()))
 
 
 def move_damage(

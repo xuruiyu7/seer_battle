@@ -100,6 +100,9 @@ class TestDamageDefault(unittest.TestCase):
         self.assertEqual(stab_multiplier("超能", ("火", "超能")), 1.5)
         self.assertEqual(stab_multiplier("水", ("火", "超能")), 1.0)
         self.assertEqual(stab_multiplier("?", ("水",)), 1.0)
+        self.assertEqual(stab_multiplier("水龙", ("水", "龙")), 1.5)
+        self.assertEqual(stab_multiplier("战斗火", ("战斗", "火")), 1.5)
+        self.assertEqual(stab_multiplier("水龙", ("水",)), 1.0)
 
     def test_ko_probability_monotonic(self):
         low = ko_probability(power=80, atk=300, df=200, hp=200, type_mult=1, stab=1)
